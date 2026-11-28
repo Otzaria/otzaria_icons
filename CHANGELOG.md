@@ -33,11 +33,23 @@
   `alef_information` (the hand-authored sources the other alef badges read) is
   enlarged in place, and the disc of an outlined badge is picked by shape, not
   by area. `link_parallel` is deprecated (not removed).
-- Every filled clock (`note_`, `library_`, `link_`, `document_`, `alef_clock`) is
-  a solid disc or page with the hands knocked out in white.
+- A thinner alef, traced from the reviewed calligraphic glyph (mean stroke 1.6
+  instead of 2.1), in every family except the plain `alef` and `alef_rashi`: the
+  badged `alef_*` icons (their master is `alef_copy_24_filled`, with
+  `alef_delete` and `alef_information`), `alef_1`..`alef_5`, `alef_alef`,
+  `alef_near_alef*`, `alef_latin_a`, `alef_mix`, the niqqud/taamim/punctuation
+  letters, `beit_*_alef`, `book_alef`, `document_alef`, `library_alef`,
+  `note_alef`, `link_alef`, `calendar_alef`, `book_dictionary` and the Hebrew
+  text and search icons. `alef_stam` and `alef_writing` (the pen is part of the
+  same contour) keep their old drawings. `alef_clock_24_filled` is now a solid
+  disc with the clock's hands knocked out.
 - New: `havdalah`, `tefillin` and `matza`, `_regular` and `_filled` (776 glyphs
   in all). `havdalah` was drawn with 2-unit strokes on a 48 canvas, which is 1.0
   at 24, finer than the rest of the set.
+- The thin alef now also in the plain `alef` (and its outline) and `alef_writing`
+  (the pen was traced from the old drawing); only `alef_rashi` and `alef_stam`
+  keep theirs. Every filled clock (`note_`, `library_`, `link_`, `document_`,
+  `alef_clock`) is a solid disc or page with the hands knocked out in white.
 
 ## 0.8.0 - 2026-11-12
 

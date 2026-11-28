@@ -135,8 +135,22 @@ def badge():
 
 
 def alef_solid():
-    """The solid alef exactly as the existing badged icons spell it."""
+    """The solid alef exactly as the existing badged icons spell it.
+
+    This is the family's thin, calligraphic letterform (traced from the reviewed
+    glyph image). It lives in `alef_copy_24_filled`, the master every composed
+    alef reads, and not in `alef_24_filled`: the plain alef and `alef_rashi` keep
+    their own drawings."""
     return part("alef_copy_24_filled", 0)
+
+
+def _over_art(name, icon=None):
+    """The letter a drawing is outlined against: the family's alef, not the plain
+    one, wherever the plain alef is named - except for `alef_writing`, whose own
+    alef is still the old drawing (the pen is part of the same contour)."""
+    if name == "alef_24_filled" and not (icon or "").startswith("alef_writing"):
+        return alef_solid()
+    return glyph(name)
 
 
 def place(art):
@@ -743,7 +757,8 @@ def alef_half(swap=False):
     while still producing slivers in the outline half where the cut grazes a
     stroke.
     """
-    filled, outline = glyph("alef_24_filled"), glyph("alef_24_regular")
+    filled = alef_solid()
+    outline = letter_outline(filled)
     cx, cy = filled.centre
     k = cx + cy
 
@@ -1302,6 +1317,15 @@ def _ink_across(art, y, x0, x1):
     return sum(c.bounds[2] - c.bounds[0] for c in ic.contours(strip))
 
 
+def place_by_height(art, like):
+    """`art` scaled to the height of `like` and centred on it."""
+    x0, y0, x1, y1 = like.bounds
+    h = y1 - y0
+    s = h / (art.bounds[3] - art.bounds[1])
+    out = art.scale(s, about=art.centre)
+    return out.translate((x0 + x1) / 2 - out.centre[0], (y0 + y1) / 2 - out.centre[1])
+
+
 @recipe("alef_near_alef_24_filled")
 def _alef_near_alef():
     """The small alef beside the big one, brought back inside the canvas.
@@ -1312,30 +1336,30 @@ def _alef_near_alef():
     same 0.95-unit margin every other two-letter icon here keeps. This edits its
     own source, so it stands down once the drawing is inside.
     """
-    art = glyph("alef_near_alef_24_filled")
-    x0, y0, x1, y1 = art.bounds
-    if x0 >= PAIR_LEFT - 0.01:
-        raise Restated("alef_near_alef_24_filled is already inside the canvas")
-    right = 24 - PAIR_LEFT
-    return art.fit((PAIR_LEFT, y0, right, y1)), [], False
+    # Both letters are drawn with the family's alef, each at the height and
+    # centre of the letter it replaces (read from the source, so a second run
+    # gives the same drawing).
+    big, small = sorted(ic.contours(glyph("alef_near_alef_24_filled")),
+                        key=lambda c: -c.area)[:2]
+    return place_by_height(alef_solid(), big) | place_by_height(alef_solid(), small), [], False
 
 
 @recipe("alef_near_alef_stam_24_filled")
 def _alef_near_stam():
     """The square alef facing the STA"M one."""
-    return pair(glyph("alef_24_filled"), glyph("alef_stam_24_filled")), [], False
+    return pair(alef_solid(), glyph("alef_stam_24_filled")), [], False
 
 
 @recipe("alef_near_alef_rashi_24_filled")
 def _alef_near_rashi():
     """The square alef facing the Rashi one."""
-    return pair(glyph("alef_24_filled"), glyph("alef_rashi_24_filled")), [], False
+    return pair(alef_solid(), glyph("alef_rashi_24_filled")), [], False
 
 
 @recipe("alef_latin_a_24_filled")
 def _alef_latin_a():
     """The alef facing a Latin A."""
-    return pair(glyph("alef_24_filled"), latin_a()), [], False
+    return pair(alef_solid(), latin_a()), [], False
 
 
 @recipe("beit_24_filled")
@@ -2614,7 +2638,7 @@ def outline_recipe(filled, badged_letter=False, over=None, solid_rest=False,
             letter, disc, mark = _split_badge(filled)
             return ring_badge(letter, disc, mark, air, clock), [], False
         solid = art() if art else glyph(filled)
-        return (letter_outline(solid, glyph(over) if over else None,
+        return (letter_outline(solid, _over_art(over, filled) if over else None,
                                 solid_rest),
                 [], False)
     return build
@@ -2767,7 +2791,7 @@ NUMERAL_GAP = 0.3
 
 def alef_numeral(n):
     numeral = Art.from_d(NUMERALS[n])
-    return (glyph("alef_24_filled") - numeral.grow(NUMERAL_GAP)) | numeral
+    return (alef_solid() - numeral.grow(NUMERAL_GAP)) | numeral
 
 
 def _alef_numeral_recipe(n):

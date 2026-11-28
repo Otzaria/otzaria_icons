@@ -40,6 +40,7 @@ USAGE
   python3 tool/replace_alef.py --old OLD.svg --check     # report, change nothing
   python3 tool/replace_alef.py --old OLD.svg             # rewrite the family
   python3 tool/replace_alef.py --old OLD.svg --new N.svg
+  python3 tool/replace_alef.py --old OLD.svg --new N.svg --skip alef_24_filled,alef_24_regular
 
 Run tool/format_svg.py afterwards, then tool/unify_shared_parts.py, then
 dart run tool/generate.dart.
@@ -64,6 +65,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SVG_DIR = os.path.join(ROOT, "assets_src", "svg")
 REFERENCE = "alef_24_filled"
 OUTLINED = "alef_24_regular"
+
+SKIP = set()
 
 PATH_RE = re.compile(r'(<path\b)([^>]*?)(/?>)', re.S)
 D_RE = re.compile(r'(\bd\s*=\s*")([^"]*)(")', re.S)
@@ -238,6 +241,9 @@ def main(argv):
     if not old_path:
         sys.exit("--old FILE is required: the letterform being replaced")
 
+    # --skip a,b,c: sources left exactly as they are (the plain alef and its
+    # outline, when the new letterform is for the rest of the family only).
+    SKIP.update(opt("--skip", "").split(",") if "--skip" in argv else [])
     (os_, oseg), old_d = load_letterform(old_path)
     (ns, nseg), new_d = load_letterform(new_path)
     ref_area = abs(path_of(old_d).area)
@@ -250,10 +256,10 @@ def main(argv):
     total = 0
     for f in sorted(glob.glob(os.path.join(SVG_DIR, "*.svg"))):
         base = os.path.splitext(os.path.basename(f))[0]
-        if base == REFERENCE:
+        if base == REFERENCE or base in SKIP:
             continue
         text = open(f, encoding="utf-8").read()
-        if base == OUTLINED:
+        if base == OUTLINED and base not in SKIP:
             d = outlined(new_d, INSET)
             print("%-42s rebuilt as the letterform inset by %.2f"
                   % (base, INSET))
