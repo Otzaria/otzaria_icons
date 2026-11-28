@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased
+
+- 38 new icons, `_regular` and `_filled` (76 glyphs, 676 in all), from the first
+  review round: 17 `note_*` (`add`, `checkmark`, `dismiss`, `link`, `share`,
+  `info`, `clock`, `import`, `person`, `settings`, `eye`, `bookmark`, `print`,
+  `alef`, `book`, `cloud`, `sync`), `book_question`, `book_audio`,
+  `book_globe`, `document_search`, `document_cloud`, `document_settings`,
+  `alef_link`, `alef_question`, `alef_pin`, `alef_share`, `alef_print`,
+  8 `library_*` (`print`, `eye`, `question`, `pin`, `bookmark`, `copy`,
+  `sync`, `alef`) and `search_in_cloud`, `search_in_images`. The "?" badge is
+  the question mark alone (the hole of Fluent's icon), not a disc inside a disc.
+- Review round 2, 13 more icons (26 glyphs, 702 in all): `note_history`,
+  `note_question`, `note_folder`, `note_calendar`, `note_quote`, `note_image`,
+  `note_audio`, `note_idea`, `note_number`, `note_comment`, `document_folder`,
+  `alef_bookmark` and `alef_history`.
+- Review round 3: `book_idea`, `document_idea`, `library_idea` and `alef_idea`
+  (a light bulb). The corner disc of every `note_*`, `library_*` and `alef_*`
+  badge is now one size (radius 6.2, up from 5.5 / 5.7 / 5.1), anchored to its
+  canvas corner, so the marks are the same size across the three families; the
+  clock of `document_clock` is 15% larger.
+- Review round 4, 30 more icons (60 glyphs, 770 in all): `note_bell`, `note_auto`,
+  `note_database`, `book_quote`, `book_comment`, `book_folder`, `book_image`,
+  `document_quote`, `document_comment`, `document_bookmark`, `document_history`,
+  `document_image`, `document_person`, `document_calendar`, `alef_comment`,
+  `alef_quote`, `alef_folder`, `alef_calendar`, `alef_image`, `alef_audio`,
+  `alef_person`, `library_quote`, `library_comment`, `library_history`,
+  `library_calendar`, `library_image`, `library_audio`, `library_number`,
+  `search_in_comments` and `search_in_audio`. Fixes: the "?" of `book_question`
+  is the question mark alone, as tall as the "!" of `book_exclamation`; the lid
+  of `library_eye` is heavier; the badge disc of `alef_copy`, `alef_delete` and
+  `alef_information` (the hand-authored sources the other alef badges read) is
+  enlarged in place, and the disc of an outlined badge is picked by shape, not
+  by area. `link_parallel` is deprecated (not removed).
+- Every filled clock (`note_`, `library_`, `link_`, `document_`, `alef_clock`) is
+  a solid disc or page with the hands knocked out in white.
+
 ## 0.8.0 - 2026-11-12
 
 - 10 new note icons, `_regular` and `_filled` (20 glyphs, 600 in all): Fluent's

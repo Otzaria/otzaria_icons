@@ -510,12 +510,22 @@ DRAWN_SYMBOLS = {
 }
 
 
+def sym_question(reach):
+    """Fluent's "?", not Fluent's question icon: the hole of its disc, like the
+    "i" of `sym_information`, so a disc badge does not get a disc inside it."""
+    mark = use_fluent("question_circle_24_filled").holes()
+    return weighted(mark, reach, weight=1.3)
+
+
 def symbol(kind, reach):
     """The mark for `kind`, centred on the origin, reaching `reach` units."""
     if kind == "plus":
         return plus_mark(reach * PLUS_REACH)
     if kind == "clock":
-        return clock_face(reach)
+        # What a filled badge knocks out of its solid disc: the hands alone, white
+        # on black like every other mark. (It was a face with the hands cut out of
+        # it - a white face with black hands, which left only a rim of the disc.)
+        return clock_hands(reach)
     if kind in DRAWN_SYMBOLS:
         # Drawn at badge scale, so they need no re-weighting - but they are
         # still fitted, or they would stay at whatever size the disc used to be.
@@ -531,6 +541,8 @@ def symbol(kind, reach):
         return sym_eye(reach)
     if kind == "information":
         return sym_information(reach)
+    if kind == "question":
+        return sym_question(reach)
     if kind == "alef":
         return weighted(sym_alef(), reach, weight=1.15)
     if kind == "book_empty":
@@ -635,7 +647,8 @@ def alef_badge(kind):
     on top of that would compound to 44%.
     """
     def build():
-        solid, cuts = badged(alef_solid(), kind)
+        solid, cuts = badged(alef_solid(), kind,
+                             UNIFORM_DISC_R / badge().radius())
         return solid, cuts, True
     return build
 
@@ -2564,7 +2577,10 @@ def _split_badge(filled):
     mark = Art()
     for c in cuts:
         mark = mark | c
-    disc = min(solids, key=lambda s: s.area) if len(solids) == 2 else badge()
+    # The disc is the round one of the two. (It used to be the smaller, until the
+    # disc grew past the letter's area.)
+    disc = (min(solids, key=lambda s: abs(s.area - math.pi * s.radius() ** 2))
+            if len(solids) == 2 else badge())
     return alef_solid(), disc, mark
 
 
@@ -2841,6 +2857,8 @@ ROUND1_MARKS = {
 # The chain sits in a wider, shorter band than the square-ish marks, so it can be
 # larger without touching the page's margin (interior x 5.5 to 18.5).
 ROUND1_BOX = {"link": (6.6, 9.5, 17.4, 18.5),
+              # Tall and narrow like the "!": the whole height of the block.
+              "question": (8.2, 5.6, 15.8, 17.2),
               "tzurat_hadaf": (6.3, 10.1, 17.7, 19.1),
               # An eye is wider than it is tall, like the chain.
               "eye": (6.6, 7.3, 17.4, 15.5)}
@@ -2900,6 +2918,10 @@ def _round_arrow_mark(short, box):
     return art | hands
 
 
+# The clock on the page, 15% larger than the block the other marks fit.
+DOCUMENT_CLOCK_SCALE = 1.15
+
+
 def fluent_mark(short, box):
     """Fluent's `short` mark, fitted to `box`, with the cover's stroke weight."""
     box = ROUND1_BOX.get(short, box)
@@ -2915,7 +2937,7 @@ def fluent_mark(short, box):
                                                (box[1] + box[3]) / 2)
     if short == "clock":
         # The set's own clock face, hands cut out of it, as in every badge.
-        r = min(box[2] - box[0], box[3] - box[1]) / 2
+        r = min(box[2] - box[0], box[3] - box[1]) / 2 * DOCUMENT_CLOCK_SCALE
         return clock_face(r).translate((box[0] + box[2]) / 2,
                                        (box[1] + box[3]) / 2)
     if short == "tzurat_hadaf":
@@ -2927,6 +2949,14 @@ def fluent_mark(short, box):
                                                   (box[1] + box[3]) / 2)
     if short in ("refresh", "history"):
         return _round_arrow_mark(short, box)
+    if short == "question":
+        # The "?" alone - the hole of Fluent's disc - as tall as the block
+        # `book_exclamation`'s mark stands in, not a small "?" inside a disc.
+        art = use_fluent("question_circle_24_filled").holes().fit(box)
+        have = art.mean_stroke()
+        if have and have < MARK_WEIGHT:
+            art = art.grow((MARK_WEIGHT - have) / 2)
+        return art.fill_holes(BADGE_MIN_HOLE)
     weight = ROUND1_WEIGHT.get(short, MARK_WEIGHT)
     art = use_fluent("%s_24_filled" % ROUND1_MARKS[short])
     if short in ROUND1_TURN:
@@ -2960,6 +2990,11 @@ def _round1_document(short, filled):
     def build():
         mark = (otzaria_links_mark(ROUND1_BOX["link"]) if short == "links"
                 else fluent_mark(short, MARK_BOX))
+        if short == "clock" and filled:
+            # Knocked out of the solid page: the hands alone, white on black.
+            x0, y0, x1, y1 = MARK_BOX
+            r = min(x1 - x0, y1 - y0) / 2 * DOCUMENT_CLOCK_SCALE
+            mark = clock_hands(r).translate((x0 + x1) / 2, (y0 + y1) / 2)
         solid, cuts = document(mark, filled)
         return solid, cuts, False
     return build
@@ -3445,7 +3480,13 @@ for _name, _fn in (("dreidel", _dreidel),):
 
 # library_*: Fluent's three standing books with a corner disc and a mark knocked
 # out of it - the disc `book_add` carries, with the books cut back to clear it.
-LIBRARY_DISC = (17.4, 17.4, 5.7)
+# One radius for the corner disc of every note_*, library_* and alef_* badge, so
+# the marks are the same size across the three families. Each disc stays anchored
+# to its canvas corner (the note's at 1.4, the library's at 23.1) and grows
+# inward. It is a target, not a factor: rebuilding an alef badge from its own,
+# already enlarged source gives the same result.
+UNIFORM_DISC_R = 6.2
+LIBRARY_DISC = (23.1 - UNIFORM_DISC_R, 23.1 - UNIFORM_DISC_R, UNIFORM_DISC_R)
 LIBRARY_CLEAR = 0.9
 # The library's disc is the smallest in the set (5.2); a mark that fills it the way
 # it fills a larger disc ends at the ring.
@@ -3453,6 +3494,9 @@ LIBRARY_RING_AIR = 0.95
 # ... and its marks are given less weight, or their counters (the tag's hole, the
 # gap in the share box) close.
 LIBRARY_MARK_LIGHT = 0.7
+# Marks whose strokes are already the fine ones: the eye's lid, at 0.7 of the
+# weight, is a hairline.
+LIBRARY_LIGHT_OF = {"eye": 1.0}
 
 
 def _library_badged(kind, filled, base="library", where=None):
@@ -3463,7 +3507,8 @@ def _library_badged(kind, filled, base="library", where=None):
         if not filled:
             return ((art - disc.grow(LIBRARY_CLEAR))
                     | ringed(disc, kind, air=LIBRARY_RING_AIR,
-                           light=LIBRARY_MARK_LIGHT), [], False)
+                           light=LIBRARY_LIGHT_OF.get(kind, LIBRARY_MARK_LIGHT)),
+                    [], False)
         mark = symbol(kind, r * SYMBOL_REACH).centred_on(cx, cy)
         return (art - disc.grow(LIBRARY_CLEAR)) | disc, [mark], True
     return build
@@ -3484,7 +3529,7 @@ RECIPES["plugin_error_24_filled"] = _library_badged(
 
 # note_*: Fluent's sticky note - its folded corner at the bottom right - with a
 # disc at the top left, where Fluent puts the plus of its own `note_add`.
-NOTE_DISC = (6.9, 6.9, 5.5)
+NOTE_DISC = (1.4 + UNIFORM_DISC_R, 1.4 + UNIFORM_DISC_R, UNIFORM_DISC_R)
 
 
 def _note_badged(kind, filled):
@@ -4089,6 +4134,193 @@ def _write_provenance(used):
         out = head + [l for b in blocks for l in b]
         open(MANIFEST, "w", encoding="utf-8", newline="\n").write("\n".join(out))
     return changed
+
+
+# --------------------------------------------------------------------------
+# Review round 1 (approved in the HTML review): note_*, book_*, document_*,
+# alef_*, library_*, search_in_*
+# --------------------------------------------------------------------------
+FLUENT_SYMBOLS.update({
+    "pin": ("pin_24_filled", 0),
+    "bookmark": ("bookmark_24_filled", 0),
+    "cloud": ("cloud_24_filled", 0),
+})
+ROUND1_MARKS.update({
+    "question": "question_circle", "audio": "headphones", "globe": "globe",
+    "search": "search",
+})
+
+# note_*: a mark on the corner disc, like the family's others.
+for _kind, _stem in (("plus", "note_add"), ("check", "note_checkmark"),
+                     ("cross", "note_dismiss"), ("link", "note_link"),
+                     ("share", "note_share"), ("information", "note_info"),
+                     ("clock", "note_clock"), ("upload", "note_import"),
+                     ("person", "note_person"), ("settings", "note_settings"),
+                     ("eye", "note_eye"), ("bookmark", "note_bookmark"),
+                     ("print", "note_print"), ("alef", "note_alef"),
+                     ("book_empty", "note_book"), ("cloud", "note_cloud"),
+                     ("refresh", "note_sync")):
+    RECIPES[_stem + "_24_regular"] = _note_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _note_badged(_kind, True)
+
+# book_* / document_*: a Fluent mark on the cover / the page.
+for _stem, _short in (("book_question", "question"), ("book_audio", "audio"),
+                      ("book_globe", "globe")):
+    for _filled in (False, True):
+        RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] =             _round1_book(_short, _filled)
+for _stem, _short in (("document_search", "search"), ("document_cloud", "cloud"),
+                      ("document_settings", "settings")):
+    for _filled in (False, True):
+        RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] =             _round1_document(_short, _filled)
+
+# alef_*: the solid letter is the `_filled`; the `_regular` is derived from it.
+for _kind, _stem in (("link", "alef_link"), ("question", "alef_question"),
+                     ("pin", "alef_pin"), ("share", "alef_share"),
+                     ("print", "alef_print")):
+    _f, _r = _stem + "_24_filled", _stem + "_24_regular"
+    RECIPES[_f] = alef_badge(_kind)
+    RECIPES[_r] = outline_recipe(_f, True)
+    DEPENDS[_r] = _f
+    PROVENANCE_OF[_r] = _f
+
+# library_*
+for _kind, _stem in (("print", "library_print"), ("eye", "library_eye"),
+                     ("question", "library_question"), ("pin", "library_pin"),
+                     ("bookmark", "library_bookmark"), ("copy", "library_copy"),
+                     ("refresh", "library_sync"), ("alef", "library_alef")):
+    RECIPES[_stem + "_24_regular"] = _library_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _library_badged(_kind, True)
+
+# search_in_*
+SEARCH_IN_CONTENT.update({
+    "search_in_cloud": lambda: use_fluent("cloud_24_filled"),
+    "search_in_images": lambda: use_fluent("image_24_filled"),
+})
+for _stem in ("search_in_cloud", "search_in_images"):
+    _r, _f = _stem + "_24_regular", _stem + "_24_filled"
+    RECIPES[_r] = _search_in_new(_stem)
+    DEPENDS[_f] = _r
+
+    def _search_in_filled_new(base=_r):
+        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        return sized(solid), cuts, False
+    RECIPES[_f] = _search_in_filled_new
+
+
+# --------------------------------------------------------------------------
+# Review round 2 (approved in the HTML review): more note_*, document_folder,
+# alef_bookmark, alef_history
+# --------------------------------------------------------------------------
+FLUENT_SYMBOLS.update({
+    "history": ("history_24_filled", 0),
+    "image": ("image_24_filled", 0),
+    "audio": ("headphones_24_filled", 0),
+    "lightbulb": ("lightbulb_24_filled", 0),
+    "comment": ("comment_24_filled", 0),
+})
+ROUND1_MARKS["folder"] = "folder"
+
+for _kind, _stem in (("history", "note_history"), ("question", "note_question"),
+                     ("folder", "note_folder"), ("calendar", "note_calendar"),
+                     ("quote", "note_quote"), ("image", "note_image"),
+                     ("audio", "note_audio"), ("lightbulb", "note_idea"),
+                     ("gematria", "note_number"), ("comment", "note_comment")):
+    RECIPES[_stem + "_24_regular"] = _note_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _note_badged(_kind, True)
+
+for _filled in (False, True):
+    RECIPES["document_folder_24_%s" % ("filled" if _filled else "regular")] =         _round1_document("folder", _filled)
+
+for _kind, _stem in (("bookmark", "alef_bookmark"), ("history", "alef_history")):
+    _f, _r = _stem + "_24_filled", _stem + "_24_regular"
+    RECIPES[_f] = alef_badge(_kind)
+    RECIPES[_r] = outline_recipe(_f, True)
+    DEPENDS[_r] = _f
+    PROVENANCE_OF[_r] = _f
+
+
+# --------------------------------------------------------------------------
+# Review round 3: the idea (a light bulb) in the other families, and the three
+# alef badges that had no recipe of their own (so their discs follow the family)
+# --------------------------------------------------------------------------
+ROUND1_MARKS["idea"] = "lightbulb"
+for _stem in ("book_idea",):
+    for _filled in (False, True):
+        RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] =             _round1_book("idea", _filled)
+for _filled in (False, True):
+    RECIPES["document_idea_24_%s" % ("filled" if _filled else "regular")] =         _round1_document("idea", _filled)
+    RECIPES["library_idea_24_%s" % ("filled" if _filled else "regular")] =         _library_badged("lightbulb", _filled)
+
+# alef_copy, alef_delete and alef_information are hand-authored sources that other
+# recipes read by path index (`badge`, `sym_copy`, `sym_cross_mark`), so they are
+# not rebuilt by recipe: their discs were enlarged in place, once, to
+# UNIFORM_DISC_R (the disc and the mark cut from it, about the canvas corner), and
+# their `_regular` twins are rebuilt from them as before.
+for _kind, _stem in (("lightbulb", "alef_idea"),):
+    _f, _r = _stem + "_24_filled", _stem + "_24_regular"
+    RECIPES[_f] = alef_badge(_kind)
+    RECIPES[_r] = outline_recipe(_f, True)
+    DEPENDS[_r] = _f
+    PROVENANCE_OF[_r] = _f
+
+
+# --------------------------------------------------------------------------
+# Review round 4 (approved in the HTML review)
+# --------------------------------------------------------------------------
+FLUENT_SYMBOLS.update({
+    "bell": ("alert_24_filled", 0),
+    "sparkle": ("sparkle_24_filled", 0),
+    "database": ("database_24_filled", 0),
+})
+ROUND1_MARKS.update({"quote": "text_quote", "comment": "comment",
+                     "image": "image", "calendar": "calendar_rtl"})
+
+for _kind, _stem in (("bell", "note_bell"), ("sparkle", "note_auto"),
+                     ("database", "note_database")):
+    RECIPES[_stem + "_24_regular"] = _note_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _note_badged(_kind, True)
+
+for _stem, _short in (("book_quote", "quote"), ("book_comment", "comment"),
+                      ("book_folder", "folder"), ("book_image", "image")):
+    for _filled in (False, True):
+        RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] =             _round1_book(_short, _filled)
+for _stem, _short in (("document_quote", "quote"), ("document_comment", "comment"),
+                      ("document_bookmark", "bookmark"), ("document_history", "history"),
+                      ("document_image", "image"), ("document_person", "person"),
+                      ("document_calendar", "calendar")):
+    for _filled in (False, True):
+        RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] =             _round1_document(_short, _filled)
+
+for _kind, _stem in (("comment", "alef_comment"), ("quote", "alef_quote"),
+                     ("folder", "alef_folder"), ("calendar", "alef_calendar"),
+                     ("image", "alef_image"), ("audio", "alef_audio"),
+                     ("person", "alef_person")):
+    _f, _r = _stem + "_24_filled", _stem + "_24_regular"
+    RECIPES[_f] = alef_badge(_kind)
+    RECIPES[_r] = outline_recipe(_f, True)
+    DEPENDS[_r] = _f
+    PROVENANCE_OF[_r] = _f
+
+for _kind, _stem in (("quote", "library_quote"), ("comment", "library_comment"),
+                     ("history", "library_history"), ("calendar", "library_calendar"),
+                     ("image", "library_image"), ("audio", "library_audio"),
+                     ("gematria", "library_number")):
+    RECIPES[_stem + "_24_regular"] = _library_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _library_badged(_kind, True)
+
+SEARCH_IN_CONTENT.update({
+    "search_in_comments": lambda: use_fluent("comment_24_filled"),
+    "search_in_audio": lambda: use_fluent("headphones_24_filled"),
+})
+for _stem in ("search_in_comments", "search_in_audio"):
+    _r, _f = _stem + "_24_regular", _stem + "_24_filled"
+    RECIPES[_r] = _search_in_new(_stem)
+    DEPENDS[_f] = _r
+
+    def _search_in_filled_r4(base=_r):
+        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        return sized(solid), cuts, False
+    RECIPES[_f] = _search_in_filled_r4
 
 
 def _in_dependency_order(names):
