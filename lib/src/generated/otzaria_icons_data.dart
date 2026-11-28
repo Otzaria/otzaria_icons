@@ -5403,6 +5403,48 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
+  /// `havdalah_24_filled.svg`
+  static const IconData havdalah_24_filled = IconData(
+    0xe302,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `havdalah_24_regular.svg`
+  static const IconData havdalah_24_regular = IconData(
+    0xe303,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `matza_24_filled.svg`
+  static const IconData matza_24_filled = IconData(
+    0xe304,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `matza_24_regular.svg`
+  static const IconData matza_24_regular = IconData(
+    0xe305,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tefillin_24_filled.svg`
+  static const IconData tefillin_24_filled = IconData(
+    0xe306,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tefillin_24_regular.svg`
+  static const IconData tefillin_24_regular = IconData(
+    0xe307,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
   /// Every icon in this library, keyed by its name.
   static const Map<String, IconData> allIcons = <String, IconData>{
     'book_24_filled': book_24_filled,
@@ -6184,5 +6226,11 @@ abstract final class OtzariaIcons {
     'search_in_audio_24_regular': search_in_audio_24_regular,
     'search_in_comments_24_filled': search_in_comments_24_filled,
     'search_in_comments_24_regular': search_in_comments_24_regular,
+    'havdalah_24_filled': havdalah_24_filled,
+    'havdalah_24_regular': havdalah_24_regular,
+    'matza_24_filled': matza_24_filled,
+    'matza_24_regular': matza_24_regular,
+    'tefillin_24_filled': tefillin_24_filled,
+    'tefillin_24_regular': tefillin_24_regular,
   };
 }

@@ -1121,4 +1121,10 @@ const iconCatalog = <GalleryIcon>[
       OtzariaIcons.search_in_comments_24_filled),
   GalleryIcon('search_in_comments_24_regular',
       OtzariaIcons.search_in_comments_24_regular),
+  GalleryIcon('havdalah_24_filled', OtzariaIcons.havdalah_24_filled),
+  GalleryIcon('havdalah_24_regular', OtzariaIcons.havdalah_24_regular),
+  GalleryIcon('matza_24_filled', OtzariaIcons.matza_24_filled),
+  GalleryIcon('matza_24_regular', OtzariaIcons.matza_24_regular),
+  GalleryIcon('tefillin_24_filled', OtzariaIcons.tefillin_24_filled),
+  GalleryIcon('tefillin_24_regular', OtzariaIcons.tefillin_24_regular),
 ];

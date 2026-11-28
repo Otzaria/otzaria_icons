@@ -35,6 +35,9 @@
   by area. `link_parallel` is deprecated (not removed).
 - Every filled clock (`note_`, `library_`, `link_`, `document_`, `alef_clock`) is
   a solid disc or page with the hands knocked out in white.
+- New: `havdalah`, `tefillin` and `matza`, `_regular` and `_filled` (776 glyphs
+  in all). `havdalah` was drawn with 2-unit strokes on a 48 canvas, which is 1.0
+  at 24, finer than the rest of the set.
 
 ## 0.8.0 - 2026-11-12
 

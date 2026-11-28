@@ -822,4 +822,10 @@ const generatedIconExpectations = <String, IconData>{
   'search_in_audio_24_regular': OtzariaIcons.search_in_audio_24_regular,
   'search_in_comments_24_filled': OtzariaIcons.search_in_comments_24_filled,
   'search_in_comments_24_regular': OtzariaIcons.search_in_comments_24_regular,
+  'havdalah_24_filled': OtzariaIcons.havdalah_24_filled,
+  'havdalah_24_regular': OtzariaIcons.havdalah_24_regular,
+  'matza_24_filled': OtzariaIcons.matza_24_filled,
+  'matza_24_regular': OtzariaIcons.matza_24_regular,
+  'tefillin_24_filled': OtzariaIcons.tefillin_24_filled,
+  'tefillin_24_regular': OtzariaIcons.tefillin_24_regular,
 };
