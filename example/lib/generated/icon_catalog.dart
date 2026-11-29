@@ -894,145 +894,15 @@ const iconCatalog = <GalleryIcon>[
   GalleryIcon('note_star_24_regular', OtzariaIcons.note_star_24_regular),
   GalleryIcon('note_tag_24_filled', OtzariaIcons.note_tag_24_filled),
   GalleryIcon('note_tag_24_regular', OtzariaIcons.note_tag_24_regular),
-  GalleryIcon('alef_link_24_filled', OtzariaIcons.alef_link_24_filled),
-  GalleryIcon('alef_link_24_regular', OtzariaIcons.alef_link_24_regular),
-  GalleryIcon('alef_pin_24_filled', OtzariaIcons.alef_pin_24_filled),
-  GalleryIcon('alef_pin_24_regular', OtzariaIcons.alef_pin_24_regular),
-  GalleryIcon('alef_print_24_filled', OtzariaIcons.alef_print_24_filled),
-  GalleryIcon('alef_print_24_regular', OtzariaIcons.alef_print_24_regular),
-  GalleryIcon('alef_question_24_filled', OtzariaIcons.alef_question_24_filled),
   GalleryIcon(
-      'alef_question_24_regular', OtzariaIcons.alef_question_24_regular),
-  GalleryIcon('alef_share_24_filled', OtzariaIcons.alef_share_24_filled),
-  GalleryIcon('alef_share_24_regular', OtzariaIcons.alef_share_24_regular),
-  GalleryIcon('book_audio_24_filled', OtzariaIcons.book_audio_24_filled),
-  GalleryIcon('book_audio_24_regular', OtzariaIcons.book_audio_24_regular),
-  GalleryIcon('book_globe_24_filled', OtzariaIcons.book_globe_24_filled),
-  GalleryIcon('book_globe_24_regular', OtzariaIcons.book_globe_24_regular),
-  GalleryIcon('book_question_24_filled', OtzariaIcons.book_question_24_filled),
+      'book_open_cube_24_filled', OtzariaIcons.book_open_cube_24_filled),
   GalleryIcon(
-      'book_question_24_regular', OtzariaIcons.book_question_24_regular),
-  GalleryIcon(
-      'document_cloud_24_filled', OtzariaIcons.document_cloud_24_filled),
-  GalleryIcon(
-      'document_cloud_24_regular', OtzariaIcons.document_cloud_24_regular),
-  GalleryIcon(
-      'document_search_24_filled', OtzariaIcons.document_search_24_filled),
-  GalleryIcon(
-      'document_search_24_regular', OtzariaIcons.document_search_24_regular),
-  GalleryIcon(
-      'document_settings_24_filled', OtzariaIcons.document_settings_24_filled),
-  GalleryIcon('document_settings_24_regular',
-      OtzariaIcons.document_settings_24_regular),
-  GalleryIcon('library_alef_24_filled', OtzariaIcons.library_alef_24_filled),
-  GalleryIcon('library_alef_24_regular', OtzariaIcons.library_alef_24_regular),
-  GalleryIcon(
-      'library_bookmark_24_filled', OtzariaIcons.library_bookmark_24_filled),
-  GalleryIcon(
-      'library_bookmark_24_regular', OtzariaIcons.library_bookmark_24_regular),
-  GalleryIcon('library_copy_24_filled', OtzariaIcons.library_copy_24_filled),
-  GalleryIcon('library_copy_24_regular', OtzariaIcons.library_copy_24_regular),
-  GalleryIcon('library_eye_24_filled', OtzariaIcons.library_eye_24_filled),
-  GalleryIcon('library_eye_24_regular', OtzariaIcons.library_eye_24_regular),
-  GalleryIcon('library_pin_24_filled', OtzariaIcons.library_pin_24_filled),
-  GalleryIcon('library_pin_24_regular', OtzariaIcons.library_pin_24_regular),
-  GalleryIcon('library_print_24_filled', OtzariaIcons.library_print_24_filled),
-  GalleryIcon(
-      'library_print_24_regular', OtzariaIcons.library_print_24_regular),
-  GalleryIcon(
-      'library_question_24_filled', OtzariaIcons.library_question_24_filled),
-  GalleryIcon(
-      'library_question_24_regular', OtzariaIcons.library_question_24_regular),
-  GalleryIcon('library_sync_24_filled', OtzariaIcons.library_sync_24_filled),
-  GalleryIcon('library_sync_24_regular', OtzariaIcons.library_sync_24_regular),
-  GalleryIcon('note_add_24_filled', OtzariaIcons.note_add_24_filled),
-  GalleryIcon('note_add_24_regular', OtzariaIcons.note_add_24_regular),
-  GalleryIcon('note_alef_24_filled', OtzariaIcons.note_alef_24_filled),
-  GalleryIcon('note_alef_24_regular', OtzariaIcons.note_alef_24_regular),
-  GalleryIcon('note_book_24_filled', OtzariaIcons.note_book_24_filled),
-  GalleryIcon('note_book_24_regular', OtzariaIcons.note_book_24_regular),
-  GalleryIcon('note_bookmark_24_filled', OtzariaIcons.note_bookmark_24_filled),
-  GalleryIcon(
-      'note_bookmark_24_regular', OtzariaIcons.note_bookmark_24_regular),
-  GalleryIcon(
-      'note_checkmark_24_filled', OtzariaIcons.note_checkmark_24_filled),
-  GalleryIcon(
-      'note_checkmark_24_regular', OtzariaIcons.note_checkmark_24_regular),
-  GalleryIcon('note_clock_24_filled', OtzariaIcons.note_clock_24_filled),
-  GalleryIcon('note_clock_24_regular', OtzariaIcons.note_clock_24_regular),
-  GalleryIcon('note_cloud_24_filled', OtzariaIcons.note_cloud_24_filled),
-  GalleryIcon('note_cloud_24_regular', OtzariaIcons.note_cloud_24_regular),
-  GalleryIcon('note_dismiss_24_filled', OtzariaIcons.note_dismiss_24_filled),
-  GalleryIcon('note_dismiss_24_regular', OtzariaIcons.note_dismiss_24_regular),
-  GalleryIcon('note_eye_24_filled', OtzariaIcons.note_eye_24_filled),
-  GalleryIcon('note_eye_24_regular', OtzariaIcons.note_eye_24_regular),
-  GalleryIcon('note_import_24_filled', OtzariaIcons.note_import_24_filled),
-  GalleryIcon('note_import_24_regular', OtzariaIcons.note_import_24_regular),
-  GalleryIcon('note_info_24_filled', OtzariaIcons.note_info_24_filled),
-  GalleryIcon('note_info_24_regular', OtzariaIcons.note_info_24_regular),
-  GalleryIcon('note_link_24_filled', OtzariaIcons.note_link_24_filled),
-  GalleryIcon('note_link_24_regular', OtzariaIcons.note_link_24_regular),
-  GalleryIcon('note_person_24_filled', OtzariaIcons.note_person_24_filled),
-  GalleryIcon('note_person_24_regular', OtzariaIcons.note_person_24_regular),
-  GalleryIcon('note_print_24_filled', OtzariaIcons.note_print_24_filled),
-  GalleryIcon('note_print_24_regular', OtzariaIcons.note_print_24_regular),
-  GalleryIcon('note_settings_24_filled', OtzariaIcons.note_settings_24_filled),
-  GalleryIcon(
-      'note_settings_24_regular', OtzariaIcons.note_settings_24_regular),
-  GalleryIcon('note_share_24_filled', OtzariaIcons.note_share_24_filled),
-  GalleryIcon('note_share_24_regular', OtzariaIcons.note_share_24_regular),
-  GalleryIcon('note_sync_24_filled', OtzariaIcons.note_sync_24_filled),
-  GalleryIcon('note_sync_24_regular', OtzariaIcons.note_sync_24_regular),
-  GalleryIcon(
-      'search_in_cloud_24_filled', OtzariaIcons.search_in_cloud_24_filled),
-  GalleryIcon(
-      'search_in_cloud_24_regular', OtzariaIcons.search_in_cloud_24_regular),
-  GalleryIcon(
-      'search_in_images_24_filled', OtzariaIcons.search_in_images_24_filled),
-  GalleryIcon(
-      'search_in_images_24_regular', OtzariaIcons.search_in_images_24_regular),
+      'book_open_cube_24_regular', OtzariaIcons.book_open_cube_24_regular),
+  GalleryIcon('alef_audio_24_filled', OtzariaIcons.alef_audio_24_filled),
+  GalleryIcon('alef_audio_24_regular', OtzariaIcons.alef_audio_24_regular),
   GalleryIcon('alef_bookmark_24_filled', OtzariaIcons.alef_bookmark_24_filled),
   GalleryIcon(
       'alef_bookmark_24_regular', OtzariaIcons.alef_bookmark_24_regular),
-  GalleryIcon('alef_history_24_filled', OtzariaIcons.alef_history_24_filled),
-  GalleryIcon('alef_history_24_regular', OtzariaIcons.alef_history_24_regular),
-  GalleryIcon(
-      'document_folder_24_filled', OtzariaIcons.document_folder_24_filled),
-  GalleryIcon(
-      'document_folder_24_regular', OtzariaIcons.document_folder_24_regular),
-  GalleryIcon('note_audio_24_filled', OtzariaIcons.note_audio_24_filled),
-  GalleryIcon('note_audio_24_regular', OtzariaIcons.note_audio_24_regular),
-  GalleryIcon('note_calendar_24_filled', OtzariaIcons.note_calendar_24_filled),
-  GalleryIcon(
-      'note_calendar_24_regular', OtzariaIcons.note_calendar_24_regular),
-  GalleryIcon('note_comment_24_filled', OtzariaIcons.note_comment_24_filled),
-  GalleryIcon('note_comment_24_regular', OtzariaIcons.note_comment_24_regular),
-  GalleryIcon('note_folder_24_filled', OtzariaIcons.note_folder_24_filled),
-  GalleryIcon('note_folder_24_regular', OtzariaIcons.note_folder_24_regular),
-  GalleryIcon('note_history_24_filled', OtzariaIcons.note_history_24_filled),
-  GalleryIcon('note_history_24_regular', OtzariaIcons.note_history_24_regular),
-  GalleryIcon('note_idea_24_filled', OtzariaIcons.note_idea_24_filled),
-  GalleryIcon('note_idea_24_regular', OtzariaIcons.note_idea_24_regular),
-  GalleryIcon('note_image_24_filled', OtzariaIcons.note_image_24_filled),
-  GalleryIcon('note_image_24_regular', OtzariaIcons.note_image_24_regular),
-  GalleryIcon('note_number_24_filled', OtzariaIcons.note_number_24_filled),
-  GalleryIcon('note_number_24_regular', OtzariaIcons.note_number_24_regular),
-  GalleryIcon('note_question_24_filled', OtzariaIcons.note_question_24_filled),
-  GalleryIcon(
-      'note_question_24_regular', OtzariaIcons.note_question_24_regular),
-  GalleryIcon('note_quote_24_filled', OtzariaIcons.note_quote_24_filled),
-  GalleryIcon('note_quote_24_regular', OtzariaIcons.note_quote_24_regular),
-  GalleryIcon('alef_idea_24_filled', OtzariaIcons.alef_idea_24_filled),
-  GalleryIcon('alef_idea_24_regular', OtzariaIcons.alef_idea_24_regular),
-  GalleryIcon('book_idea_24_filled', OtzariaIcons.book_idea_24_filled),
-  GalleryIcon('book_idea_24_regular', OtzariaIcons.book_idea_24_regular),
-  GalleryIcon('document_idea_24_filled', OtzariaIcons.document_idea_24_filled),
-  GalleryIcon(
-      'document_idea_24_regular', OtzariaIcons.document_idea_24_regular),
-  GalleryIcon('library_idea_24_filled', OtzariaIcons.library_idea_24_filled),
-  GalleryIcon('library_idea_24_regular', OtzariaIcons.library_idea_24_regular),
-  GalleryIcon('alef_audio_24_filled', OtzariaIcons.alef_audio_24_filled),
-  GalleryIcon('alef_audio_24_regular', OtzariaIcons.alef_audio_24_regular),
   GalleryIcon('alef_calendar_24_filled', OtzariaIcons.alef_calendar_24_filled),
   GalleryIcon(
       'alef_calendar_24_regular', OtzariaIcons.alef_calendar_24_regular),
@@ -1040,20 +910,58 @@ const iconCatalog = <GalleryIcon>[
   GalleryIcon('alef_comment_24_regular', OtzariaIcons.alef_comment_24_regular),
   GalleryIcon('alef_folder_24_filled', OtzariaIcons.alef_folder_24_filled),
   GalleryIcon('alef_folder_24_regular', OtzariaIcons.alef_folder_24_regular),
+  GalleryIcon('alef_history_24_filled', OtzariaIcons.alef_history_24_filled),
+  GalleryIcon('alef_history_24_regular', OtzariaIcons.alef_history_24_regular),
+  GalleryIcon('alef_idea_24_filled', OtzariaIcons.alef_idea_24_filled),
+  GalleryIcon('alef_idea_24_regular', OtzariaIcons.alef_idea_24_regular),
   GalleryIcon('alef_image_24_filled', OtzariaIcons.alef_image_24_filled),
   GalleryIcon('alef_image_24_regular', OtzariaIcons.alef_image_24_regular),
+  GalleryIcon('alef_link_24_filled', OtzariaIcons.alef_link_24_filled),
+  GalleryIcon('alef_link_24_regular', OtzariaIcons.alef_link_24_regular),
+  GalleryIcon('alef_location_24_filled', OtzariaIcons.alef_location_24_filled),
+  GalleryIcon(
+      'alef_location_24_regular', OtzariaIcons.alef_location_24_regular),
   GalleryIcon('alef_person_24_filled', OtzariaIcons.alef_person_24_filled),
   GalleryIcon('alef_person_24_regular', OtzariaIcons.alef_person_24_regular),
+  GalleryIcon('alef_pin_24_filled', OtzariaIcons.alef_pin_24_filled),
+  GalleryIcon('alef_pin_24_regular', OtzariaIcons.alef_pin_24_regular),
+  GalleryIcon('alef_print_24_filled', OtzariaIcons.alef_print_24_filled),
+  GalleryIcon('alef_print_24_regular', OtzariaIcons.alef_print_24_regular),
+  GalleryIcon('alef_question_24_filled', OtzariaIcons.alef_question_24_filled),
+  GalleryIcon(
+      'alef_question_24_regular', OtzariaIcons.alef_question_24_regular),
   GalleryIcon('alef_quote_24_filled', OtzariaIcons.alef_quote_24_filled),
   GalleryIcon('alef_quote_24_regular', OtzariaIcons.alef_quote_24_regular),
+  GalleryIcon('alef_share_24_filled', OtzariaIcons.alef_share_24_filled),
+  GalleryIcon('alef_share_24_regular', OtzariaIcons.alef_share_24_regular),
+  GalleryIcon('alef_sort_24_filled', OtzariaIcons.alef_sort_24_filled),
+  GalleryIcon('alef_sort_24_regular', OtzariaIcons.alef_sort_24_regular),
+  GalleryIcon('alef_unlock_24_filled', OtzariaIcons.alef_unlock_24_filled),
+  GalleryIcon('alef_unlock_24_regular', OtzariaIcons.alef_unlock_24_regular),
+  GalleryIcon('book_audio_24_filled', OtzariaIcons.book_audio_24_filled),
+  GalleryIcon('book_audio_24_regular', OtzariaIcons.book_audio_24_regular),
   GalleryIcon('book_comment_24_filled', OtzariaIcons.book_comment_24_filled),
   GalleryIcon('book_comment_24_regular', OtzariaIcons.book_comment_24_regular),
   GalleryIcon('book_folder_24_filled', OtzariaIcons.book_folder_24_filled),
   GalleryIcon('book_folder_24_regular', OtzariaIcons.book_folder_24_regular),
+  GalleryIcon('book_globe_24_filled', OtzariaIcons.book_globe_24_filled),
+  GalleryIcon('book_globe_24_regular', OtzariaIcons.book_globe_24_regular),
+  GalleryIcon('book_idea_24_filled', OtzariaIcons.book_idea_24_filled),
+  GalleryIcon('book_idea_24_regular', OtzariaIcons.book_idea_24_regular),
   GalleryIcon('book_image_24_filled', OtzariaIcons.book_image_24_filled),
   GalleryIcon('book_image_24_regular', OtzariaIcons.book_image_24_regular),
+  GalleryIcon('book_location_24_filled', OtzariaIcons.book_location_24_filled),
+  GalleryIcon(
+      'book_location_24_regular', OtzariaIcons.book_location_24_regular),
+  GalleryIcon('book_question_24_filled', OtzariaIcons.book_question_24_filled),
+  GalleryIcon(
+      'book_question_24_regular', OtzariaIcons.book_question_24_regular),
   GalleryIcon('book_quote_24_filled', OtzariaIcons.book_quote_24_filled),
   GalleryIcon('book_quote_24_regular', OtzariaIcons.book_quote_24_regular),
+  GalleryIcon('book_sort_24_filled', OtzariaIcons.book_sort_24_filled),
+  GalleryIcon('book_sort_24_regular', OtzariaIcons.book_sort_24_regular),
+  GalleryIcon('book_unlock_24_filled', OtzariaIcons.book_unlock_24_filled),
+  GalleryIcon('book_unlock_24_regular', OtzariaIcons.book_unlock_24_regular),
   GalleryIcon(
       'document_bookmark_24_filled', OtzariaIcons.document_bookmark_24_filled),
   GalleryIcon('document_bookmark_24_regular',
@@ -1063,28 +971,68 @@ const iconCatalog = <GalleryIcon>[
   GalleryIcon('document_calendar_24_regular',
       OtzariaIcons.document_calendar_24_regular),
   GalleryIcon(
+      'document_cloud_24_filled', OtzariaIcons.document_cloud_24_filled),
+  GalleryIcon(
+      'document_cloud_24_regular', OtzariaIcons.document_cloud_24_regular),
+  GalleryIcon(
       'document_comment_24_filled', OtzariaIcons.document_comment_24_filled),
   GalleryIcon(
       'document_comment_24_regular', OtzariaIcons.document_comment_24_regular),
   GalleryIcon(
+      'document_folder_24_filled', OtzariaIcons.document_folder_24_filled),
+  GalleryIcon(
+      'document_folder_24_regular', OtzariaIcons.document_folder_24_regular),
+  GalleryIcon(
       'document_history_24_filled', OtzariaIcons.document_history_24_filled),
   GalleryIcon(
       'document_history_24_regular', OtzariaIcons.document_history_24_regular),
+  GalleryIcon('document_idea_24_filled', OtzariaIcons.document_idea_24_filled),
+  GalleryIcon(
+      'document_idea_24_regular', OtzariaIcons.document_idea_24_regular),
   GalleryIcon(
       'document_image_24_filled', OtzariaIcons.document_image_24_filled),
   GalleryIcon(
       'document_image_24_regular', OtzariaIcons.document_image_24_regular),
   GalleryIcon(
+      'document_location_24_filled', OtzariaIcons.document_location_24_filled),
+  GalleryIcon('document_location_24_regular',
+      OtzariaIcons.document_location_24_regular),
+  GalleryIcon(
       'document_person_24_filled', OtzariaIcons.document_person_24_filled),
   GalleryIcon(
       'document_person_24_regular', OtzariaIcons.document_person_24_regular),
+  GalleryIcon('document_pin_24_filled', OtzariaIcons.document_pin_24_filled),
+  GalleryIcon('document_pin_24_regular', OtzariaIcons.document_pin_24_regular),
   GalleryIcon(
       'document_quote_24_filled', OtzariaIcons.document_quote_24_filled),
   GalleryIcon(
       'document_quote_24_regular', OtzariaIcons.document_quote_24_regular),
+  GalleryIcon(
+      'document_search_24_filled', OtzariaIcons.document_search_24_filled),
+  GalleryIcon(
+      'document_search_24_regular', OtzariaIcons.document_search_24_regular),
+  GalleryIcon(
+      'document_settings_24_filled', OtzariaIcons.document_settings_24_filled),
+  GalleryIcon('document_settings_24_regular',
+      OtzariaIcons.document_settings_24_regular),
+  GalleryIcon('document_sort_24_filled', OtzariaIcons.document_sort_24_filled),
+  GalleryIcon(
+      'document_sort_24_regular', OtzariaIcons.document_sort_24_regular),
+  GalleryIcon(
+      'document_unlock_24_filled', OtzariaIcons.document_unlock_24_filled),
+  GalleryIcon(
+      'document_unlock_24_regular', OtzariaIcons.document_unlock_24_regular),
+  GalleryIcon('havdalah_24_filled', OtzariaIcons.havdalah_24_filled),
+  GalleryIcon('havdalah_24_regular', OtzariaIcons.havdalah_24_regular),
+  GalleryIcon('library_alef_24_filled', OtzariaIcons.library_alef_24_filled),
+  GalleryIcon('library_alef_24_regular', OtzariaIcons.library_alef_24_regular),
   GalleryIcon('library_audio_24_filled', OtzariaIcons.library_audio_24_filled),
   GalleryIcon(
       'library_audio_24_regular', OtzariaIcons.library_audio_24_regular),
+  GalleryIcon(
+      'library_bookmark_24_filled', OtzariaIcons.library_bookmark_24_filled),
+  GalleryIcon(
+      'library_bookmark_24_regular', OtzariaIcons.library_bookmark_24_regular),
   GalleryIcon(
       'library_calendar_24_filled', OtzariaIcons.library_calendar_24_filled),
   GalleryIcon(
@@ -1093,83 +1041,139 @@ const iconCatalog = <GalleryIcon>[
       'library_comment_24_filled', OtzariaIcons.library_comment_24_filled),
   GalleryIcon(
       'library_comment_24_regular', OtzariaIcons.library_comment_24_regular),
+  GalleryIcon('library_copy_24_filled', OtzariaIcons.library_copy_24_filled),
+  GalleryIcon('library_copy_24_regular', OtzariaIcons.library_copy_24_regular),
+  GalleryIcon('library_eye_24_filled', OtzariaIcons.library_eye_24_filled),
+  GalleryIcon('library_eye_24_regular', OtzariaIcons.library_eye_24_regular),
   GalleryIcon(
       'library_history_24_filled', OtzariaIcons.library_history_24_filled),
   GalleryIcon(
       'library_history_24_regular', OtzariaIcons.library_history_24_regular),
+  GalleryIcon('library_idea_24_filled', OtzariaIcons.library_idea_24_filled),
+  GalleryIcon('library_idea_24_regular', OtzariaIcons.library_idea_24_regular),
   GalleryIcon('library_image_24_filled', OtzariaIcons.library_image_24_filled),
   GalleryIcon(
       'library_image_24_regular', OtzariaIcons.library_image_24_regular),
   GalleryIcon(
-      'library_number_24_filled', OtzariaIcons.library_number_24_filled),
-  GalleryIcon(
-      'library_number_24_regular', OtzariaIcons.library_number_24_regular),
-  GalleryIcon('library_quote_24_filled', OtzariaIcons.library_quote_24_filled),
-  GalleryIcon(
-      'library_quote_24_regular', OtzariaIcons.library_quote_24_regular),
-  GalleryIcon('note_auto_24_filled', OtzariaIcons.note_auto_24_filled),
-  GalleryIcon('note_auto_24_regular', OtzariaIcons.note_auto_24_regular),
-  GalleryIcon('note_bell_24_filled', OtzariaIcons.note_bell_24_filled),
-  GalleryIcon('note_bell_24_regular', OtzariaIcons.note_bell_24_regular),
-  GalleryIcon('note_database_24_filled', OtzariaIcons.note_database_24_filled),
-  GalleryIcon(
-      'note_database_24_regular', OtzariaIcons.note_database_24_regular),
-  GalleryIcon(
-      'search_in_audio_24_filled', OtzariaIcons.search_in_audio_24_filled),
-  GalleryIcon(
-      'search_in_audio_24_regular', OtzariaIcons.search_in_audio_24_regular),
-  GalleryIcon('search_in_comments_24_filled',
-      OtzariaIcons.search_in_comments_24_filled),
-  GalleryIcon('search_in_comments_24_regular',
-      OtzariaIcons.search_in_comments_24_regular),
-  GalleryIcon('havdalah_24_filled', OtzariaIcons.havdalah_24_filled),
-  GalleryIcon('havdalah_24_regular', OtzariaIcons.havdalah_24_regular),
-  GalleryIcon('matza_24_filled', OtzariaIcons.matza_24_filled),
-  GalleryIcon('matza_24_regular', OtzariaIcons.matza_24_regular),
-  GalleryIcon('tefillin_24_filled', OtzariaIcons.tefillin_24_filled),
-  GalleryIcon('tefillin_24_regular', OtzariaIcons.tefillin_24_regular),
-  GalleryIcon('alef_location_24_filled', OtzariaIcons.alef_location_24_filled),
-  GalleryIcon(
-      'alef_location_24_regular', OtzariaIcons.alef_location_24_regular),
-  GalleryIcon('book_location_24_filled', OtzariaIcons.book_location_24_filled),
-  GalleryIcon(
-      'book_location_24_regular', OtzariaIcons.book_location_24_regular),
-  GalleryIcon(
-      'document_location_24_filled', OtzariaIcons.document_location_24_filled),
-  GalleryIcon('document_location_24_regular',
-      OtzariaIcons.document_location_24_regular),
-  GalleryIcon(
       'library_location_24_filled', OtzariaIcons.library_location_24_filled),
   GalleryIcon(
       'library_location_24_regular', OtzariaIcons.library_location_24_regular),
-  GalleryIcon('note_location_24_filled', OtzariaIcons.note_location_24_filled),
   GalleryIcon(
-      'note_location_24_regular', OtzariaIcons.note_location_24_regular),
-  GalleryIcon('alef_sort_24_filled', OtzariaIcons.alef_sort_24_filled),
-  GalleryIcon('alef_sort_24_regular', OtzariaIcons.alef_sort_24_regular),
-  GalleryIcon('alef_unlock_24_filled', OtzariaIcons.alef_unlock_24_filled),
-  GalleryIcon('alef_unlock_24_regular', OtzariaIcons.alef_unlock_24_regular),
-  GalleryIcon('book_sort_24_filled', OtzariaIcons.book_sort_24_filled),
-  GalleryIcon('book_sort_24_regular', OtzariaIcons.book_sort_24_regular),
-  GalleryIcon('book_unlock_24_filled', OtzariaIcons.book_unlock_24_filled),
-  GalleryIcon('book_unlock_24_regular', OtzariaIcons.book_unlock_24_regular),
-  GalleryIcon('document_pin_24_filled', OtzariaIcons.document_pin_24_filled),
-  GalleryIcon('document_pin_24_regular', OtzariaIcons.document_pin_24_regular),
-  GalleryIcon('document_sort_24_filled', OtzariaIcons.document_sort_24_filled),
+      'library_number_24_filled', OtzariaIcons.library_number_24_filled),
   GalleryIcon(
-      'document_sort_24_regular', OtzariaIcons.document_sort_24_regular),
+      'library_number_24_regular', OtzariaIcons.library_number_24_regular),
+  GalleryIcon('library_pin_24_filled', OtzariaIcons.library_pin_24_filled),
+  GalleryIcon('library_pin_24_regular', OtzariaIcons.library_pin_24_regular),
+  GalleryIcon('library_print_24_filled', OtzariaIcons.library_print_24_filled),
   GalleryIcon(
-      'document_unlock_24_filled', OtzariaIcons.document_unlock_24_filled),
+      'library_print_24_regular', OtzariaIcons.library_print_24_regular),
   GalleryIcon(
-      'document_unlock_24_regular', OtzariaIcons.document_unlock_24_regular),
+      'library_question_24_filled', OtzariaIcons.library_question_24_filled),
+  GalleryIcon(
+      'library_question_24_regular', OtzariaIcons.library_question_24_regular),
+  GalleryIcon('library_quote_24_filled', OtzariaIcons.library_quote_24_filled),
+  GalleryIcon(
+      'library_quote_24_regular', OtzariaIcons.library_quote_24_regular),
   GalleryIcon('library_sort_24_filled', OtzariaIcons.library_sort_24_filled),
   GalleryIcon('library_sort_24_regular', OtzariaIcons.library_sort_24_regular),
+  GalleryIcon('library_sync_24_filled', OtzariaIcons.library_sync_24_filled),
+  GalleryIcon('library_sync_24_regular', OtzariaIcons.library_sync_24_regular),
   GalleryIcon(
       'library_unlock_24_filled', OtzariaIcons.library_unlock_24_filled),
   GalleryIcon(
       'library_unlock_24_regular', OtzariaIcons.library_unlock_24_regular),
+  GalleryIcon('matza_24_filled', OtzariaIcons.matza_24_filled),
+  GalleryIcon('matza_24_regular', OtzariaIcons.matza_24_regular),
+  GalleryIcon('note_add_24_filled', OtzariaIcons.note_add_24_filled),
+  GalleryIcon('note_add_24_regular', OtzariaIcons.note_add_24_regular),
+  GalleryIcon('note_alef_24_filled', OtzariaIcons.note_alef_24_filled),
+  GalleryIcon('note_alef_24_regular', OtzariaIcons.note_alef_24_regular),
+  GalleryIcon('note_audio_24_filled', OtzariaIcons.note_audio_24_filled),
+  GalleryIcon('note_audio_24_regular', OtzariaIcons.note_audio_24_regular),
+  GalleryIcon('note_auto_24_filled', OtzariaIcons.note_auto_24_filled),
+  GalleryIcon('note_auto_24_regular', OtzariaIcons.note_auto_24_regular),
+  GalleryIcon('note_bell_24_filled', OtzariaIcons.note_bell_24_filled),
+  GalleryIcon('note_bell_24_regular', OtzariaIcons.note_bell_24_regular),
+  GalleryIcon('note_book_24_filled', OtzariaIcons.note_book_24_filled),
+  GalleryIcon('note_book_24_regular', OtzariaIcons.note_book_24_regular),
+  GalleryIcon('note_bookmark_24_filled', OtzariaIcons.note_bookmark_24_filled),
+  GalleryIcon(
+      'note_bookmark_24_regular', OtzariaIcons.note_bookmark_24_regular),
+  GalleryIcon('note_calendar_24_filled', OtzariaIcons.note_calendar_24_filled),
+  GalleryIcon(
+      'note_calendar_24_regular', OtzariaIcons.note_calendar_24_regular),
+  GalleryIcon(
+      'note_checkmark_24_filled', OtzariaIcons.note_checkmark_24_filled),
+  GalleryIcon(
+      'note_checkmark_24_regular', OtzariaIcons.note_checkmark_24_regular),
+  GalleryIcon('note_clock_24_filled', OtzariaIcons.note_clock_24_filled),
+  GalleryIcon('note_clock_24_regular', OtzariaIcons.note_clock_24_regular),
+  GalleryIcon('note_cloud_24_filled', OtzariaIcons.note_cloud_24_filled),
+  GalleryIcon('note_cloud_24_regular', OtzariaIcons.note_cloud_24_regular),
+  GalleryIcon('note_comment_24_filled', OtzariaIcons.note_comment_24_filled),
+  GalleryIcon('note_comment_24_regular', OtzariaIcons.note_comment_24_regular),
+  GalleryIcon('note_database_24_filled', OtzariaIcons.note_database_24_filled),
+  GalleryIcon(
+      'note_database_24_regular', OtzariaIcons.note_database_24_regular),
+  GalleryIcon('note_dismiss_24_filled', OtzariaIcons.note_dismiss_24_filled),
+  GalleryIcon('note_dismiss_24_regular', OtzariaIcons.note_dismiss_24_regular),
+  GalleryIcon('note_eye_24_filled', OtzariaIcons.note_eye_24_filled),
+  GalleryIcon('note_eye_24_regular', OtzariaIcons.note_eye_24_regular),
+  GalleryIcon('note_folder_24_filled', OtzariaIcons.note_folder_24_filled),
+  GalleryIcon('note_folder_24_regular', OtzariaIcons.note_folder_24_regular),
+  GalleryIcon('note_history_24_filled', OtzariaIcons.note_history_24_filled),
+  GalleryIcon('note_history_24_regular', OtzariaIcons.note_history_24_regular),
+  GalleryIcon('note_idea_24_filled', OtzariaIcons.note_idea_24_filled),
+  GalleryIcon('note_idea_24_regular', OtzariaIcons.note_idea_24_regular),
+  GalleryIcon('note_image_24_filled', OtzariaIcons.note_image_24_filled),
+  GalleryIcon('note_image_24_regular', OtzariaIcons.note_image_24_regular),
+  GalleryIcon('note_import_24_filled', OtzariaIcons.note_import_24_filled),
+  GalleryIcon('note_import_24_regular', OtzariaIcons.note_import_24_regular),
+  GalleryIcon('note_info_24_filled', OtzariaIcons.note_info_24_filled),
+  GalleryIcon('note_info_24_regular', OtzariaIcons.note_info_24_regular),
+  GalleryIcon('note_link_24_filled', OtzariaIcons.note_link_24_filled),
+  GalleryIcon('note_link_24_regular', OtzariaIcons.note_link_24_regular),
+  GalleryIcon('note_location_24_filled', OtzariaIcons.note_location_24_filled),
+  GalleryIcon(
+      'note_location_24_regular', OtzariaIcons.note_location_24_regular),
+  GalleryIcon('note_number_24_filled', OtzariaIcons.note_number_24_filled),
+  GalleryIcon('note_number_24_regular', OtzariaIcons.note_number_24_regular),
+  GalleryIcon('note_person_24_filled', OtzariaIcons.note_person_24_filled),
+  GalleryIcon('note_person_24_regular', OtzariaIcons.note_person_24_regular),
+  GalleryIcon('note_print_24_filled', OtzariaIcons.note_print_24_filled),
+  GalleryIcon('note_print_24_regular', OtzariaIcons.note_print_24_regular),
+  GalleryIcon('note_question_24_filled', OtzariaIcons.note_question_24_filled),
+  GalleryIcon(
+      'note_question_24_regular', OtzariaIcons.note_question_24_regular),
+  GalleryIcon('note_quote_24_filled', OtzariaIcons.note_quote_24_filled),
+  GalleryIcon('note_quote_24_regular', OtzariaIcons.note_quote_24_regular),
+  GalleryIcon('note_settings_24_filled', OtzariaIcons.note_settings_24_filled),
+  GalleryIcon(
+      'note_settings_24_regular', OtzariaIcons.note_settings_24_regular),
+  GalleryIcon('note_share_24_filled', OtzariaIcons.note_share_24_filled),
+  GalleryIcon('note_share_24_regular', OtzariaIcons.note_share_24_regular),
   GalleryIcon('note_sort_24_filled', OtzariaIcons.note_sort_24_filled),
   GalleryIcon('note_sort_24_regular', OtzariaIcons.note_sort_24_regular),
+  GalleryIcon('note_sync_24_filled', OtzariaIcons.note_sync_24_filled),
+  GalleryIcon('note_sync_24_regular', OtzariaIcons.note_sync_24_regular),
   GalleryIcon('note_unlock_24_filled', OtzariaIcons.note_unlock_24_filled),
   GalleryIcon('note_unlock_24_regular', OtzariaIcons.note_unlock_24_regular),
+  GalleryIcon(
+      'search_in_audio_24_filled', OtzariaIcons.search_in_audio_24_filled),
+  GalleryIcon(
+      'search_in_audio_24_regular', OtzariaIcons.search_in_audio_24_regular),
+  GalleryIcon(
+      'search_in_cloud_24_filled', OtzariaIcons.search_in_cloud_24_filled),
+  GalleryIcon(
+      'search_in_cloud_24_regular', OtzariaIcons.search_in_cloud_24_regular),
+  GalleryIcon('search_in_comments_24_filled',
+      OtzariaIcons.search_in_comments_24_filled),
+  GalleryIcon('search_in_comments_24_regular',
+      OtzariaIcons.search_in_comments_24_regular),
+  GalleryIcon(
+      'search_in_images_24_filled', OtzariaIcons.search_in_images_24_filled),
+  GalleryIcon(
+      'search_in_images_24_regular', OtzariaIcons.search_in_images_24_regular),
+  GalleryIcon('tefillin_24_filled', OtzariaIcons.tefillin_24_filled),
+  GalleryIcon('tefillin_24_regular', OtzariaIcons.tefillin_24_regular),
 ];
