@@ -11790,3 +11790,333 @@ icons:
     author: Otzaria contributors
     license: GPL-3.0-only
     upstream_commit: null
+  - id: icon-0816
+    name: alef_sort_24_filled
+    source: assets_src/svg/alef_sort_24_filled.svg
+    codepoint: 0xe312
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0817
+    name: alef_sort_24_regular
+    source: assets_src/svg/alef_sort_24_regular.svg
+    codepoint: 0xe313
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0818
+    name: alef_unlock_24_filled
+    source: assets_src/svg/alef_unlock_24_filled.svg
+    codepoint: 0xe314
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0819
+    name: alef_unlock_24_regular
+    source: assets_src/svg/alef_unlock_24_regular.svg
+    codepoint: 0xe315
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0820
+    name: book_sort_24_filled
+    source: assets_src/svg/book_sort_24_filled.svg
+    codepoint: 0xe316
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0821
+    name: book_sort_24_regular
+    source: assets_src/svg/book_sort_24_regular.svg
+    codepoint: 0xe317
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0822
+    name: book_unlock_24_filled
+    source: assets_src/svg/book_unlock_24_filled.svg
+    codepoint: 0xe318
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0823
+    name: book_unlock_24_regular
+    source: assets_src/svg/book_unlock_24_regular.svg
+    codepoint: 0xe319
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0824
+    name: document_pin_24_filled
+    source: assets_src/svg/document_pin_24_filled.svg
+    codepoint: 0xe31a
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0825
+    name: document_pin_24_regular
+    source: assets_src/svg/document_pin_24_regular.svg
+    codepoint: 0xe31b
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0826
+    name: document_sort_24_filled
+    source: assets_src/svg/document_sort_24_filled.svg
+    codepoint: 0xe31c
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0827
+    name: document_sort_24_regular
+    source: assets_src/svg/document_sort_24_regular.svg
+    codepoint: 0xe31d
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0828
+    name: document_unlock_24_filled
+    source: assets_src/svg/document_unlock_24_filled.svg
+    codepoint: 0xe31e
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0829
+    name: document_unlock_24_regular
+    source: assets_src/svg/document_unlock_24_regular.svg
+    codepoint: 0xe31f
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0830
+    name: library_sort_24_filled
+    source: assets_src/svg/library_sort_24_filled.svg
+    codepoint: 0xe320
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0831
+    name: library_sort_24_regular
+    source: assets_src/svg/library_sort_24_regular.svg
+    codepoint: 0xe321
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0832
+    name: library_unlock_24_filled
+    source: assets_src/svg/library_unlock_24_filled.svg
+    codepoint: 0xe322
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0833
+    name: library_unlock_24_regular
+    source: assets_src/svg/library_unlock_24_regular.svg
+    codepoint: 0xe323
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0834
+    name: note_sort_24_filled
+    source: assets_src/svg/note_sort_24_filled.svg
+    codepoint: 0xe324
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0835
+    name: note_sort_24_regular
+    source: assets_src/svg/note_sort_24_regular.svg
+    codepoint: 0xe325
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0836
+    name: note_unlock_24_filled
+    source: assets_src/svg/note_unlock_24_filled.svg
+    codepoint: 0xe326
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0837
+    name: note_unlock_24_regular
+    source: assets_src/svg/note_unlock_24_regular.svg
+    codepoint: 0xe327
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null

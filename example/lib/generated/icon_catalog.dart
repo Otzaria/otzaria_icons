@@ -1144,4 +1144,31 @@ const iconCatalog = <GalleryIcon>[
   GalleryIcon('note_location_24_filled', OtzariaIcons.note_location_24_filled),
   GalleryIcon(
       'note_location_24_regular', OtzariaIcons.note_location_24_regular),
+  GalleryIcon('alef_sort_24_filled', OtzariaIcons.alef_sort_24_filled),
+  GalleryIcon('alef_sort_24_regular', OtzariaIcons.alef_sort_24_regular),
+  GalleryIcon('alef_unlock_24_filled', OtzariaIcons.alef_unlock_24_filled),
+  GalleryIcon('alef_unlock_24_regular', OtzariaIcons.alef_unlock_24_regular),
+  GalleryIcon('book_sort_24_filled', OtzariaIcons.book_sort_24_filled),
+  GalleryIcon('book_sort_24_regular', OtzariaIcons.book_sort_24_regular),
+  GalleryIcon('book_unlock_24_filled', OtzariaIcons.book_unlock_24_filled),
+  GalleryIcon('book_unlock_24_regular', OtzariaIcons.book_unlock_24_regular),
+  GalleryIcon('document_pin_24_filled', OtzariaIcons.document_pin_24_filled),
+  GalleryIcon('document_pin_24_regular', OtzariaIcons.document_pin_24_regular),
+  GalleryIcon('document_sort_24_filled', OtzariaIcons.document_sort_24_filled),
+  GalleryIcon(
+      'document_sort_24_regular', OtzariaIcons.document_sort_24_regular),
+  GalleryIcon(
+      'document_unlock_24_filled', OtzariaIcons.document_unlock_24_filled),
+  GalleryIcon(
+      'document_unlock_24_regular', OtzariaIcons.document_unlock_24_regular),
+  GalleryIcon('library_sort_24_filled', OtzariaIcons.library_sort_24_filled),
+  GalleryIcon('library_sort_24_regular', OtzariaIcons.library_sort_24_regular),
+  GalleryIcon(
+      'library_unlock_24_filled', OtzariaIcons.library_unlock_24_filled),
+  GalleryIcon(
+      'library_unlock_24_regular', OtzariaIcons.library_unlock_24_regular),
+  GalleryIcon('note_sort_24_filled', OtzariaIcons.note_sort_24_filled),
+  GalleryIcon('note_sort_24_regular', OtzariaIcons.note_sort_24_regular),
+  GalleryIcon('note_unlock_24_filled', OtzariaIcons.note_unlock_24_filled),
+  GalleryIcon('note_unlock_24_regular', OtzariaIcons.note_unlock_24_regular),
 ];

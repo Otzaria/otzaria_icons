@@ -5515,6 +5515,160 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
+  /// `alef_sort_24_filled.svg`
+  static const IconData alef_sort_24_filled = IconData(
+    0xe312,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_sort_24_regular.svg`
+  static const IconData alef_sort_24_regular = IconData(
+    0xe313,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_unlock_24_filled.svg`
+  static const IconData alef_unlock_24_filled = IconData(
+    0xe314,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_unlock_24_regular.svg`
+  static const IconData alef_unlock_24_regular = IconData(
+    0xe315,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_sort_24_filled.svg`
+  static const IconData book_sort_24_filled = IconData(
+    0xe316,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_sort_24_regular.svg`
+  static const IconData book_sort_24_regular = IconData(
+    0xe317,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_unlock_24_filled.svg`
+  static const IconData book_unlock_24_filled = IconData(
+    0xe318,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_unlock_24_regular.svg`
+  static const IconData book_unlock_24_regular = IconData(
+    0xe319,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_pin_24_filled.svg`
+  static const IconData document_pin_24_filled = IconData(
+    0xe31a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_pin_24_regular.svg`
+  static const IconData document_pin_24_regular = IconData(
+    0xe31b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_sort_24_filled.svg`
+  static const IconData document_sort_24_filled = IconData(
+    0xe31c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_sort_24_regular.svg`
+  static const IconData document_sort_24_regular = IconData(
+    0xe31d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_unlock_24_filled.svg`
+  static const IconData document_unlock_24_filled = IconData(
+    0xe31e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_unlock_24_regular.svg`
+  static const IconData document_unlock_24_regular = IconData(
+    0xe31f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_sort_24_filled.svg`
+  static const IconData library_sort_24_filled = IconData(
+    0xe320,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_sort_24_regular.svg`
+  static const IconData library_sort_24_regular = IconData(
+    0xe321,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_unlock_24_filled.svg`
+  static const IconData library_unlock_24_filled = IconData(
+    0xe322,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_unlock_24_regular.svg`
+  static const IconData library_unlock_24_regular = IconData(
+    0xe323,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_sort_24_filled.svg`
+  static const IconData note_sort_24_filled = IconData(
+    0xe324,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_sort_24_regular.svg`
+  static const IconData note_sort_24_regular = IconData(
+    0xe325,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_unlock_24_filled.svg`
+  static const IconData note_unlock_24_filled = IconData(
+    0xe326,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_unlock_24_regular.svg`
+  static const IconData note_unlock_24_regular = IconData(
+    0xe327,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
   /// Every icon in this library, keyed by its name.
   static const Map<String, IconData> allIcons = <String, IconData>{
     'book_24_filled': book_24_filled,
@@ -6312,5 +6466,27 @@ abstract final class OtzariaIcons {
     'library_location_24_regular': library_location_24_regular,
     'note_location_24_filled': note_location_24_filled,
     'note_location_24_regular': note_location_24_regular,
+    'alef_sort_24_filled': alef_sort_24_filled,
+    'alef_sort_24_regular': alef_sort_24_regular,
+    'alef_unlock_24_filled': alef_unlock_24_filled,
+    'alef_unlock_24_regular': alef_unlock_24_regular,
+    'book_sort_24_filled': book_sort_24_filled,
+    'book_sort_24_regular': book_sort_24_regular,
+    'book_unlock_24_filled': book_unlock_24_filled,
+    'book_unlock_24_regular': book_unlock_24_regular,
+    'document_pin_24_filled': document_pin_24_filled,
+    'document_pin_24_regular': document_pin_24_regular,
+    'document_sort_24_filled': document_sort_24_filled,
+    'document_sort_24_regular': document_sort_24_regular,
+    'document_unlock_24_filled': document_unlock_24_filled,
+    'document_unlock_24_regular': document_unlock_24_regular,
+    'library_sort_24_filled': library_sort_24_filled,
+    'library_sort_24_regular': library_sort_24_regular,
+    'library_unlock_24_filled': library_unlock_24_filled,
+    'library_unlock_24_regular': library_unlock_24_regular,
+    'note_sort_24_filled': note_sort_24_filled,
+    'note_sort_24_regular': note_sort_24_regular,
+    'note_unlock_24_filled': note_unlock_24_filled,
+    'note_unlock_24_regular': note_unlock_24_regular,
   };
 }

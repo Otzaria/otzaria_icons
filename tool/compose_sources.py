@@ -4382,6 +4382,34 @@ for _filled in (False, True):
     RECIPES["document_location_24_%s" % ("filled" if _filled else "regular")] =         _round1_document("location", _filled)
 
 
+# --------------------------------------------------------------------------
+# Review round 6: sort and unlock in the common families, a pin on the page
+# --------------------------------------------------------------------------
+FLUENT_SYMBOLS.update({"sort": ("arrow_sort_24_filled", 0),
+                       "unlock": ("lock_open_24_filled", 0)})
+ROUND1_MARKS.update({"sort": "arrow_sort", "unlock": "lock_open"})
+
+for _k in ("sort", "unlock"):
+    _stem = "note_" + _k
+    RECIPES[_stem + "_24_regular"] = _note_badged(_k, False)
+    RECIPES[_stem + "_24_filled"] = _note_badged(_k, True)
+    _stem = "library_" + _k
+    RECIPES[_stem + "_24_regular"] = _library_badged(_k, False)
+    RECIPES[_stem + "_24_filled"] = _library_badged(_k, True)
+    _stem = "alef_" + _k
+    _f, _r = _stem + "_24_filled", _stem + "_24_regular"
+    RECIPES[_f] = alef_badge(_k)
+    RECIPES[_r] = outline_recipe(_f, True)
+    DEPENDS[_r] = _f
+    PROVENANCE_OF[_r] = _f
+    for _filled in (False, True):
+        _s = "filled" if _filled else "regular"
+        RECIPES["book_%s_24_%s" % (_k, _s)] = _round1_book(_k, _filled)
+        RECIPES["document_%s_24_%s" % (_k, _s)] = _round1_document(_k, _filled)
+for _filled in (False, True):
+    RECIPES["document_pin_24_%s" % ("filled" if _filled else "regular")] =         _round1_document("pin", _filled)
+
+
 def _in_dependency_order(names):
     """`names`, alphabetical, except that whatever a recipe reads comes first.
 
