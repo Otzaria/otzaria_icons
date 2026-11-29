@@ -76,6 +76,7 @@ MIN_SCALE = 0.20       # instances smaller than this are not searched for
 MAX_SCALE = 1.20
 INSET = 0.48           # the outlined alef's stroke, in canvas units
 PRECISION = 6
+GROW = 1.0
 
 # Four alefs in the family are not copies of the letterform: they are separate,
 # simpler drawings of it, made small enough that the letterform's own detail
@@ -126,10 +127,10 @@ def transform(start, segs, s, dx, dy):
                       for k, ctrl, end in segs]
 
 
-def fit_into(start, segs, box):
+def fit_into(start, segs, box, grow=1.0):
     """Scale uniformly by height and centre on `box`."""
     x0, y0, x1, y1 = bbox(start, segs)
-    s = (box[3] - box[1]) / (y1 - y0)
+    s = (box[3] - box[1]) / (y1 - y0) * grow
     w, h = (x1 - x0) * s, (y1 - y0) * s
     dx = (box[0] + box[2]) / 2 - w / 2 - x0 * s
     dy = (box[1] + box[3]) / 2 - h / 2 - y0 * s
@@ -236,6 +237,16 @@ def main(argv):
     def opt(name, default):
         return argv[argv.index(name) + 1] if name in argv else default
 
+    global REFERENCE, OUTLINED, INSET, GROW, SIMPLIFIED
+    # Another letter than the alef: --reference names the letter's filled source,
+    # --outlined its outline source ("" for none), --grow scales every placed
+    # instance about its own centre, --inset sets the outline's stroke.
+    REFERENCE = opt("--reference", REFERENCE)
+    OUTLINED = opt("--outlined", OUTLINED)
+    INSET = float(opt("--inset", INSET))
+    GROW = float(opt("--grow", GROW))
+    if REFERENCE != "alef_24_filled":
+        SIMPLIFIED = set()
     old_path = opt("--old", None)
     new_path = opt("--new", os.path.join(SVG_DIR, REFERENCE + ".svg"))
     if not old_path:
@@ -259,7 +270,7 @@ def main(argv):
         if base == REFERENCE or base in SKIP:
             continue
         text = open(f, encoding="utf-8").read()
-        if base == OUTLINED and base not in SKIP:
+        if OUTLINED and base == OUTLINED and base not in SKIP:
             d = outlined(new_d, INSET)
             print("%-42s rebuilt as the letterform inset by %.2f"
                   % (base, INSET))
@@ -290,7 +301,7 @@ def main(argv):
                 if named or MIN_SCALE <= s <= MAX_SCALE:
                     err = mismatch((start, segs), os_, oseg, ref_area)
                     if named or err < MATCH_TOL:
-                        placed = fit_into(ns, nseg, (x0, y0, x1, y1))
+                        placed = fit_into(ns, nseg, (x0, y0, x1, y1), GROW)
                         placed = matched_direction(placed[0], placed[1],
                                                    start, segs)
                         outc.append(emit(*placed))
