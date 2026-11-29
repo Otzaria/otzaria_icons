@@ -3860,6 +3860,8 @@ abstract final class OtzariaIcons {
   );
 
   /// `link_parallel_24_filled.svg`
+  @Deprecated(
+      'link_parallel_24_filled is deprecated and may be removed in a future major release; its codepoint stays reserved.')
   static const IconData link_parallel_24_filled = IconData(
     0xe226,
     fontFamily: fontFamily,
@@ -3867,6 +3869,8 @@ abstract final class OtzariaIcons {
   );
 
   /// `link_parallel_24_regular.svg`
+  @Deprecated(
+      'link_parallel_24_regular is deprecated and may be removed in a future major release; its codepoint stays reserved.')
   static const IconData link_parallel_24_regular = IconData(
     0xe227,
     fontFamily: fontFamily,
@@ -4219,6 +4223,1462 @@ abstract final class OtzariaIcons {
   /// `book_open_cube_24_regular.svg`
   static const IconData book_open_cube_24_regular = IconData(
     0xe259,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_audio_24_filled.svg`
+  static const IconData alef_audio_24_filled = IconData(
+    0xe25a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_audio_24_regular.svg`
+  static const IconData alef_audio_24_regular = IconData(
+    0xe25b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_bookmark_24_filled.svg`
+  static const IconData alef_bookmark_24_filled = IconData(
+    0xe25c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_bookmark_24_regular.svg`
+  static const IconData alef_bookmark_24_regular = IconData(
+    0xe25d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_calendar_24_filled.svg`
+  static const IconData alef_calendar_24_filled = IconData(
+    0xe25e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_calendar_24_regular.svg`
+  static const IconData alef_calendar_24_regular = IconData(
+    0xe25f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_comment_24_filled.svg`
+  static const IconData alef_comment_24_filled = IconData(
+    0xe260,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_comment_24_regular.svg`
+  static const IconData alef_comment_24_regular = IconData(
+    0xe261,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_folder_24_filled.svg`
+  static const IconData alef_folder_24_filled = IconData(
+    0xe262,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_folder_24_regular.svg`
+  static const IconData alef_folder_24_regular = IconData(
+    0xe263,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_history_24_filled.svg`
+  static const IconData alef_history_24_filled = IconData(
+    0xe264,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_history_24_regular.svg`
+  static const IconData alef_history_24_regular = IconData(
+    0xe265,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_idea_24_filled.svg`
+  static const IconData alef_idea_24_filled = IconData(
+    0xe266,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_idea_24_regular.svg`
+  static const IconData alef_idea_24_regular = IconData(
+    0xe267,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_image_24_filled.svg`
+  static const IconData alef_image_24_filled = IconData(
+    0xe268,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_image_24_regular.svg`
+  static const IconData alef_image_24_regular = IconData(
+    0xe269,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_link_24_filled.svg`
+  static const IconData alef_link_24_filled = IconData(
+    0xe26a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_link_24_regular.svg`
+  static const IconData alef_link_24_regular = IconData(
+    0xe26b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_location_24_filled.svg`
+  static const IconData alef_location_24_filled = IconData(
+    0xe26c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_location_24_regular.svg`
+  static const IconData alef_location_24_regular = IconData(
+    0xe26d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_person_24_filled.svg`
+  static const IconData alef_person_24_filled = IconData(
+    0xe26e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_person_24_regular.svg`
+  static const IconData alef_person_24_regular = IconData(
+    0xe26f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_pin_24_filled.svg`
+  static const IconData alef_pin_24_filled = IconData(
+    0xe270,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_pin_24_regular.svg`
+  static const IconData alef_pin_24_regular = IconData(
+    0xe271,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_print_24_filled.svg`
+  static const IconData alef_print_24_filled = IconData(
+    0xe272,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_print_24_regular.svg`
+  static const IconData alef_print_24_regular = IconData(
+    0xe273,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_question_24_filled.svg`
+  static const IconData alef_question_24_filled = IconData(
+    0xe274,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_question_24_regular.svg`
+  static const IconData alef_question_24_regular = IconData(
+    0xe275,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_quote_24_filled.svg`
+  static const IconData alef_quote_24_filled = IconData(
+    0xe276,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_quote_24_regular.svg`
+  static const IconData alef_quote_24_regular = IconData(
+    0xe277,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_share_24_filled.svg`
+  static const IconData alef_share_24_filled = IconData(
+    0xe278,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_share_24_regular.svg`
+  static const IconData alef_share_24_regular = IconData(
+    0xe279,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_sort_24_filled.svg`
+  static const IconData alef_sort_24_filled = IconData(
+    0xe27a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_sort_24_regular.svg`
+  static const IconData alef_sort_24_regular = IconData(
+    0xe27b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_unlock_24_filled.svg`
+  static const IconData alef_unlock_24_filled = IconData(
+    0xe27c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_unlock_24_regular.svg`
+  static const IconData alef_unlock_24_regular = IconData(
+    0xe27d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_audio_24_filled.svg`
+  static const IconData book_audio_24_filled = IconData(
+    0xe27e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_audio_24_regular.svg`
+  static const IconData book_audio_24_regular = IconData(
+    0xe27f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_comment_24_filled.svg`
+  static const IconData book_comment_24_filled = IconData(
+    0xe280,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_comment_24_regular.svg`
+  static const IconData book_comment_24_regular = IconData(
+    0xe281,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_folder_24_filled.svg`
+  static const IconData book_folder_24_filled = IconData(
+    0xe282,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_folder_24_regular.svg`
+  static const IconData book_folder_24_regular = IconData(
+    0xe283,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_globe_24_filled.svg`
+  static const IconData book_globe_24_filled = IconData(
+    0xe284,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_globe_24_regular.svg`
+  static const IconData book_globe_24_regular = IconData(
+    0xe285,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_idea_24_filled.svg`
+  static const IconData book_idea_24_filled = IconData(
+    0xe286,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_idea_24_regular.svg`
+  static const IconData book_idea_24_regular = IconData(
+    0xe287,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_image_24_filled.svg`
+  static const IconData book_image_24_filled = IconData(
+    0xe288,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_image_24_regular.svg`
+  static const IconData book_image_24_regular = IconData(
+    0xe289,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_location_24_filled.svg`
+  static const IconData book_location_24_filled = IconData(
+    0xe28a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_location_24_regular.svg`
+  static const IconData book_location_24_regular = IconData(
+    0xe28b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_question_24_filled.svg`
+  static const IconData book_question_24_filled = IconData(
+    0xe28c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_question_24_regular.svg`
+  static const IconData book_question_24_regular = IconData(
+    0xe28d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_quote_24_filled.svg`
+  static const IconData book_quote_24_filled = IconData(
+    0xe28e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_quote_24_regular.svg`
+  static const IconData book_quote_24_regular = IconData(
+    0xe28f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_sort_24_filled.svg`
+  static const IconData book_sort_24_filled = IconData(
+    0xe290,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_sort_24_regular.svg`
+  static const IconData book_sort_24_regular = IconData(
+    0xe291,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_unlock_24_filled.svg`
+  static const IconData book_unlock_24_filled = IconData(
+    0xe292,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_unlock_24_regular.svg`
+  static const IconData book_unlock_24_regular = IconData(
+    0xe293,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_bookmark_24_filled.svg`
+  static const IconData document_bookmark_24_filled = IconData(
+    0xe294,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_bookmark_24_regular.svg`
+  static const IconData document_bookmark_24_regular = IconData(
+    0xe295,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_calendar_24_filled.svg`
+  static const IconData document_calendar_24_filled = IconData(
+    0xe296,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_calendar_24_regular.svg`
+  static const IconData document_calendar_24_regular = IconData(
+    0xe297,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_cloud_24_filled.svg`
+  static const IconData document_cloud_24_filled = IconData(
+    0xe298,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_cloud_24_regular.svg`
+  static const IconData document_cloud_24_regular = IconData(
+    0xe299,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_comment_24_filled.svg`
+  static const IconData document_comment_24_filled = IconData(
+    0xe29a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_comment_24_regular.svg`
+  static const IconData document_comment_24_regular = IconData(
+    0xe29b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_folder_24_filled.svg`
+  static const IconData document_folder_24_filled = IconData(
+    0xe29c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_folder_24_regular.svg`
+  static const IconData document_folder_24_regular = IconData(
+    0xe29d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_history_24_filled.svg`
+  static const IconData document_history_24_filled = IconData(
+    0xe29e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_history_24_regular.svg`
+  static const IconData document_history_24_regular = IconData(
+    0xe29f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_idea_24_filled.svg`
+  static const IconData document_idea_24_filled = IconData(
+    0xe2a0,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_idea_24_regular.svg`
+  static const IconData document_idea_24_regular = IconData(
+    0xe2a1,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_image_24_filled.svg`
+  static const IconData document_image_24_filled = IconData(
+    0xe2a2,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_image_24_regular.svg`
+  static const IconData document_image_24_regular = IconData(
+    0xe2a3,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_location_24_filled.svg`
+  static const IconData document_location_24_filled = IconData(
+    0xe2a4,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_location_24_regular.svg`
+  static const IconData document_location_24_regular = IconData(
+    0xe2a5,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_person_24_filled.svg`
+  static const IconData document_person_24_filled = IconData(
+    0xe2a6,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_person_24_regular.svg`
+  static const IconData document_person_24_regular = IconData(
+    0xe2a7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_pin_24_filled.svg`
+  static const IconData document_pin_24_filled = IconData(
+    0xe2a8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_pin_24_regular.svg`
+  static const IconData document_pin_24_regular = IconData(
+    0xe2a9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_quote_24_filled.svg`
+  static const IconData document_quote_24_filled = IconData(
+    0xe2aa,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_quote_24_regular.svg`
+  static const IconData document_quote_24_regular = IconData(
+    0xe2ab,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_search_24_filled.svg`
+  static const IconData document_search_24_filled = IconData(
+    0xe2ac,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_search_24_regular.svg`
+  static const IconData document_search_24_regular = IconData(
+    0xe2ad,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_settings_24_filled.svg`
+  static const IconData document_settings_24_filled = IconData(
+    0xe2ae,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_settings_24_regular.svg`
+  static const IconData document_settings_24_regular = IconData(
+    0xe2af,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_sort_24_filled.svg`
+  static const IconData document_sort_24_filled = IconData(
+    0xe2b0,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_sort_24_regular.svg`
+  static const IconData document_sort_24_regular = IconData(
+    0xe2b1,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_unlock_24_filled.svg`
+  static const IconData document_unlock_24_filled = IconData(
+    0xe2b2,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_unlock_24_regular.svg`
+  static const IconData document_unlock_24_regular = IconData(
+    0xe2b3,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `havdalah_24_filled.svg`
+  static const IconData havdalah_24_filled = IconData(
+    0xe2b4,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `havdalah_24_regular.svg`
+  static const IconData havdalah_24_regular = IconData(
+    0xe2b5,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_alef_24_filled.svg`
+  static const IconData library_alef_24_filled = IconData(
+    0xe2b6,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_alef_24_regular.svg`
+  static const IconData library_alef_24_regular = IconData(
+    0xe2b7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_audio_24_filled.svg`
+  static const IconData library_audio_24_filled = IconData(
+    0xe2b8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_audio_24_regular.svg`
+  static const IconData library_audio_24_regular = IconData(
+    0xe2b9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_bookmark_24_filled.svg`
+  static const IconData library_bookmark_24_filled = IconData(
+    0xe2ba,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_bookmark_24_regular.svg`
+  static const IconData library_bookmark_24_regular = IconData(
+    0xe2bb,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_calendar_24_filled.svg`
+  static const IconData library_calendar_24_filled = IconData(
+    0xe2bc,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_calendar_24_regular.svg`
+  static const IconData library_calendar_24_regular = IconData(
+    0xe2bd,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_comment_24_filled.svg`
+  static const IconData library_comment_24_filled = IconData(
+    0xe2be,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_comment_24_regular.svg`
+  static const IconData library_comment_24_regular = IconData(
+    0xe2bf,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_copy_24_filled.svg`
+  static const IconData library_copy_24_filled = IconData(
+    0xe2c0,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_copy_24_regular.svg`
+  static const IconData library_copy_24_regular = IconData(
+    0xe2c1,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_eye_24_filled.svg`
+  static const IconData library_eye_24_filled = IconData(
+    0xe2c2,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_eye_24_regular.svg`
+  static const IconData library_eye_24_regular = IconData(
+    0xe2c3,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_history_24_filled.svg`
+  static const IconData library_history_24_filled = IconData(
+    0xe2c4,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_history_24_regular.svg`
+  static const IconData library_history_24_regular = IconData(
+    0xe2c5,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_idea_24_filled.svg`
+  static const IconData library_idea_24_filled = IconData(
+    0xe2c6,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_idea_24_regular.svg`
+  static const IconData library_idea_24_regular = IconData(
+    0xe2c7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_image_24_filled.svg`
+  static const IconData library_image_24_filled = IconData(
+    0xe2c8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_image_24_regular.svg`
+  static const IconData library_image_24_regular = IconData(
+    0xe2c9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_location_24_filled.svg`
+  static const IconData library_location_24_filled = IconData(
+    0xe2ca,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_location_24_regular.svg`
+  static const IconData library_location_24_regular = IconData(
+    0xe2cb,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_number_24_filled.svg`
+  static const IconData library_number_24_filled = IconData(
+    0xe2cc,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_number_24_regular.svg`
+  static const IconData library_number_24_regular = IconData(
+    0xe2cd,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_pin_24_filled.svg`
+  static const IconData library_pin_24_filled = IconData(
+    0xe2ce,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_pin_24_regular.svg`
+  static const IconData library_pin_24_regular = IconData(
+    0xe2cf,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_print_24_filled.svg`
+  static const IconData library_print_24_filled = IconData(
+    0xe2d0,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_print_24_regular.svg`
+  static const IconData library_print_24_regular = IconData(
+    0xe2d1,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_question_24_filled.svg`
+  static const IconData library_question_24_filled = IconData(
+    0xe2d2,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_question_24_regular.svg`
+  static const IconData library_question_24_regular = IconData(
+    0xe2d3,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_quote_24_filled.svg`
+  static const IconData library_quote_24_filled = IconData(
+    0xe2d4,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_quote_24_regular.svg`
+  static const IconData library_quote_24_regular = IconData(
+    0xe2d5,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_sort_24_filled.svg`
+  static const IconData library_sort_24_filled = IconData(
+    0xe2d6,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_sort_24_regular.svg`
+  static const IconData library_sort_24_regular = IconData(
+    0xe2d7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_sync_24_filled.svg`
+  static const IconData library_sync_24_filled = IconData(
+    0xe2d8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_sync_24_regular.svg`
+  static const IconData library_sync_24_regular = IconData(
+    0xe2d9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_unlock_24_filled.svg`
+  static const IconData library_unlock_24_filled = IconData(
+    0xe2da,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_unlock_24_regular.svg`
+  static const IconData library_unlock_24_regular = IconData(
+    0xe2db,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `matza_24_filled.svg`
+  static const IconData matza_24_filled = IconData(
+    0xe2dc,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `matza_24_regular.svg`
+  static const IconData matza_24_regular = IconData(
+    0xe2dd,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_add_24_filled.svg`
+  static const IconData note_add_24_filled = IconData(
+    0xe2de,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_add_24_regular.svg`
+  static const IconData note_add_24_regular = IconData(
+    0xe2df,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_alef_24_filled.svg`
+  static const IconData note_alef_24_filled = IconData(
+    0xe2e0,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_alef_24_regular.svg`
+  static const IconData note_alef_24_regular = IconData(
+    0xe2e1,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_audio_24_filled.svg`
+  static const IconData note_audio_24_filled = IconData(
+    0xe2e2,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_audio_24_regular.svg`
+  static const IconData note_audio_24_regular = IconData(
+    0xe2e3,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_auto_24_filled.svg`
+  static const IconData note_auto_24_filled = IconData(
+    0xe2e4,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_auto_24_regular.svg`
+  static const IconData note_auto_24_regular = IconData(
+    0xe2e5,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_bell_24_filled.svg`
+  static const IconData note_bell_24_filled = IconData(
+    0xe2e6,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_bell_24_regular.svg`
+  static const IconData note_bell_24_regular = IconData(
+    0xe2e7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_book_24_filled.svg`
+  static const IconData note_book_24_filled = IconData(
+    0xe2e8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_book_24_regular.svg`
+  static const IconData note_book_24_regular = IconData(
+    0xe2e9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_bookmark_24_filled.svg`
+  static const IconData note_bookmark_24_filled = IconData(
+    0xe2ea,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_bookmark_24_regular.svg`
+  static const IconData note_bookmark_24_regular = IconData(
+    0xe2eb,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_calendar_24_filled.svg`
+  static const IconData note_calendar_24_filled = IconData(
+    0xe2ec,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_calendar_24_regular.svg`
+  static const IconData note_calendar_24_regular = IconData(
+    0xe2ed,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_checkmark_24_filled.svg`
+  static const IconData note_checkmark_24_filled = IconData(
+    0xe2ee,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_checkmark_24_regular.svg`
+  static const IconData note_checkmark_24_regular = IconData(
+    0xe2ef,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_clock_24_filled.svg`
+  static const IconData note_clock_24_filled = IconData(
+    0xe2f0,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_clock_24_regular.svg`
+  static const IconData note_clock_24_regular = IconData(
+    0xe2f1,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_cloud_24_filled.svg`
+  static const IconData note_cloud_24_filled = IconData(
+    0xe2f2,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_cloud_24_regular.svg`
+  static const IconData note_cloud_24_regular = IconData(
+    0xe2f3,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_comment_24_filled.svg`
+  static const IconData note_comment_24_filled = IconData(
+    0xe2f4,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_comment_24_regular.svg`
+  static const IconData note_comment_24_regular = IconData(
+    0xe2f5,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_database_24_filled.svg`
+  static const IconData note_database_24_filled = IconData(
+    0xe2f6,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_database_24_regular.svg`
+  static const IconData note_database_24_regular = IconData(
+    0xe2f7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_dismiss_24_filled.svg`
+  static const IconData note_dismiss_24_filled = IconData(
+    0xe2f8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_dismiss_24_regular.svg`
+  static const IconData note_dismiss_24_regular = IconData(
+    0xe2f9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_eye_24_filled.svg`
+  static const IconData note_eye_24_filled = IconData(
+    0xe2fa,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_eye_24_regular.svg`
+  static const IconData note_eye_24_regular = IconData(
+    0xe2fb,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_folder_24_filled.svg`
+  static const IconData note_folder_24_filled = IconData(
+    0xe2fc,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_folder_24_regular.svg`
+  static const IconData note_folder_24_regular = IconData(
+    0xe2fd,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_history_24_filled.svg`
+  static const IconData note_history_24_filled = IconData(
+    0xe2fe,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_history_24_regular.svg`
+  static const IconData note_history_24_regular = IconData(
+    0xe2ff,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_idea_24_filled.svg`
+  static const IconData note_idea_24_filled = IconData(
+    0xe300,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_idea_24_regular.svg`
+  static const IconData note_idea_24_regular = IconData(
+    0xe301,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_image_24_filled.svg`
+  static const IconData note_image_24_filled = IconData(
+    0xe302,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_image_24_regular.svg`
+  static const IconData note_image_24_regular = IconData(
+    0xe303,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_import_24_filled.svg`
+  static const IconData note_import_24_filled = IconData(
+    0xe304,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_import_24_regular.svg`
+  static const IconData note_import_24_regular = IconData(
+    0xe305,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_info_24_filled.svg`
+  static const IconData note_info_24_filled = IconData(
+    0xe306,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_info_24_regular.svg`
+  static const IconData note_info_24_regular = IconData(
+    0xe307,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_link_24_filled.svg`
+  static const IconData note_link_24_filled = IconData(
+    0xe308,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_link_24_regular.svg`
+  static const IconData note_link_24_regular = IconData(
+    0xe309,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_location_24_filled.svg`
+  static const IconData note_location_24_filled = IconData(
+    0xe30a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_location_24_regular.svg`
+  static const IconData note_location_24_regular = IconData(
+    0xe30b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_number_24_filled.svg`
+  static const IconData note_number_24_filled = IconData(
+    0xe30c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_number_24_regular.svg`
+  static const IconData note_number_24_regular = IconData(
+    0xe30d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_person_24_filled.svg`
+  static const IconData note_person_24_filled = IconData(
+    0xe30e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_person_24_regular.svg`
+  static const IconData note_person_24_regular = IconData(
+    0xe30f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_print_24_filled.svg`
+  static const IconData note_print_24_filled = IconData(
+    0xe310,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_print_24_regular.svg`
+  static const IconData note_print_24_regular = IconData(
+    0xe311,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_question_24_filled.svg`
+  static const IconData note_question_24_filled = IconData(
+    0xe312,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_question_24_regular.svg`
+  static const IconData note_question_24_regular = IconData(
+    0xe313,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_quote_24_filled.svg`
+  static const IconData note_quote_24_filled = IconData(
+    0xe314,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_quote_24_regular.svg`
+  static const IconData note_quote_24_regular = IconData(
+    0xe315,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_settings_24_filled.svg`
+  static const IconData note_settings_24_filled = IconData(
+    0xe316,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_settings_24_regular.svg`
+  static const IconData note_settings_24_regular = IconData(
+    0xe317,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_share_24_filled.svg`
+  static const IconData note_share_24_filled = IconData(
+    0xe318,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_share_24_regular.svg`
+  static const IconData note_share_24_regular = IconData(
+    0xe319,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_sort_24_filled.svg`
+  static const IconData note_sort_24_filled = IconData(
+    0xe31a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_sort_24_regular.svg`
+  static const IconData note_sort_24_regular = IconData(
+    0xe31b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_sync_24_filled.svg`
+  static const IconData note_sync_24_filled = IconData(
+    0xe31c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_sync_24_regular.svg`
+  static const IconData note_sync_24_regular = IconData(
+    0xe31d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_unlock_24_filled.svg`
+  static const IconData note_unlock_24_filled = IconData(
+    0xe31e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_unlock_24_regular.svg`
+  static const IconData note_unlock_24_regular = IconData(
+    0xe31f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_audio_24_filled.svg`
+  static const IconData search_in_audio_24_filled = IconData(
+    0xe320,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_audio_24_regular.svg`
+  static const IconData search_in_audio_24_regular = IconData(
+    0xe321,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_cloud_24_filled.svg`
+  static const IconData search_in_cloud_24_filled = IconData(
+    0xe322,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_cloud_24_regular.svg`
+  static const IconData search_in_cloud_24_regular = IconData(
+    0xe323,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_comments_24_filled.svg`
+  static const IconData search_in_comments_24_filled = IconData(
+    0xe324,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_comments_24_regular.svg`
+  static const IconData search_in_comments_24_regular = IconData(
+    0xe325,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_images_24_filled.svg`
+  static const IconData search_in_images_24_filled = IconData(
+    0xe326,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_in_images_24_regular.svg`
+  static const IconData search_in_images_24_regular = IconData(
+    0xe327,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tefillin_24_filled.svg`
+  static const IconData tefillin_24_filled = IconData(
+    0xe328,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tefillin_24_regular.svg`
+  static const IconData tefillin_24_regular = IconData(
+    0xe329,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
@@ -4836,5 +6296,213 @@ abstract final class OtzariaIcons {
     'note_tag_24_regular': note_tag_24_regular,
     'book_open_cube_24_filled': book_open_cube_24_filled,
     'book_open_cube_24_regular': book_open_cube_24_regular,
+    'alef_audio_24_filled': alef_audio_24_filled,
+    'alef_audio_24_regular': alef_audio_24_regular,
+    'alef_bookmark_24_filled': alef_bookmark_24_filled,
+    'alef_bookmark_24_regular': alef_bookmark_24_regular,
+    'alef_calendar_24_filled': alef_calendar_24_filled,
+    'alef_calendar_24_regular': alef_calendar_24_regular,
+    'alef_comment_24_filled': alef_comment_24_filled,
+    'alef_comment_24_regular': alef_comment_24_regular,
+    'alef_folder_24_filled': alef_folder_24_filled,
+    'alef_folder_24_regular': alef_folder_24_regular,
+    'alef_history_24_filled': alef_history_24_filled,
+    'alef_history_24_regular': alef_history_24_regular,
+    'alef_idea_24_filled': alef_idea_24_filled,
+    'alef_idea_24_regular': alef_idea_24_regular,
+    'alef_image_24_filled': alef_image_24_filled,
+    'alef_image_24_regular': alef_image_24_regular,
+    'alef_link_24_filled': alef_link_24_filled,
+    'alef_link_24_regular': alef_link_24_regular,
+    'alef_location_24_filled': alef_location_24_filled,
+    'alef_location_24_regular': alef_location_24_regular,
+    'alef_person_24_filled': alef_person_24_filled,
+    'alef_person_24_regular': alef_person_24_regular,
+    'alef_pin_24_filled': alef_pin_24_filled,
+    'alef_pin_24_regular': alef_pin_24_regular,
+    'alef_print_24_filled': alef_print_24_filled,
+    'alef_print_24_regular': alef_print_24_regular,
+    'alef_question_24_filled': alef_question_24_filled,
+    'alef_question_24_regular': alef_question_24_regular,
+    'alef_quote_24_filled': alef_quote_24_filled,
+    'alef_quote_24_regular': alef_quote_24_regular,
+    'alef_share_24_filled': alef_share_24_filled,
+    'alef_share_24_regular': alef_share_24_regular,
+    'alef_sort_24_filled': alef_sort_24_filled,
+    'alef_sort_24_regular': alef_sort_24_regular,
+    'alef_unlock_24_filled': alef_unlock_24_filled,
+    'alef_unlock_24_regular': alef_unlock_24_regular,
+    'book_audio_24_filled': book_audio_24_filled,
+    'book_audio_24_regular': book_audio_24_regular,
+    'book_comment_24_filled': book_comment_24_filled,
+    'book_comment_24_regular': book_comment_24_regular,
+    'book_folder_24_filled': book_folder_24_filled,
+    'book_folder_24_regular': book_folder_24_regular,
+    'book_globe_24_filled': book_globe_24_filled,
+    'book_globe_24_regular': book_globe_24_regular,
+    'book_idea_24_filled': book_idea_24_filled,
+    'book_idea_24_regular': book_idea_24_regular,
+    'book_image_24_filled': book_image_24_filled,
+    'book_image_24_regular': book_image_24_regular,
+    'book_location_24_filled': book_location_24_filled,
+    'book_location_24_regular': book_location_24_regular,
+    'book_question_24_filled': book_question_24_filled,
+    'book_question_24_regular': book_question_24_regular,
+    'book_quote_24_filled': book_quote_24_filled,
+    'book_quote_24_regular': book_quote_24_regular,
+    'book_sort_24_filled': book_sort_24_filled,
+    'book_sort_24_regular': book_sort_24_regular,
+    'book_unlock_24_filled': book_unlock_24_filled,
+    'book_unlock_24_regular': book_unlock_24_regular,
+    'document_bookmark_24_filled': document_bookmark_24_filled,
+    'document_bookmark_24_regular': document_bookmark_24_regular,
+    'document_calendar_24_filled': document_calendar_24_filled,
+    'document_calendar_24_regular': document_calendar_24_regular,
+    'document_cloud_24_filled': document_cloud_24_filled,
+    'document_cloud_24_regular': document_cloud_24_regular,
+    'document_comment_24_filled': document_comment_24_filled,
+    'document_comment_24_regular': document_comment_24_regular,
+    'document_folder_24_filled': document_folder_24_filled,
+    'document_folder_24_regular': document_folder_24_regular,
+    'document_history_24_filled': document_history_24_filled,
+    'document_history_24_regular': document_history_24_regular,
+    'document_idea_24_filled': document_idea_24_filled,
+    'document_idea_24_regular': document_idea_24_regular,
+    'document_image_24_filled': document_image_24_filled,
+    'document_image_24_regular': document_image_24_regular,
+    'document_location_24_filled': document_location_24_filled,
+    'document_location_24_regular': document_location_24_regular,
+    'document_person_24_filled': document_person_24_filled,
+    'document_person_24_regular': document_person_24_regular,
+    'document_pin_24_filled': document_pin_24_filled,
+    'document_pin_24_regular': document_pin_24_regular,
+    'document_quote_24_filled': document_quote_24_filled,
+    'document_quote_24_regular': document_quote_24_regular,
+    'document_search_24_filled': document_search_24_filled,
+    'document_search_24_regular': document_search_24_regular,
+    'document_settings_24_filled': document_settings_24_filled,
+    'document_settings_24_regular': document_settings_24_regular,
+    'document_sort_24_filled': document_sort_24_filled,
+    'document_sort_24_regular': document_sort_24_regular,
+    'document_unlock_24_filled': document_unlock_24_filled,
+    'document_unlock_24_regular': document_unlock_24_regular,
+    'havdalah_24_filled': havdalah_24_filled,
+    'havdalah_24_regular': havdalah_24_regular,
+    'library_alef_24_filled': library_alef_24_filled,
+    'library_alef_24_regular': library_alef_24_regular,
+    'library_audio_24_filled': library_audio_24_filled,
+    'library_audio_24_regular': library_audio_24_regular,
+    'library_bookmark_24_filled': library_bookmark_24_filled,
+    'library_bookmark_24_regular': library_bookmark_24_regular,
+    'library_calendar_24_filled': library_calendar_24_filled,
+    'library_calendar_24_regular': library_calendar_24_regular,
+    'library_comment_24_filled': library_comment_24_filled,
+    'library_comment_24_regular': library_comment_24_regular,
+    'library_copy_24_filled': library_copy_24_filled,
+    'library_copy_24_regular': library_copy_24_regular,
+    'library_eye_24_filled': library_eye_24_filled,
+    'library_eye_24_regular': library_eye_24_regular,
+    'library_history_24_filled': library_history_24_filled,
+    'library_history_24_regular': library_history_24_regular,
+    'library_idea_24_filled': library_idea_24_filled,
+    'library_idea_24_regular': library_idea_24_regular,
+    'library_image_24_filled': library_image_24_filled,
+    'library_image_24_regular': library_image_24_regular,
+    'library_location_24_filled': library_location_24_filled,
+    'library_location_24_regular': library_location_24_regular,
+    'library_number_24_filled': library_number_24_filled,
+    'library_number_24_regular': library_number_24_regular,
+    'library_pin_24_filled': library_pin_24_filled,
+    'library_pin_24_regular': library_pin_24_regular,
+    'library_print_24_filled': library_print_24_filled,
+    'library_print_24_regular': library_print_24_regular,
+    'library_question_24_filled': library_question_24_filled,
+    'library_question_24_regular': library_question_24_regular,
+    'library_quote_24_filled': library_quote_24_filled,
+    'library_quote_24_regular': library_quote_24_regular,
+    'library_sort_24_filled': library_sort_24_filled,
+    'library_sort_24_regular': library_sort_24_regular,
+    'library_sync_24_filled': library_sync_24_filled,
+    'library_sync_24_regular': library_sync_24_regular,
+    'library_unlock_24_filled': library_unlock_24_filled,
+    'library_unlock_24_regular': library_unlock_24_regular,
+    'matza_24_filled': matza_24_filled,
+    'matza_24_regular': matza_24_regular,
+    'note_add_24_filled': note_add_24_filled,
+    'note_add_24_regular': note_add_24_regular,
+    'note_alef_24_filled': note_alef_24_filled,
+    'note_alef_24_regular': note_alef_24_regular,
+    'note_audio_24_filled': note_audio_24_filled,
+    'note_audio_24_regular': note_audio_24_regular,
+    'note_auto_24_filled': note_auto_24_filled,
+    'note_auto_24_regular': note_auto_24_regular,
+    'note_bell_24_filled': note_bell_24_filled,
+    'note_bell_24_regular': note_bell_24_regular,
+    'note_book_24_filled': note_book_24_filled,
+    'note_book_24_regular': note_book_24_regular,
+    'note_bookmark_24_filled': note_bookmark_24_filled,
+    'note_bookmark_24_regular': note_bookmark_24_regular,
+    'note_calendar_24_filled': note_calendar_24_filled,
+    'note_calendar_24_regular': note_calendar_24_regular,
+    'note_checkmark_24_filled': note_checkmark_24_filled,
+    'note_checkmark_24_regular': note_checkmark_24_regular,
+    'note_clock_24_filled': note_clock_24_filled,
+    'note_clock_24_regular': note_clock_24_regular,
+    'note_cloud_24_filled': note_cloud_24_filled,
+    'note_cloud_24_regular': note_cloud_24_regular,
+    'note_comment_24_filled': note_comment_24_filled,
+    'note_comment_24_regular': note_comment_24_regular,
+    'note_database_24_filled': note_database_24_filled,
+    'note_database_24_regular': note_database_24_regular,
+    'note_dismiss_24_filled': note_dismiss_24_filled,
+    'note_dismiss_24_regular': note_dismiss_24_regular,
+    'note_eye_24_filled': note_eye_24_filled,
+    'note_eye_24_regular': note_eye_24_regular,
+    'note_folder_24_filled': note_folder_24_filled,
+    'note_folder_24_regular': note_folder_24_regular,
+    'note_history_24_filled': note_history_24_filled,
+    'note_history_24_regular': note_history_24_regular,
+    'note_idea_24_filled': note_idea_24_filled,
+    'note_idea_24_regular': note_idea_24_regular,
+    'note_image_24_filled': note_image_24_filled,
+    'note_image_24_regular': note_image_24_regular,
+    'note_import_24_filled': note_import_24_filled,
+    'note_import_24_regular': note_import_24_regular,
+    'note_info_24_filled': note_info_24_filled,
+    'note_info_24_regular': note_info_24_regular,
+    'note_link_24_filled': note_link_24_filled,
+    'note_link_24_regular': note_link_24_regular,
+    'note_location_24_filled': note_location_24_filled,
+    'note_location_24_regular': note_location_24_regular,
+    'note_number_24_filled': note_number_24_filled,
+    'note_number_24_regular': note_number_24_regular,
+    'note_person_24_filled': note_person_24_filled,
+    'note_person_24_regular': note_person_24_regular,
+    'note_print_24_filled': note_print_24_filled,
+    'note_print_24_regular': note_print_24_regular,
+    'note_question_24_filled': note_question_24_filled,
+    'note_question_24_regular': note_question_24_regular,
+    'note_quote_24_filled': note_quote_24_filled,
+    'note_quote_24_regular': note_quote_24_regular,
+    'note_settings_24_filled': note_settings_24_filled,
+    'note_settings_24_regular': note_settings_24_regular,
+    'note_share_24_filled': note_share_24_filled,
+    'note_share_24_regular': note_share_24_regular,
+    'note_sort_24_filled': note_sort_24_filled,
+    'note_sort_24_regular': note_sort_24_regular,
+    'note_sync_24_filled': note_sync_24_filled,
+    'note_sync_24_regular': note_sync_24_regular,
+    'note_unlock_24_filled': note_unlock_24_filled,
+    'note_unlock_24_regular': note_unlock_24_regular,
+    'search_in_audio_24_filled': search_in_audio_24_filled,
+    'search_in_audio_24_regular': search_in_audio_24_regular,
+    'search_in_cloud_24_filled': search_in_cloud_24_filled,
+    'search_in_cloud_24_regular': search_in_cloud_24_regular,
+    'search_in_comments_24_filled': search_in_comments_24_filled,
+    'search_in_comments_24_regular': search_in_comments_24_regular,
+    'search_in_images_24_filled': search_in_images_24_filled,
+    'search_in_images_24_regular': search_in_images_24_regular,
+    'tefillin_24_filled': tefillin_24_filled,
+    'tefillin_24_regular': tefillin_24_regular,
   };
 }

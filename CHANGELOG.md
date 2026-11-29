@@ -2,6 +2,55 @@
 
 ## Unreleased
 
+- 38 new icons, `_regular` and `_filled` (76 glyphs, 676 in all), from the first
+  review round: 17 `note_*` (`add`, `checkmark`, `dismiss`, `link`, `share`,
+  `info`, `clock`, `import`, `person`, `settings`, `eye`, `bookmark`, `print`,
+  `alef`, `book`, `cloud`, `sync`), `book_question`, `book_audio`,
+  `book_globe`, `document_search`, `document_cloud`, `document_settings`,
+  `alef_link`, `alef_question`, `alef_pin`, `alef_share`, `alef_print`,
+  8 `library_*` (`print`, `eye`, `question`, `pin`, `bookmark`, `copy`,
+  `sync`, `alef`) and `search_in_cloud`, `search_in_images`. The "?" badge is
+  the question mark alone (the hole of Fluent's icon), not a disc inside a disc.
+- Review round 2, 13 more icons (26 glyphs, 702 in all): `note_history`,
+  `note_question`, `note_folder`, `note_calendar`, `note_quote`, `note_image`,
+  `note_audio`, `note_idea`, `note_number`, `note_comment`, `document_folder`,
+  `alef_bookmark` and `alef_history`.
+- Review round 3: `book_idea`, `document_idea`, `library_idea` and `alef_idea`
+  (a light bulb). The corner disc of every `note_*`, `library_*` and `alef_*`
+  badge is now one size (radius 6.2, up from 5.5 / 5.7 / 5.1), anchored to its
+  canvas corner, so the marks are the same size across the three families; the
+  clock of `document_clock` is 15% larger.
+- Review round 4, 30 more icons (60 glyphs, 770 in all): `note_bell`, `note_auto`,
+  `note_database`, `book_quote`, `book_comment`, `book_folder`, `book_image`,
+  `document_quote`, `document_comment`, `document_bookmark`, `document_history`,
+  `document_image`, `document_person`, `document_calendar`, `alef_comment`,
+  `alef_quote`, `alef_folder`, `alef_calendar`, `alef_image`, `alef_audio`,
+  `alef_person`, `library_quote`, `library_comment`, `library_history`,
+  `library_calendar`, `library_image`, `library_audio`, `library_number`,
+  `search_in_comments` and `search_in_audio`. Fixes: the "?" of `book_question`
+  is the question mark alone, as tall as the "!" of `book_exclamation`; the lid
+  of `library_eye` is heavier; the badge disc of `alef_copy`, `alef_delete` and
+  `alef_information` (the hand-authored sources the other alef badges read) is
+  enlarged in place, and the disc of an outlined badge is picked by shape, not
+  by area. `link_parallel` is deprecated (not removed).
+- A thinner alef, traced from the reviewed calligraphic glyph (mean stroke 1.6
+  instead of 2.1), in every family except the plain `alef` and `alef_rashi`: the
+  badged `alef_*` icons (their master is `alef_copy_24_filled`, with
+  `alef_delete` and `alef_information`), `alef_1`..`alef_5`, `alef_alef`,
+  `alef_near_alef*`, `alef_latin_a`, `alef_mix`, the niqqud/taamim/punctuation
+  letters, `beit_*_alef`, `book_alef`, `document_alef`, `library_alef`,
+  `note_alef`, `link_alef`, `calendar_alef`, `book_dictionary` and the Hebrew
+  text and search icons. `alef_stam` and `alef_writing` (the pen is part of the
+  same contour) keep their old drawings. `alef_clock_24_filled` is now a solid
+  disc with the clock's hands knocked out.
+- New: `havdalah`, `tefillin` and `matza`, `_regular` and `_filled` (776 glyphs
+  in all). `havdalah` was drawn with 2-unit strokes on a 48 canvas, which is 1.0
+  at 24, finer than the rest of the set.
+- The thin alef now also in the plain `alef` (and its outline) and `alef_writing`
+  (the pen was traced from the old drawing); only `alef_rashi` and `alef_stam`
+  keep theirs. Every filled clock (`note_`, `library_`, `link_`, `document_`,
+  `alef_clock`) is a solid disc or page with the hands knocked out in white.
+
 - `book_open_cube`, `_regular` and `_filled` (2 glyphs, 602 in all):
   `book_open_large` with an isometric cube on its pages - three-dimensional
   illustrations of a text, for the tab of the "Marot Torah" plugin.
