@@ -247,14 +247,14 @@ def clock_hands(face_r):
     variants, 0.5 thick, and a different line again in each regular.
     """
     w = 0.2 + 0.15 * face_r
-    up, right, r = 0.62 * face_r, 0.40 * face_r, w / 2
+    up, right, r = 0.88 * face_r, 0.62 * face_r, w / 2
     # Two round-ended bars, as the plus is: the same outline as a round-joined
     # stroke, but built from arcs and lines. The stroker's own output for this
     # shape came back from skia's `simplify` with a different number of points
     # on Linux than on Windows, which made `generate --check` fail in CI.
     return (round_rect(-r, -up - r, r, r, r)
             | round_rect(-r, -r, right + r, r, r)
-            ).translate(-0.10 * face_r, 0.12 * face_r)
+            ).translate(-0.22 * face_r, 0.26 * face_r)
 
 
 def clock_face(face_r):
@@ -1537,8 +1537,15 @@ CLOCK_ADD_DISC = (17.6295, 17.6295, 5.8705)
 CLOCK_CENTRE = (11.845, 11.845)
 # The hands are drawn for a face a little smaller than the clock's, so that the
 # short one stops short of the badge's ring instead of running into it.
-CLOCK_HANDS_R = 8.8
-CLOCK_OLD_HANDS = (9.5, 4.5, 15.5, 14.2)
+CLOCK_HANDS_R = 7.4
+# Wide enough for hands the clearing loop below has moved, and clipped to the
+# face so it never reaches the ring.
+CLOCK_OLD_HANDS = (4.5, 1.5, 15.5, 14.2)
+CLOCK_HANDS_CLIP_R = 8.7
+
+
+def _old_hands_region():
+    return ic.rect(*CLOCK_OLD_HANDS) & circle(*CLOCK_CENTRE, CLOCK_HANDS_CLIP_R)
 
 
 def _clock_hands_clear(keep_out):
@@ -1566,7 +1573,7 @@ def _clock_add():
     clock = glyph("clock_add_24_regular") - disc.grow(BADGE_RING_GAP)
     # The hands are the set's: what the file holds of them is cut away (they
     # stand inside this box, clear of the ring and the badge) and redrawn.
-    clock = clock - ic.rect(*CLOCK_OLD_HANDS)
+    clock = clock - _old_hands_region()
     hands = _clock_hands_clear(disc.grow(BADGE_RING_GAP))
     return clock | hands | ringed(disc, "plus"), [], False
 
@@ -1597,7 +1604,7 @@ def _clock_add_filled():
     # The face is solid with the hands cut out of it: the old hands' cut is
     # filled and the set's are cut in its place, and then the clock is cut back
     # from the badge.
-    clock = glyph("clock_add_24_filled") | ic.rect(*CLOCK_OLD_HANDS)
+    clock = glyph("clock_add_24_filled") | _old_hands_region()
     clock = clock - _clock_hands_clear(disc.grow(CLOCK_ADD_FILLED_GAP))
     clock = clock - disc.grow(CLOCK_ADD_FILLED_GAP)
     return (clock | disc) - plus, [], False
@@ -3018,7 +3025,12 @@ def _round1_document(short, filled):
             # Knocked out of the solid page: the hands alone, white on black.
             x0, y0, x1, y1 = MARK_BOX
             r = min(x1 - x0, y1 - y0) / 2 * DOCUMENT_CLOCK_SCALE
-            mark = clock_hands(r).translate((x0 + x1) / 2, (y0 + y1) / 2)
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            # As in the regular: a black disc with white hands on the page. The
+            # page is solid, so the disc is parted from it by a white ring.
+            solid = ((page_filled() - circle(cx, cy, r + 0.8))
+                     | (circle(cx, cy, r) - clock_hands(r).translate(cx, cy)))
+            return solid, [], False
         solid, cuts = document(mark, filled)
         return solid, cuts, False
     return build
@@ -4345,6 +4357,29 @@ for _stem in ("search_in_comments", "search_in_audio"):
         solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
         return sized(solid), cuts, False
     RECIPES[_f] = _search_in_filled_r4
+
+
+# --------------------------------------------------------------------------
+# Review round 5: a location marker (a map pin) in the common families
+# --------------------------------------------------------------------------
+FLUENT_SYMBOLS.update({"location": ("location_24_filled", 0)})
+ROUND1_MARKS.update({"location": "location"})
+
+for _kind, _stem in (("location", "note_location"),):
+    RECIPES[_stem + "_24_regular"] = _note_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _note_badged(_kind, True)
+for _kind, _stem in (("location", "library_location"),):
+    RECIPES[_stem + "_24_regular"] = _library_badged(_kind, False)
+    RECIPES[_stem + "_24_filled"] = _library_badged(_kind, True)
+for _kind, _stem in (("location", "alef_location"),):
+    _f, _r = _stem + "_24_filled", _stem + "_24_regular"
+    RECIPES[_f] = alef_badge(_kind)
+    RECIPES[_r] = outline_recipe(_f, True)
+    DEPENDS[_r] = _f
+    PROVENANCE_OF[_r] = _f
+for _filled in (False, True):
+    RECIPES["book_location_24_%s" % ("filled" if _filled else "regular")] =         _round1_book("location", _filled)
+    RECIPES["document_location_24_%s" % ("filled" if _filled else "regular")] =         _round1_document("location", _filled)
 
 
 def _in_dependency_order(names):

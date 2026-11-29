@@ -5445,6 +5445,76 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
+  /// `alef_location_24_filled.svg`
+  static const IconData alef_location_24_filled = IconData(
+    0xe308,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `alef_location_24_regular.svg`
+  static const IconData alef_location_24_regular = IconData(
+    0xe309,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_location_24_filled.svg`
+  static const IconData book_location_24_filled = IconData(
+    0xe30a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_location_24_regular.svg`
+  static const IconData book_location_24_regular = IconData(
+    0xe30b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_location_24_filled.svg`
+  static const IconData document_location_24_filled = IconData(
+    0xe30c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `document_location_24_regular.svg`
+  static const IconData document_location_24_regular = IconData(
+    0xe30d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_location_24_filled.svg`
+  static const IconData library_location_24_filled = IconData(
+    0xe30e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `library_location_24_regular.svg`
+  static const IconData library_location_24_regular = IconData(
+    0xe30f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_location_24_filled.svg`
+  static const IconData note_location_24_filled = IconData(
+    0xe310,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `note_location_24_regular.svg`
+  static const IconData note_location_24_regular = IconData(
+    0xe311,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
   /// Every icon in this library, keyed by its name.
   static const Map<String, IconData> allIcons = <String, IconData>{
     'book_24_filled': book_24_filled,
@@ -6232,5 +6302,15 @@ abstract final class OtzariaIcons {
     'matza_24_regular': matza_24_regular,
     'tefillin_24_filled': tefillin_24_filled,
     'tefillin_24_regular': tefillin_24_regular,
+    'alef_location_24_filled': alef_location_24_filled,
+    'alef_location_24_regular': alef_location_24_regular,
+    'book_location_24_filled': book_location_24_filled,
+    'book_location_24_regular': book_location_24_regular,
+    'document_location_24_filled': document_location_24_filled,
+    'document_location_24_regular': document_location_24_regular,
+    'library_location_24_filled': library_location_24_filled,
+    'library_location_24_regular': library_location_24_regular,
+    'note_location_24_filled': note_location_24_filled,
+    'note_location_24_regular': note_location_24_regular,
   };
 }

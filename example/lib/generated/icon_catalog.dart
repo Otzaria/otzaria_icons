@@ -1127,4 +1127,21 @@ const iconCatalog = <GalleryIcon>[
   GalleryIcon('matza_24_regular', OtzariaIcons.matza_24_regular),
   GalleryIcon('tefillin_24_filled', OtzariaIcons.tefillin_24_filled),
   GalleryIcon('tefillin_24_regular', OtzariaIcons.tefillin_24_regular),
+  GalleryIcon('alef_location_24_filled', OtzariaIcons.alef_location_24_filled),
+  GalleryIcon(
+      'alef_location_24_regular', OtzariaIcons.alef_location_24_regular),
+  GalleryIcon('book_location_24_filled', OtzariaIcons.book_location_24_filled),
+  GalleryIcon(
+      'book_location_24_regular', OtzariaIcons.book_location_24_regular),
+  GalleryIcon(
+      'document_location_24_filled', OtzariaIcons.document_location_24_filled),
+  GalleryIcon('document_location_24_regular',
+      OtzariaIcons.document_location_24_regular),
+  GalleryIcon(
+      'library_location_24_filled', OtzariaIcons.library_location_24_filled),
+  GalleryIcon(
+      'library_location_24_regular', OtzariaIcons.library_location_24_regular),
+  GalleryIcon('note_location_24_filled', OtzariaIcons.note_location_24_filled),
+  GalleryIcon(
+      'note_location_24_regular', OtzariaIcons.note_location_24_regular),
 ];
