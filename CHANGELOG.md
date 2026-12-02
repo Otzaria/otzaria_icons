@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Draw the PDF document fold on the left while preserving upright PDF lettering
+  in both weights. Other glyphs and existing codepoints are unchanged.
+
 ## 0.8.0 - 2026-11-12
 
 - 10 new note icons, `_regular` and `_filled` (20 glyphs, 600 in all): Fluent's

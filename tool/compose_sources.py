@@ -763,12 +763,14 @@ def page_filled():
 MARK_BOX = (8.428, 10.100, 15.571, 19.100)
 
 
-def document(mark, filled):
-    """The page with `mark` on it - knocked out of a solid page for the filled
-    variant, drawn on an open one for the regular."""
+def document(mark, filled, fold_left=False):
+    """The page with an upright mark and an optional left-hand fold."""
+    page = page_filled() if filled else page_regular()
+    if fold_left:
+        page = page.scale(-1, 1, about=(12, 12))
     if filled:
-        return page_filled(), [mark]
-    return page_regular() | mark, []
+        return page, [mark]
+    return page | mark, []
 
 
 def mark_alef():
@@ -2711,16 +2713,16 @@ def mark_upload():
     return arrow.fit(MARK_BOX)
 
 
-def _document_pair(stem, mark):
+def _document_pair(stem, mark, fold_left=False):
     for filled in (False, True):
         def build(filled=filled):
-            solid, cuts = document(mark(), filled=filled)
+            solid, cuts = document(mark(), filled=filled, fold_left=fold_left)
             return solid, cuts, False
         RECIPES["%s_24_%s" % (stem, "filled" if filled else "regular")] = build
 
 
 _document_pair("document_text", mark_t)
-_document_pair("document_pdf", mark_pdf)
+_document_pair("document_pdf", mark_pdf, fold_left=True)
 _document_pair("document_upload", mark_upload)
 
 

@@ -160,6 +160,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test test/icon_gallery_golden_test.dart
+      - name: Upload Windows golden differences
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-golden-differences
+          path: test/failures/*.png
+          if-no-files-found: ignore
       - working-directory: test_apps/minimal
         run: flutter pub get
       - working-directory: test_apps/minimal
