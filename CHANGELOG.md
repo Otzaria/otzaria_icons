@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Draw the PDF document fold on the left while preserving upright PDF lettering
+  in both weights. Other glyphs and existing codepoints are unchanged.
+- Simplify the main-navigation search pair to an empty magnifier and the
+  two-page reading pair to flat pages, with regular and filled weights that
+  fit the neighbouring controls. Existing names and codepoints are retained;
+  other search variants keep their original shared artwork.
+
 - 38 new icons, `_regular` and `_filled` (76 glyphs, 676 in all), from the first
   review round: 17 `note_*` (`add`, `checkmark`, `dismiss`, `link`, `share`,
   `info`, `clock`, `import`, `person`, `settings`, `eye`, `bookmark`, `print`,
