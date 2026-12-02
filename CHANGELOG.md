@@ -4,6 +4,10 @@
 
 - Draw the PDF document fold on the left while preserving upright PDF lettering
   in both weights. Other glyphs and existing codepoints are unchanged.
+- Simplify the main-navigation search pair to an empty magnifier and the
+  two-page reading pair to flat pages, with regular and filled weights that
+  fit the neighbouring controls. Existing names and codepoints are retained;
+  other search variants keep their original shared artwork.
 
 ## 0.8.0 - 2026-11-12
 

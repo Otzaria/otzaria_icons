@@ -12,6 +12,9 @@
   `book_open_large`, `otzaria_icon`, `books_stacked` and `torah_scroll` - where
   the drawing is meant to *be* the icon rather than sit inside it. Half a unit
   of air is the minimum: less and a round terminal looks cropped at 16 px.
+- The main-navigation pairs `search_24_*` and `otzaria_icon_2_page_24_*` use
+  the standard optical area. The magnifier has an empty lens; the open book
+  has two flat pages without an additional stacked-cover outline.
 
 ## Weight and shape
 
@@ -56,8 +59,8 @@
     solid disc with the mark knocked out. A solid disc with a cut-out mark
     reads as a black blot beside line art once the icon is shown at 48 px or
     more.
-  - **Stroke icons** (links, lists, crosses). The filled variant is the same
-    drawing in the heavier weight: a link takes Fluent's filled chain, a list
+  - **Stroke icons** (links, lists, crosses, plain navigation magnifiers). The
+    filled variant is the same drawing in the heavier weight: a link takes Fluent's filled chain, a list
     rule goes from 1.5 to 2.0 units tall. A regular drawn heavier than that is
     a filled icon and belongs under `_filled`.
   - **Multi-part icons** (`calendar_yahrzeit`). `inverted()` assumes one silhouette,

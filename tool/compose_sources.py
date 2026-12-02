@@ -1767,7 +1767,6 @@ for _name in ["book_open_medium_24_filled",
               "book_open_small_lines_24_filled",
               "otzaria_icon_24_filled",
               "otzaria_icon_lines_24_filled",
-              "otzaria_icon_2_page_24_filled",
               "otzaria_icon_2_page_lines_24_filled",
               "otzaria_icon_empty_24_filled",
               "books_stacked_high_24_filled"]:
@@ -1825,19 +1824,55 @@ for _name in RESPREAD:
 # filled ones that are derived are already covered above; `books_stacked_low`'s
 # filled is here because it is the drawing its own regular is outlined from.
 for _name in ["book_open_large_24_regular",
-              "otzaria_icon_2_page_24_regular",
               "otzaria_icon_empty_24_regular",
               "books_stacked_high_24_regular",
               "books_stacked_low_24_filled"]:
     RECIPES[_name] = steps_for(_name)
 
 
-# The search family, all of it. Nothing here is derived or redrawn - each one
-# is its own drawing and the only treatment it takes is the canvas fill, so the
-# list is just the names on disk.
+# Search variants retain their existing canvas treatment. The two plain
+# navigation glyphs below use the smaller optical area shared by rail controls.
 for _name in sorted(os.path.basename(p)[:-4]
                     for p in glob.glob(os.path.join(ic.SVG_DIR, "search*.svg"))):
-    RECIPES[_name] = steps_for(_name)
+    if _name not in ("search_24_regular", "search_24_filled"):
+        RECIPES[_name] = steps_for(_name)
+
+
+# The main navigation uses a plain lens and a flat pair of pages. These four
+# existing names keep their roles and codepoints, without the gloss mark or
+# stacked cover that made them heavier than the neighbouring rail controls.
+def _navigation_search(weight):
+    lens = circle(10, 10, 7.25) - circle(10, 10, 7.25 - weight)
+    end = 21.25 - weight / 2
+    handle = ic.stroke_line([(15, 15), (end, end)], weight)
+    return lens | handle, [], False
+
+
+@recipe("search_24_regular")
+def _navigation_search_r():
+    return _navigation_search(1.5)
+
+
+@recipe("search_24_filled")
+def _navigation_search_f():
+    return _navigation_search(2.0)
+
+
+@recipe("otzaria_icon_2_page_24_regular")
+def _navigation_book_r():
+    # Reuse the set's flat two-page drawing. Leave room for inverted()'s
+    # outward 0.55-unit edge so both weights stay within a 20-unit optical box.
+    return (glyph("book_open_medium_24_regular")
+            .scale(18.9 / 19.5, about=(12, 12))), [], False
+
+
+@recipe("otzaria_icon_2_page_24_filled")
+def _navigation_book_f():
+    solid, cuts = inverted("otzaria_icon_2_page_24_regular")
+    return solid, cuts, False
+
+
+DEPENDS["otzaria_icon_2_page_24_filled"] = "otzaria_icon_2_page_24_regular"
 
 
 # --------------------------------------------------------------------------
@@ -1860,9 +1895,12 @@ for _name in sorted(os.path.basename(p)[:-4]
 #                        rather than enumerated, so no per-icon content list
 #                        has to be kept in step with what each one draws.
 def _search_ring_template():
-    """(outer silhouette, lens opening) of search_24_regular's own ring, the
-    two contours every search_in_* icon's ring is replaced with."""
-    full = part("search_24_regular", 0)
+    """Keep the established ring for search variants and their badges.
+
+    The reference is the exact former plain-search source, outside the glyph
+    directory. Simplifying the navigation lens must not redraw other icons.
+    """
+    full = part("../reference/search_family_template", 0)
     cs = ic.contours(full)
     return cs[0], cs[1]
 
