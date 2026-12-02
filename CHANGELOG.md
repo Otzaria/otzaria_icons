@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Draw the PDF document fold on the left while preserving upright PDF lettering
+  in both weights. Other glyphs and existing codepoints are unchanged.
+
 - 38 new icons, `_regular` and `_filled` (76 glyphs, 676 in all), from the first
   review round: 17 `note_*` (`add`, `checkmark`, `dismiss`, `link`, `share`,
   `info`, `clock`, `import`, `person`, `settings`, `eye`, `bookmark`, `print`,
