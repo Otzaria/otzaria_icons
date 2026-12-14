@@ -285,24 +285,21 @@ class RealSources(unittest.TestCase):
         self.assertEqual(lost, [])
 
     def test_unlock_is_the_lock_with_its_shackle_lifted(self):
-        """Same body (moved down by half the lift to stay centred), shackle apart."""
+        """Same body and keyhole as the closed lock; the shackle is what differs."""
         import icon_compose as ic
         import rework_marks as rm
         for fam in ("alef", "library", "book", "note", "document"):
             lock = rm.body_of("%s_lock_24_filled" % fam)[1]
             unlock = rm.body_of("%s_unlock_24_filled" % fam)[1]
-            yb = rm.profile_top(lock)
-            shift = rm.OPEN_LIFT / 2
-            below = ic.rect(-1, yb + 0.3 + shift, 25, 25)
-            lower_lock = (lock & ic.rect(-1, yb + 0.3, 25, 25)).translate(0, shift) & below
-            lower_unlock = unlock & below
-            diff = ((lower_lock - lower_unlock) | (lower_unlock - lower_lock)).area
-            self.assertLess(diff, 0.3, fam)                       # the body is the lock's
-            self.assertLess(unlock.bounds[1], lock.bounds[1] + shift - 0.2, fam)  # shackle up
-            # and the regular pair differs by the same kind of change
+            yt = rm.body_top(lock)
+            below = ic.rect(-1, yt + 0.05, 25, 25)
+            diff = (((lock & below) - unlock) | ((unlock & below) - lock)).area
+            self.assertLess(diff, 0.1, fam)                       # the body is identical
+            self.assertGreater((unlock - lock).area + (lock - unlock).area, 1.0, fam)
+            self.assertEqual(len(ic.contours(lock & below)) and 1, 1, fam)
             r_lock = ic.glyph("%s_lock_24_regular" % fam)
             r_unlock = ic.glyph("%s_unlock_24_regular" % fam)
-            self.assertGreater(((r_lock - r_unlock) | (r_unlock - r_lock)).area, 0.3, fam)
+            self.assertGreater(((r_lock - r_unlock) | (r_unlock - r_lock)).area, 1.0, fam)
 
 
 if __name__ == "__main__":

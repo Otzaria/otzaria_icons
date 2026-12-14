@@ -170,17 +170,36 @@ def shackle_stroke(mark, y_body):
     return row.area / 0.05 / 2          # two legs
 
 
-OPEN_LIFT = 1.0         # how far the shackle rises off the body
+OPEN_LIFT = 0.7         # how far the shackle rises off the body
+OPEN_SQUASH = 0.9       # and how much lower it is drawn, to stay inside the badge
 OPEN_SHIFT = 1.2        # how far it slides to the right
-OPEN_HOOK = 0.7         # how much of its right leg is cut off, leaving a hook
+OPEN_HOOK = 0.8         # how much of its right leg is cut off, leaving a hook
 KEYHOLE = 1.5           # the dot in the body, closed and open alike
+
+
+def body_top(mark):
+    """y where the body of a lock really starts, rounded top corners included.
+
+    profile_top is where the top corners have finished rounding (the row is as
+    wide as the body); the bottom corners round the same way, so the corner is as
+    tall as the bottom's, and the body starts that much higher."""
+    x0, y0, x1, y1 = mark.bounds
+    top = profile_top(mark)
+    low = mark & rect(x0 - 1, y1 - 1.2, x1 + 1, y1 - 1.15)
+    width = low.bounds[2] - low.bounds[0]
+    y = y1 - 0.05
+    while y > top:
+        strip = mark & rect(x0 - 1, y, x1 + 1, y + 0.05)
+        if strip.is_empty or strip.bounds[2] - strip.bounds[0] >= 0.95 * width:
+            break
+        y -= 0.05
+    return top - (y1 - y)
 
 
 def keyhole(mark):
     """The dot in the middle of a lock's body (it is a hole in the mark)."""
     x0, y0, x1, y1 = mark.bounds
-    yb = profile_top(mark)
-    return circle((x0 + x1) / 2, (yb + y1) / 2, KEYHOLE / 2)
+    return circle((x0 + x1) / 2, (body_top(mark) + y1) / 2, KEYHOLE / 2)
 
 
 def closed(mark):
@@ -189,23 +208,21 @@ def closed(mark):
 
 def opened(mark):
     """`mark` (a closed lock) as an open one, drawn the way Fluent draws it: the
-    same body, the shackle lifted and slid to the right with only its left leg in
-    the body and a short hook for the right one, and the same dot.
-
-    The result is moved down by half the lift to stay centred in its badge."""
+    same body and the same dot, the shackle lifted and slid to the right with only
+    its left leg in the body and a short hook for the right one."""
     x0, y0, x1, y1 = mark.bounds
-    yb = profile_top(mark)
-    t = shackle_stroke(mark, yb)
+    yt = body_top(mark)
+    t = shackle_stroke(mark, profile_top(mark))
     xm = (x0 + x1) / 2
-    row = mark & rect(x0 - 1, yb - 0.4, xm, yb - 0.35)
+    row = mark & rect(x0 - 1, yt - 0.4, xm, yt - 0.35)
     xl = (row.bounds[0] + row.bounds[2]) / 2           # the left leg's middle
-    body = mark & rect(x0 - 1, yb, x1 + 1, y1 + 1)
-    shackle = (mark & rect(x0 - 1, y0 - 1, x1 + 1, yb)).translate(OPEN_SHIFT, -OPEN_LIFT)
-    shackle = shackle - rect(xm + OPEN_SHIFT, yb - OPEN_LIFT - OPEN_HOOK, x1 + 3, yb + 1)
-    foot = rect(xl + OPEN_SHIFT - t / 2, yb - OPEN_LIFT - 0.3,
-                xl + OPEN_SHIFT + t / 2, yb + 0.3)
-    swung = (body | shackle | foot).translate(0, OPEN_LIFT / 2)
-    return swung - circle((x0 + x1) / 2, (yb + y1) / 2 + OPEN_LIFT / 2, KEYHOLE / 2)
+    body = mark & rect(x0 - 1, yt, x1 + 1, y1 + 1)
+    shackle = (mark & rect(x0 - 1, y0 - 1, x1 + 1, yt)).scale(1, OPEN_SQUASH, about=(xm, yt))
+    shackle = shackle.translate(OPEN_SHIFT, -OPEN_LIFT)
+    top = yt - OPEN_LIFT
+    shackle = shackle - rect(xm + OPEN_SHIFT, top - OPEN_HOOK, x1 + 3, yt + 1)
+    foot = rect(xl + OPEN_SHIFT - t / 2, top - 0.3, xl + OPEN_SHIFT + t / 2, yt + 0.3)
+    return (body | shackle | foot) - keyhole(mark)
 
 
 def unlock_family(fam, dry):
