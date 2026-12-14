@@ -96,13 +96,50 @@ class BadgeRule(unittest.TestCase):
 
 class Baseline(unittest.TestCase):
     def test_baseline_only_hides_known_failures(self):
-        f = cu.Finding("margin", "fail", "m=0.3")
-        known = {"x_24_regular": ["margin"]}
+        f = cu.Finding("margin", "fail", "m=0.3", 0.2)
+        known = {"x_24_regular": {"margin": 0.2}}
         self.assertEqual(cu.new_failures({"x_24_regular": [f]}, known), [])
         self.assertEqual(len(cu.new_failures({"y_24_regular": [f]}, known)), 1)
-        warn = cu.Finding("margin", "warn", "m=0.6")
+        warn = cu.Finding("margin", "warn", "m=0.6", 0.1)
         self.assertEqual(cu.new_failures({"y_24_regular": [warn]}, known), [])
 
+    def test_known_failure_may_not_get_worse(self):
+        known = {"x_24_regular": {"badge-disc": 2.0}}
+        worse = cu.Finding("badge-disc", "fail", "d=7.0", 5.4)
+        same = cu.Finding("badge-disc", "fail", "d=10.4", 2.0)
+        self.assertEqual(len(cu.new_failures({"x_24_regular": [worse]}, known)), 1)
+        self.assertEqual(cu.new_failures({"x_24_regular": [same]}, known), [])
+
+
+class ClippedInk(unittest.TestCase):
+    def test_ink_outside_the_canvas_fails_on_one_side(self):
+        self.assertIn(("margin", "fail"), levels(svg(rect_d(-0.5, 4, 20, 20))))
+        self.assertIn(("margin", "fail"), levels(svg(rect_d(4, 4, 20, 24.6))))
+
+    def test_touching_the_edge_on_one_side_is_allowed(self):
+        self.assertFalse([x for x in levels(svg(rect_d(0, 4, 20, 20)))
+                          if x[0] == "margin"])
+
+
+class FilledBadge(unittest.TestCase):
+    """A filled icon's disc is merged with the art, so it is judged by how far
+    the ink reaches to the right and the bottom (the disc ends at 23.1)."""
+    DISC = dict(round=[dict(d=12.4, cx=16.9, cy=16.9)])
+
+    def run_filled(self, right, bottom, twin=None):
+        m = dict(margin=[3, 3, right, bottom], round=[])
+        twin = self.DISC if twin is None else twin
+        return {(f.rule, f.level)
+                for f in cu.evaluate("x_24_filled", m, twin)}
+
+    def test_standard_extent_is_clean(self):
+        self.assertFalse(self.run_filled(0.9, 0.9))
+
+    def test_old_alef_extent_fails(self):
+        self.assertIn(("badge-disc", "fail"), self.run_filled(1.3, 2.17))
+
+    def test_no_badge_in_the_regular_means_no_check(self):
+        self.assertFalse(self.run_filled(1.3, 2.17, twin=dict(round=[])))
 
 
 class SnapDots(unittest.TestCase):

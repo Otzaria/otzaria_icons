@@ -1538,7 +1538,8 @@ CLOCK_ADD_DISC = (16.9, 16.9, 6.2)
 # with stand (to be replaced).
 CLOCK_CENTRE = (11.845, 11.845)
 # The hands are drawn for a face a little smaller than the clock's, so that the
-# short one stops short of the badge's ring instead of running into it.
+# short one stops short of the badge's ring instead of running into it. 6.6 is
+# what clears the standard disc (12.4 across); 7.0 still touched the filled one.
 CLOCK_HANDS_R = 6.6
 # Wide enough for hands the clearing loop below has moved, and clipped to the
 # face so it never reaches the ring.
@@ -1581,9 +1582,10 @@ def _clock_add():
 
 
 # The plus knocked out of the filled clock's disc: where it is, and how far its
-# arms reach (0.70 of the filled icon's disc radius, 5.4).
+# arms reach (0.70 of the standard disc's radius, 6.2).
 CLOCK_ADD_FILLED_PLUS = (16.9, 16.9, 4.34)
-# The badge disc of the filled icon: it reaches the canvas box at 23.5.
+# The badge disc of the filled icon: the set's standard one, which ends 0.9 from
+# the right and bottom edge (16.9 + 6.2 = 23.1).
 CLOCK_ADD_FILLED_RADIUS = 6.2
 CLOCK_ADD_FILLED_GAP = 0.7
 # The filled clock's black face reaches 9.2 from its centre.
@@ -1694,8 +1696,8 @@ def _book_exclamation_mark():
 # canvas: bottom right, overlapping the cover's own corner) and against this
 # set's own alef/link badges (a solid disc, a knocked-out mark, radius 4.5-5.5
 # in the same corner), which the two turn out to agree on. Centre kept where
-# it was against book_download's cover; radius enlarged 10% on review (5.06,
-# from 4.6).
+# it was against book_download's cover; radius was 4.6, then 5.06, and is now
+# the standard disc's 6.2 (centre moved to 16.9, 16.9 with it).
 BOOK_ADD_BADGE = (16.9, 16.9, 6.2)  # the set's one badge disc (UNIFORM_DISC_R)
 
 

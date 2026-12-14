@@ -6491,7 +6491,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_add_24_filled (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_filled (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -6506,7 +6506,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_add_24_regular (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_regular (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -6521,7 +6521,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_sync_24_filled (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_filled (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -6536,7 +6536,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_sync_24_regular (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_regular (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273

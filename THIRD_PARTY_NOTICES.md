@@ -185,10 +185,10 @@ The following entries are derivative works and retain the provenance recorded in
 - `link_settings_24_regular` — based on `microsoft/fluentui-system-icons: link_dismiss_24_regular, settings_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `link_tag_24_filled` — based on `microsoft/fluentui-system-icons: link_dismiss_24_filled, tag_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `link_tag_24_regular` — based on `microsoft/fluentui-system-icons: link_dismiss_24_regular, tag_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
-- `notebook_add_24_filled` — based on `microsoft/fluentui-system-icons: notebook_add_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
-- `notebook_add_24_regular` — based on `microsoft/fluentui-system-icons: notebook_add_24_regular (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
-- `notebook_sync_24_filled` — based on `microsoft/fluentui-system-icons: notebook_sync_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
-- `notebook_sync_24_regular` — based on `microsoft/fluentui-system-icons: notebook_sync_24_regular (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
+- `notebook_add_24_filled` — based on `microsoft/fluentui-system-icons: notebook_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
+- `notebook_add_24_regular` — based on `microsoft/fluentui-system-icons: notebook_24_regular (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
+- `notebook_sync_24_filled` — based on `microsoft/fluentui-system-icons: notebook_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
+- `notebook_sync_24_regular` — based on `microsoft/fluentui-system-icons: notebook_24_regular (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `panel_right_add_24_filled` — based on `microsoft/fluentui-system-icons: panel_left_add_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `panel_right_add_24_regular` — based on `microsoft/fluentui-system-icons: panel_left_add_24_regular (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `panel_right_header_24_filled` — based on `microsoft/fluentui-system-icons: panel_left_header_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.

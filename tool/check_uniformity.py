@@ -60,7 +60,13 @@ MARGIN_EPS = 0.05  # the 23-unit families (0.5 of air) measure 0.45-0.5 once fla
 MARGIN_SIDES = 3   # an icon is only tight when this many of its 4 sides are
 HALF_UNIT_FAMILIES = ("search_in_",)
 
-Finding = collections.namedtuple("Finding", "rule level detail")
+# `score` says how bad a finding is (higher is worse), so the baseline can tell
+# an icon that stays as it was from one that has got worse.
+Finding = collections.namedtuple("Finding", "rule level detail score",
+                                 defaults=(0.0,))
+BASELINE_SLACK = 0.05  # how much worse than its baseline an icon may measure
+CLIP_BELOW = -0.05     # ink this far outside the canvas is cut off on any side
+FILLED_EXTENT = 24 - (DISC_C[0] + DISC_D / 2)  # air right/below a standard disc
 
 
 def _contours(region):
@@ -110,42 +116,72 @@ def measure_file(path):
         return measure_text(fh.read(), name)
 
 
-def evaluate(name, m):
+def has_disc(m):
+    """True when `m` (a measurement) holds a badge-sized round piece in the
+    bottom-right corner - the regular variant of a badged icon."""
+    return any(9.5 <= c["d"] <= 12.6 and c["cx"] > 14 and c["cy"] > 14
+               for c in m["round"])
+
+
+def evaluate(name, m, twin=None):
+    """Findings for one icon. `twin` is the measurement of its `_regular`
+    sibling when `name` is a `_filled` icon: a filled disc is merged with the
+    art and cannot be found as a round piece, so when the regular twin carries a
+    badge the filled one is checked by how far its ink reaches to the right and
+    to the bottom, which is where the standard disc ends."""
     found = []
     # An icon that runs close to the edge on one or two sides (a wide or a tall
     # drawing) is fine; it is only tight when three or four sides are.
     floor = min(m["margin"])
+    if floor < CLIP_BELOW:
+        found.append(Finding("margin", "fail", "%.2f (outside the canvas)" % floor,
+                             MARGIN_FAIL - floor))
     tight_fail = sum(1 for x in m["margin"] if x < MARGIN_FAIL - MARGIN_EPS)
     tight_warn = sum(1 for x in m["margin"] if x < MARGIN_WARN)
-    if tight_fail >= MARGIN_SIDES:
-        found.append(Finding("margin", "fail", "%.2f" % floor))
+    if floor < CLIP_BELOW:
+        pass  # already reported above
+    elif tight_fail >= MARGIN_SIDES:
+        found.append(Finding("margin", "fail", "%.2f" % floor, MARGIN_FAIL - floor))
     elif tight_warn >= MARGIN_SIDES and not name.startswith(HALF_UNIT_FAMILIES):
-        found.append(Finding("margin", "warn", "%.2f" % floor))
+        found.append(Finding("margin", "warn", "%.2f" % floor, MARGIN_FAIL - floor))
     for c in m["round"]:
         d = c["d"]
         if d < DOT_MAX:
             if d < DOT_FAIL_BELOW:
-                found.append(Finding("dot-size", "fail", "%.2f" % d))
+                found.append(Finding("dot-size", "fail", "%.2f" % d,
+                                     DOT_FAIL_BELOW - d))
             elif min(abs(d - k) for k in DOT_CLASSES) > DOT_WARN_TOL:
                 found.append(Finding("dot-size", "warn", "%.2f" % d))
         elif 9.5 <= d <= 12.6 and c["cx"] > 14 and c["cy"] > 14:
             off = max(abs(d - DISC_D), abs(c["cx"] - DISC_C[0]),
                       abs(c["cy"] - DISC_C[1]))
+            where = "d=%.2f at (%.2f, %.2f)" % (d, c["cx"], c["cy"])
             if off > DISC_FAIL:
-                found.append(Finding("badge-disc", "fail",
-                                     "d=%.2f at (%.2f, %.2f)" % (d, c["cx"], c["cy"])))
+                found.append(Finding("badge-disc", "fail", where, off))
             elif off > DISC_WARN:
-                found.append(Finding("badge-disc", "warn",
-                                     "d=%.2f at (%.2f, %.2f)" % (d, c["cx"], c["cy"])))
+                found.append(Finding("badge-disc", "warn", where, off))
+    if twin is not None and has_disc(twin) and name.endswith("_24_filled"):
+        off = max(abs(m["margin"][2] - FILLED_EXTENT),
+                  abs(m["margin"][3] - FILLED_EXTENT))
+        where = "ink ends %.2f/%.2f from the right/bottom edge (disc: %.2f)" % (
+            m["margin"][2], m["margin"][3], FILLED_EXTENT)
+        if off > DISC_FAIL:
+            found.append(Finding("badge-disc", "fail", where, off))
+        elif off > DISC_WARN:
+            found.append(Finding("badge-disc", "warn", where, off))
     return found
 
 
 def new_failures(findings, baseline):
-    """Failures that the baseline does not already list."""
+    """Failures that the baseline does not already list, or that are worse than
+    the baseline says (a known failure may stay as it is, not get worse)."""
     out = []
     for name, fs in findings.items():
-        known = set(baseline.get(name, []))
-        out += [(name, f) for f in fs if f.level == "fail" and f.rule not in known]
+        known = baseline.get(name, {})
+        out += [(name, f) for f in fs
+                if f.level == "fail"
+                and (f.rule not in known
+                     or f.score > known[f.rule] + BASELINE_SLACK)]
     return out
 
 
@@ -160,13 +196,30 @@ def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     files = args or sorted(glob.glob(os.path.join(SVG_DIR, "*.svg")))
     findings = {}
+    cache = {}
+
+    def measured(path):
+        if path not in cache:
+            cache[path] = measure_file(path)
+        return cache[path]
     for f in files:
         name = os.path.splitext(os.path.basename(f))[0]
-        findings[name] = evaluate(name, measure_file(f))
+        twin = None
+        if name.endswith("_24_filled"):
+            regular = os.path.join(os.path.dirname(f),
+                                   name[:-len("_24_filled")] + "_24_regular.svg")
+            if os.path.exists(regular):
+                twin = measured(regular)
+        findings[name] = evaluate(name, measured(f), twin)
     if "--update-baseline" in argv:
-        data = {n: sorted({f.rule for f in fs if f.level == "fail"})
-                for n, fs in sorted(findings.items())
-                if any(f.level == "fail" for f in fs)}
+        data = {}
+        for n, fs in sorted(findings.items()):
+            worst = {}
+            for f in fs:
+                if f.level == "fail":
+                    worst[f.rule] = round(max(worst.get(f.rule, 0.0), f.score), 3)
+            if worst:
+                data[n] = worst
         with open(BASELINE, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=1, ensure_ascii=False)
             fh.write("\n")

@@ -17,6 +17,7 @@ back on the standard disc.
   regular  letter outline, notched for a ring + mark  ->  notch and ring moved
 
   python3 tool/move_alef_badge.py [--dry-run] [stem ...]
+  python3 tool/move_alef_badge.py --regap [--dry-run]   # repair the notch width
 Run tool/format_svg.py on the changed files afterwards.
 """
 import glob
@@ -34,7 +35,10 @@ OLD_RING = (16.56, 15.71, 6.125)       # the regular ring's outer circle
 GAP = 0.55                             # the letter is cut back this far
 LINE = 0.56                            # the outlined letter's width
 TOLERANCE = 0.08                       # how far a rebuilt file may stray
-LETTER_TOLERANCE = 0.5                 # a regular may lack a sliver of its letter
+# The regular of these four lacks a sliver of letter at the top of its old notch
+# (0.446 square units); every other icon matches the outline band to 0.003.
+LETTER_TOLERANCE_OF = {"alef_clock": 0.5, "alef_location": 0.5,
+                       "alef_sort": 0.5, "alef_unlock": 0.5}
 # Icons that did not take part in the first pass (36 icons, run before the
 # canonical alef_copy source was itself moved).
 PENDING = ("alef_clock", "alef_delete", "alef_location", "alef_sort",
@@ -105,18 +109,54 @@ def do_regular(stem, dry):
     restored = notched | (band & circle(cx, cy, r + GAP + 0.15))
     check = (restored - circle(cx, cy, r + GAP + 0.02))
     err = xor_area(check, notched - circle(cx, cy, r + GAP + 0.02))
-    if err > LETTER_TOLERANCE:
+    if err > LETTER_TOLERANCE_OF.get(stem, TOLERANCE):
         return "skipped (letter does not match: %.3f)" % err
     move = mover((cx, cy, r), 12.4 / 2)
-    new = ((restored - circle(*TARGET, TARGET_R + GAP + 0.2)) | move(badge)).despeckle(0.02)
+    new = ((restored - circle(*TARGET, TARGET_R + GAP)) | move(badge)).despeckle(0.02)
     if not dry:
         write(name, new)
     return "ok (%.3f)" % err
 
 
+def regap(stem, dry):
+    """Bring an already moved regular's gap back to GAP.
+
+    The first version of this tool cut the letter 0.2 further from the ring
+    than the rest of the family (radius 6.95 instead of 6.75). The letter that
+    cut removed is restored from the outline band; running it again changes
+    nothing."""
+    name = stem + "_24_regular"
+    reg = glyph(name)
+    band = LETTER - LETTER.shrink(LINE)
+    near = circle(*TARGET, TARGET_R + GAP + 0.3)
+    restore = (band & near) - circle(*TARGET, TARGET_R + GAP)
+    new = (reg | restore).despeckle(0.02)
+    gained = new.area - reg.area
+    if not dry and gained > 0.001:
+        write(name, new)
+    return "regap +%.3f" % gained
+
+
+def moved_stems():
+    """alef icons whose regular ring already sits on the standard disc."""
+    import check_uniformity as cu
+    out = []
+    for path in sorted(glob.glob(os.path.join(ic.SVG_DIR, "alef_*_24_regular.svg"))):
+        for c in cu.measure_file(path)["round"]:
+            if (abs(c["d"] - 12.4) < 0.1 and abs(c["cx"] - TARGET[0]) < 0.1
+                    and abs(c["cy"] - TARGET[1]) < 0.1):
+                out.append(os.path.basename(path)[:-len("_24_regular.svg")])
+                break
+    return out
+
+
 def main(argv):
     dry = "--dry-run" in argv
     stems = [a for a in argv if not a.startswith("--")]
+    if "--regap" in argv:
+        for stem in stems or moved_stems():
+            print("%-28s %s" % (stem, regap(stem, dry)))
+        return
     if not stems:
         stems = list(PENDING)
     for stem in stems:
