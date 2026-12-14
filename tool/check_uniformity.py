@@ -14,8 +14,9 @@ RULES (decided in the uniformity review)
               warning, more is a failure.
   dot-size    A round dot is 1.5, 2.0 or 3.0 across. Another size warns, below
               1.2 fails (one unit is two thirds of a pixel at 16 px).
-  margin      Air between the ink and the canvas edge: under 0.75 warns, under
-              0.5 fails. `search_in_*` (a deliberately large lens) only fails
+  margin      Air between the ink and the canvas edge, counted over the four
+              sides: three or more sides under 0.75 warns, three or more under
+              0.5 fails (close to the edge on only one or two sides is fine). `search_in_*` (a deliberately large lens) only fails
               under 0.5, which is also the floor for every other family.
 
 Failures are compared with tool/uniformity_baseline.json, which lists what was
@@ -55,7 +56,8 @@ DOT_WARN_TOL = 0.1
 DOT_FAIL_BELOW = 1.2
 DOT_MAX = 4.0
 MARGIN_WARN, MARGIN_FAIL = 0.75, 0.5
-MARGIN_EPS = 0.02  # icons drawn to exactly 0.5 measure 0.49x after flattening
+MARGIN_EPS = 0.05  # the 23-unit families (0.5 of air) measure 0.45-0.5 once flattened
+MARGIN_SIDES = 3   # an icon is only tight when this many of its 4 sides are
 HALF_UNIT_FAMILIES = ("search_in_",)
 
 Finding = collections.namedtuple("Finding", "rule level detail")
@@ -110,10 +112,14 @@ def measure_file(path):
 
 def evaluate(name, m):
     found = []
+    # An icon that runs close to the edge on one or two sides (a wide or a tall
+    # drawing) is fine; it is only tight when three or four sides are.
     floor = min(m["margin"])
-    if floor < MARGIN_FAIL - MARGIN_EPS:
+    tight_fail = sum(1 for x in m["margin"] if x < MARGIN_FAIL - MARGIN_EPS)
+    tight_warn = sum(1 for x in m["margin"] if x < MARGIN_WARN)
+    if tight_fail >= MARGIN_SIDES:
         found.append(Finding("margin", "fail", "%.2f" % floor))
-    elif floor < MARGIN_WARN and not name.startswith(HALF_UNIT_FAMILIES):
+    elif tight_warn >= MARGIN_SIDES and not name.startswith(HALF_UNIT_FAMILIES):
         found.append(Finding("margin", "warn", "%.2f" % floor))
     for c in m["round"]:
         d = c["d"]

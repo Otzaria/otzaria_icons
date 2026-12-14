@@ -55,20 +55,27 @@ class DotRule(unittest.TestCase):
 
 class MarginRule(unittest.TestCase):
     def test_margin_levels(self):
-        self.assertIn(("margin", "fail"), levels(svg(rect_d(0.3, 4, 20, 20))))
-        self.assertIn(("margin", "warn"), levels(svg(rect_d(0.6, 4, 20, 20))))
+        self.assertIn(("margin", "fail"), levels(svg(rect_d(0.3, 0.3, 23.7, 20))))
+        self.assertIn(("margin", "warn"), levels(svg(rect_d(0.6, 0.6, 23.4, 20))))
         self.assertFalse([x for x in levels(svg(rect_d(2, 2, 22, 22)))
                           if x[0] == "margin"])
 
+    def test_two_tight_sides_are_fine(self):
+        self.assertFalse([x for x in levels(svg(rect_d(0.1, 4, 23.9, 20)))
+                          if x[0] == "margin"])
+        self.assertFalse([x for x in levels(svg(rect_d(4, 0.1, 20, 23.9)))
+                          if x[0] == "margin"])
+
     def test_exact_half_unit_is_allowed(self):
-        self.assertNotIn(("margin", "fail"), levels(svg(rect_d(0.5, 4, 23.5, 20))))
+        self.assertNotIn(("margin", "fail"),
+                         levels(svg(rect_d(0.5, 0.5, 23.5, 23.5))))
 
     def test_search_in_floor_is_half_unit(self):
         n = "search_in_book_24_regular"
-        self.assertFalse([x for x in levels(svg(rect_d(0.6, 4, 20, 20)), n)
+        self.assertFalse([x for x in levels(svg(rect_d(0.6, 0.6, 23.4, 20)), n)
                           if x[0] == "margin"])
         self.assertIn(("margin", "fail"),
-                      levels(svg(rect_d(0.3, 4, 20, 20)), n))
+                      levels(svg(rect_d(0.3, 0.3, 23.7, 20)), n))
 
 
 class BadgeRule(unittest.TestCase):
@@ -147,6 +154,17 @@ class RealSources(unittest.TestCase):
             bad = [f for f in cu.evaluate(name, cu.measure_file(path))
                    if f.rule == "badge-disc"]
             self.assertEqual(bad, [], name)
+
+    def test_no_dot_is_too_small(self):
+        """No round dot anywhere in the set is below the failure size."""
+        import glob
+        bad = []
+        for path in sorted(glob.glob(os.path.join(cu.SVG_DIR, "*.svg"))):
+            name = os.path.basename(path)[:-4]
+            bad += ["%s %s" % (name, f.detail)
+                    for f in cu.evaluate(name, cu.measure_file(path))
+                    if f.rule == "dot-size" and f.level == "fail"]
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":

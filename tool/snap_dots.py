@@ -4,8 +4,9 @@
 Decided in the uniformity review (option B): a dot is 1.5, 2.0 or 3.0 across.
   up to 1.75 -> 1.5,  up to 2.5 -> 2.0,  anything bigger (below 4) -> 3.0
 The dot keeps its centre; only its diameter changes. Only a dot that is its own
-closed subpath and is ink in the resolved icon is touched: knocked-out holes
-and dots that are merged into a larger outline are left alone and listed.
+closed subpath and is ink in the resolved icon is touched (that includes an
+inked dot inside a white knockout, such as a tag's eyelet or a calendar's days):
+knocked-out holes and dots merged into a larger outline are left alone.
 
   python3 tool/snap_dots.py            # rewrite sources
   python3 tool/snap_dots.py --dry-run  # only list what would change
@@ -83,9 +84,6 @@ def process(path, dry):
 
     def fix_path(mo):
         head, d, tail = mo.groups()
-        tag_start = text.rfind("<path", 0, mo.start())
-        if 'fill="white"' in text[tag_start:mo.end()]:
-            return mo.group(0)
         subs = re.split(r"(?=M)", d)
         out = []
         for s in subs:
