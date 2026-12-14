@@ -84,6 +84,11 @@ def _contours(region):
         ys = [p[1] for p in pts]
         out.append(dict(area=area / 2, per=per, x0=min(xs), y0=min(ys),
                         x1=max(xs), y1=max(ys)))
+    for c in out:  # how many other contours sit inside this one's box
+        c["inner"] = sum(
+            1 for o in out
+            if o is not c and o["x0"] >= c["x0"] - 0.01 and o["x1"] <= c["x1"] + 0.01
+            and o["y0"] >= c["y0"] - 0.01 and o["y1"] <= c["y1"] + 0.01)
     return out
 
 
@@ -104,6 +109,8 @@ def measure_text(text, name=""):
             continue  # a hole, not ink
         w, h = c["x1"] - c["x0"], c["y1"] - c["y0"]
         circ = 4 * math.pi * abs(c["area"]) / (c["per"] ** 2) if c["per"] else 0
+        if (w + h) / 2 < DOT_MAX and c["inner"]:
+            continue  # a ring (the bowl of a letter), not a dot
         if circ > 0.88 and abs(w - h) < 0.35 * max(w, h):
             rnd.append(dict(d=(w + h) / 2, cx=(c["x0"] + c["x1"]) / 2,
                             cy=(c["y0"] + c["y1"]) / 2))

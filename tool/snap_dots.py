@@ -32,6 +32,19 @@ def target(d):
     return 1.5 if d <= 1.75 else 2.0 if d <= 2.5 else 3.0
 
 
+def winding_is_ccw(sub):
+    """True when the subpath runs counter-clockwise on screen (y grows down).
+
+    A dot inside a white knockout is a hole in the knockout's path, so it must
+    keep the winding it had: the other way round it is merged into the
+    knockout and the dot disappears."""
+    from fontTools.pens.areaPen import AreaPen
+    from fontTools.svgLib.path import parse_path
+    pen = AreaPen()
+    parse_path(sub, pen)
+    return pen.value < 0
+
+
 def circle_d(cx, cy, d, ccw):
     r = d / 2
     k = K * r
@@ -71,15 +84,14 @@ def one(sub):
     return (c["x0"] + c["x1"]) / 2, (c["y0"] + c["y1"]) / 2, (w + h) / 2, c["area"]
 
 
-def process(path, dry):
-    name = os.path.splitext(os.path.basename(path))[0]
+def snap_text(text, name):
+    """(new text, number of dots snapped, number of dots found)."""
     if name in SKIP:
-        return 0, 0
-    text = open(path, encoding="utf-8").read()
+        return text, 0
     m = cu.measure_text(text, name)
     ink = [c for c in m["round"] if c["d"] < cu.DOT_MAX]
     if not ink:
-        return 0, 0
+        return text, 0
     changed = [0]
 
     def fix_path(mo):
@@ -98,16 +110,23 @@ def process(path, dry):
                     nd = target(dd)
                     if abs(nd - dd) > 0.02:
                         indent = re.match(r"\s*", s).group(0)
-                        out.append(indent + circle_d(cx, cy, nd, ccw=area < 0) + " ")
+                        out.append(indent + circle_d(
+                            cx, cy, nd, ccw=winding_is_ccw(s)) + " ")
                         changed[0] += 1
                         continue
             out.append(s)
         return head + "".join(out) + tail
 
-    new = PATH_RE.sub(fix_path, text)
-    if changed[0] and not dry:
+    return PATH_RE.sub(fix_path, text), changed[0]
+
+
+def process(path, dry):
+    name = os.path.splitext(os.path.basename(path))[0]
+    text = open(path, encoding="utf-8").read()
+    new, n = snap_text(text, name)
+    if n and not dry:
         open(path, "w", encoding="utf-8", newline="").write(new)
-    return changed[0], len(ink)
+    return n, len(cu.measure_text(text, name)["round"]) if n else 0
 
 
 def main(argv):

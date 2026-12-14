@@ -159,6 +159,44 @@ class SnapDots(unittest.TestCase):
             self.assertAlmostEqual(dot[0]["cx"], 12, delta=0.02)
             self.assertAlmostEqual(dot[0]["cy"], 16, delta=0.02)
 
+    def ink_at(self, text, x, y, r=0.25):
+        import icon_compose as ic
+        from region_diff import resolve_region
+        reg = ic.Art(resolve_region(text, "x"))
+        t = ic.circle(x, y, r)
+        return (reg & t).area > 0.8 * t.area
+
+    def white_knockout(self, dot_ccw):
+        """A body with a white knockout that has an inked dot inside it."""
+        import snap_dots as sd
+        return ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" '
+                'viewBox="0 0 24 24" data-preserve-overlap="true">'
+                '<path d="%s"/><path fill="white" d="%s %s"/></svg>' % (
+                    rect_d(2, 2, 22, 22), rect_d(6, 6, 18, 18),
+                    sd.circle_d(12, 12, 2.2, dot_ccw)))
+
+    def test_dot_in_a_knockout_stays_ink(self):
+        import snap_dots as sd
+        text = self.white_knockout(True)      # a hole in the knockout: ink
+        self.assertTrue(self.ink_at(text, 12, 12))
+        new, n = sd.snap_text(text, "x_24_filled")
+        self.assertEqual(n, 1)
+        self.assertTrue(self.ink_at(new, 12, 12))
+        self.assertFalse(self.ink_at(new, 7, 7))   # the knockout is still cut
+
+    def test_a_dot_that_is_not_ink_is_left_alone(self):
+        import snap_dots as sd
+        text = self.white_knockout(False)     # same winding: merged, no dot
+        self.assertFalse(self.ink_at(text, 12, 12))
+        self.assertEqual(sd.snap_text(text, "x_24_filled")[1], 0)
+
+    def test_a_ring_that_is_part_of_a_letter_is_not_a_dot(self):
+        """The bowl of a D is a small round ink piece with a hole in it."""
+        import snap_dots as sd
+        text = svg(circle_d(12, 12, 3.8) + " " + sd.circle_d(12, 12, 1.6, True))
+        new, n = sd.snap_text(text, "x_24_regular")
+        self.assertEqual(n, 0)
+        self.assertEqual(new, text)
 
 class RealSources(unittest.TestCase):
     """Families that were brought to the standard disc stay there."""
@@ -194,6 +232,51 @@ class RealSources(unittest.TestCase):
                     for f in cu.evaluate(name, cu.measure_file(path))
                     if f.rule == "dot-size" and f.level == "fail"]
         self.assertEqual(bad, [])
+
+    def test_a_dot_inside_a_knockout_is_still_ink(self):
+        """A dot is a hole in its knockout's path. Wound the wrong way it merges
+        with the knockout and the dot is gone (it was, in 42 icons, for a while)."""
+        import glob
+        import re
+        import icon_compose as ic
+        import snap_dots as sd
+        from region_diff import resolve_region
+        lost = []
+        for path in sorted(glob.glob(os.path.join(cu.SVG_DIR, "*_24_filled.svg"))):
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            if 'fill="white"' not in text:
+                continue
+            region = None
+            for mo in re.finditer(r'<path\b[^>]*fill="white"[^>]*\sd="([^"]*)"', text):
+                subs = [x for x in re.split(r"(?=M)", mo.group(1)) if x.strip()]
+                for i, sub in enumerate(subs):
+                    r = sd.one(sub)
+                    if not r:
+                        continue
+                    others = " ".join(subs[:i] + subs[i + 1:])
+                    if not others:
+                        continue
+                    cx, cy = r[0], r[1]
+                    probe = ic.circle(cx, cy, 0.05)
+                    if (ic.Art.from_d(others) & probe).area < 0.9 * probe.area:
+                        continue                    # not nested: an ordinary cut
+                    if region is None:
+                        region = ic.Art(resolve_region(text, "x"))
+                    if (region & probe).area < 0.9 * probe.area:
+                        lost.append(os.path.basename(path))
+        self.assertEqual(lost, [])
+
+    def test_unlock_is_the_lock_with_its_shackle_opened(self):
+        import icon_compose as ic
+        for fam in ("alef", "library", "book", "note", "document"):
+            for variant in ("regular", "filled"):
+                lock = ic.glyph("%s_lock_24_%s" % (fam, variant))
+                unlock = ic.glyph("%s_unlock_24_%s" % (fam, variant))
+                diff = ((lock - unlock) | (unlock - lock)).area
+                name = "%s %s" % (fam, variant)
+                self.assertGreater(diff, 0.3, name)     # it is open
+                self.assertLess(diff, 4.0, name)        # and only the shackle differs
 
 
 if __name__ == "__main__":
