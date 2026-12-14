@@ -190,6 +190,23 @@ class SnapDots(unittest.TestCase):
         self.assertFalse(self.ink_at(text, 12, 12))
         self.assertEqual(sd.snap_text(text, "x_24_filled")[1], 0)
 
+    def test_a_counter_that_is_not_a_circle_keeps_its_shape(self):
+        """The counter of a D is round-ish (not a circle): it must not be snapped."""
+        import snap_dots as sd
+        import math
+        pts = []                          # a squircle (circularity 0.94), counter-clockwise
+        for i in range(96):
+            th = 2 * math.pi * i / 96
+            c, sn = math.cos(th), math.sin(th)
+            pts.append((12 + math.copysign(abs(c) ** 0.5, c) * 1.25,
+                        12 - math.copysign(abs(sn) ** 0.5, sn) * 1.25))
+        d_counter = "M" + " L".join("%.3f %.3f" % p for p in pts) + " Z"
+        text = ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" '
+                'viewBox="0 0 24 24" data-preserve-overlap="true">'
+                '<path d="%s"/><path fill="white" d="%s %s"/></svg>' % (
+                    rect_d(2, 2, 22, 22), rect_d(6, 6, 18, 18), d_counter))
+        self.assertEqual(sd.snap_text(text, "x_24_filled")[1], 0)
+
     def test_a_ring_that_is_part_of_a_letter_is_not_a_dot(self):
         """The bowl of a D is a small round ink piece with a hole in it."""
         import snap_dots as sd
@@ -267,16 +284,25 @@ class RealSources(unittest.TestCase):
                         lost.append(os.path.basename(path))
         self.assertEqual(lost, [])
 
-    def test_unlock_is_the_lock_with_its_shackle_opened(self):
+    def test_unlock_is_the_lock_with_its_shackle_lifted(self):
+        """Same body (moved down by half the lift to stay centred), shackle apart."""
         import icon_compose as ic
+        import rework_marks as rm
         for fam in ("alef", "library", "book", "note", "document"):
-            for variant in ("regular", "filled"):
-                lock = ic.glyph("%s_lock_24_%s" % (fam, variant))
-                unlock = ic.glyph("%s_unlock_24_%s" % (fam, variant))
-                diff = ((lock - unlock) | (unlock - lock)).area
-                name = "%s %s" % (fam, variant)
-                self.assertGreater(diff, 0.3, name)     # it is open
-                self.assertLess(diff, 4.0, name)        # and only the shackle differs
+            lock = rm.body_of("%s_lock_24_filled" % fam)[1]
+            unlock = rm.body_of("%s_unlock_24_filled" % fam)[1]
+            yb = rm.profile_top(lock)
+            shift = rm.OPEN_LIFT / 2
+            below = ic.rect(-1, yb + 0.3 + shift, 25, 25)
+            lower_lock = (lock & ic.rect(-1, yb + 0.3, 25, 25)).translate(0, shift) & below
+            lower_unlock = unlock & below
+            diff = ((lower_lock - lower_unlock) | (lower_unlock - lower_lock)).area
+            self.assertLess(diff, 0.3, fam)                       # the body is the lock's
+            self.assertLess(unlock.bounds[1], lock.bounds[1] + shift - 0.2, fam)  # shackle up
+            # and the regular pair differs by the same kind of change
+            r_lock = ic.glyph("%s_lock_24_regular" % fam)
+            r_unlock = ic.glyph("%s_unlock_24_regular" % fam)
+            self.assertGreater(((r_lock - r_unlock) | (r_unlock - r_lock)).area, 0.3, fam)
 
 
 if __name__ == "__main__":

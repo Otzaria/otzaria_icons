@@ -170,14 +170,26 @@ def shackle_stroke(mark, y_body):
     return row.area / 0.05 / 2          # two legs
 
 
+OPEN_LIFT = 1.1         # how far the shackle rises off the body
+
+
 def opened(mark):
-    """`mark` (a closed lock) with the right leg of its shackle lifted off the body."""
+    """`mark` (a closed lock) with its shackle lifted off the body.
+
+    The body stays as it is; the whole shackle rises by OPEN_LIFT and keeps only
+    its left leg in the body (the leg is lengthened to meet it), so the right leg
+    hangs free: the usual open padlock, and still the same lock as the closed
+    one. The result is moved down by half the lift to stay centred."""
     x0, y0, x1, y1 = mark.bounds
     yb = profile_top(mark)
     t = shackle_stroke(mark, yb)
-    gap = max(1.0, t)
     xm = (x0 + x1) / 2
-    return mark - rect(xm, yb - gap, x1 + 1, yb + 0.02)
+    row = mark & rect(x0 - 1, yb - 0.4, xm, yb - 0.35)
+    xl = (row.bounds[0] + row.bounds[2]) / 2           # the left leg's middle
+    body = mark & rect(x0 - 1, yb, x1 + 1, y1 + 1)
+    shackle = (mark & rect(x0 - 1, y0 - 1, x1 + 1, yb)).translate(0, -OPEN_LIFT)
+    leg = rect(xl - t / 2, yb - OPEN_LIFT - 0.3, xl + t / 2, yb + 0.3)
+    return (body | shackle | leg).translate(0, OPEN_LIFT / 2)
 
 
 def unlock_family(fam, dry):

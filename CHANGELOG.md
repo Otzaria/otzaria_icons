@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `otzaria_book` and `otzaria_switch_desktop`, each `_regular` and `_filled`
+  (4 glyphs): the Otzaria book (with its cover frame, spine bands and bookmark)
+  and two overlapping windows for switching to the desktop view. Adapted from
+  the supplied drawings to the set's stroke weight; the originals are kept in
+  `assets_src/reference/`.
+- Uniformity check (`tool/check_uniformity.py`, in CI): one badge disc, three
+  dot sizes, and a margin floor. Badge discs on 47 icons and dots on about 40
+  were brought to it, and the `*_unlock` icons are now the family's lock with
+  its shackle lifted.
+
 - 38 new icons, `_regular` and `_filled` (76 glyphs, 676 in all), from the first
   review round: 17 `note_*` (`add`, `checkmark`, `dismiss`, `link`, `share`,
   `info`, `clock`, `import`, `person`, `settings`, `eye`, `bookmark`, `print`,

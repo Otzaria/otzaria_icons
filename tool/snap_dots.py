@@ -22,9 +22,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_uniformity as cu
 
 K = 0.5522847498
+TRUE_CIRCLE = 0.95   # circularity (4 pi A / P^2) of a dot that may be snapped
 # Icons whose dot would touch the neighbouring ring once it is the standard size;
 # they need a redraw of the badge, not a snap.
-SKIP = {"alef_information_24_regular"}
+SKIP = {"alef_information_24_regular", "matza_24_regular", "matza_24_filled"}
 PATH_RE = re.compile(r'(<path\b[^>]*?\sd=")([^"]*)(")')
 
 
@@ -79,7 +80,10 @@ def one(sub):
     c = cs[0]
     w, h = c["x1"] - c["x0"], c["y1"] - c["y0"]
     circ = 4 * math.pi * abs(c["area"]) / (c["per"] ** 2) if c["per"] else 0
-    if circ < 0.88 or abs(w - h) > 0.35 * max(w, h) or (w + h) / 2 >= cu.DOT_MAX:
+    # A real circle only: the counter of a D, a flame or an oval is round-ish
+    # (0.88-0.94) but must keep its own shape.
+    if (circ < TRUE_CIRCLE or abs(w - h) > 0.1 * max(w, h)
+            or (w + h) / 2 >= cu.DOT_MAX):
         return None
     return (c["x0"] + c["x1"]) / 2, (c["y0"] + c["y1"]) / 2, (w + h) / 2, c["area"]
 

@@ -59,6 +59,8 @@ MARGIN_WARN, MARGIN_FAIL = 0.75, 0.5
 MARGIN_EPS = 0.05  # the 23-unit families (0.5 of air) measure 0.45-0.5 once flattened
 MARGIN_SIDES = 3   # an icon is only tight when this many of its 4 sides are
 HALF_UNIT_FAMILIES = ("search_in_",)
+# The matza's pits are a texture of different sizes, not dots of the set.
+TEXTURE_FAMILIES = ("matza",)
 
 # `score` says how bad a finding is (higher is worse), so the baseline can tell
 # an icon that stays as it was from one that has got worse.
@@ -153,6 +155,8 @@ def evaluate(name, m, twin=None):
         found.append(Finding("margin", "warn", "%.2f" % floor, MARGIN_FAIL - floor))
     for c in m["round"]:
         d = c["d"]
+        if d < DOT_MAX and name.startswith(TEXTURE_FAMILIES):
+            continue
         if d < DOT_MAX:
             if d < DOT_FAIL_BELOW:
                 found.append(Finding("dot-size", "fail", "%.2f" % d,
