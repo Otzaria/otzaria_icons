@@ -12151,8 +12151,8 @@ icons:
     license: GPL-3.0-only
     upstream_commit: null
   - id: icon-0840
-    name: otzaria_book_24_filled
-    source: assets_src/svg/otzaria_book_24_filled.svg
+    name: book_classic_24_filled
+    source: assets_src/svg/book_classic_24_filled.svg
     codepoint: 0xe32a
     variant: filled
     size: 24
@@ -12166,8 +12166,8 @@ icons:
     license: GPL-3.0-only
     upstream_commit: null
   - id: icon-0841
-    name: otzaria_book_24_regular
-    source: assets_src/svg/otzaria_book_24_regular.svg
+    name: book_classic_24_regular
+    source: assets_src/svg/book_classic_24_regular.svg
     codepoint: 0xe32b
     variant: regular
     size: 24
@@ -12181,8 +12181,8 @@ icons:
     license: GPL-3.0-only
     upstream_commit: null
   - id: icon-0842
-    name: otzaria_switch_desktop_24_filled
-    source: assets_src/svg/otzaria_switch_desktop_24_filled.svg
+    name: window_overlap_24_filled
+    source: assets_src/svg/window_overlap_24_filled.svg
     codepoint: 0xe32c
     variant: filled
     size: 24
@@ -12196,8 +12196,8 @@ icons:
     license: GPL-3.0-only
     upstream_commit: null
   - id: icon-0843
-    name: otzaria_switch_desktop_24_regular
-    source: assets_src/svg/otzaria_switch_desktop_24_regular.svg
+    name: window_overlap_24_regular
+    source: assets_src/svg/window_overlap_24_regular.svg
     codepoint: 0xe32d
     variant: regular
     size: 24

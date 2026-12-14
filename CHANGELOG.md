@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `otzaria_book` and `otzaria_switch_desktop`, each `_regular` and `_filled`
+- `book_classic` and `window_overlap`, each `_regular` and `_filled`
   (4 glyphs): the Otzaria book (with its cover frame, spine bands and bookmark)
   and two overlapping windows for switching to the desktop view. Adapted from
   the supplied drawings to the set's stroke weight; the originals are kept in

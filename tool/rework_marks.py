@@ -170,16 +170,29 @@ def shackle_stroke(mark, y_body):
     return row.area / 0.05 / 2          # two legs
 
 
-OPEN_LIFT = 1.1         # how far the shackle rises off the body
+OPEN_LIFT = 1.0         # how far the shackle rises off the body
+OPEN_SHIFT = 1.2        # how far it slides to the right
+OPEN_HOOK = 0.7         # how much of its right leg is cut off, leaving a hook
+KEYHOLE = 1.5           # the dot in the body, closed and open alike
+
+
+def keyhole(mark):
+    """The dot in the middle of a lock's body (it is a hole in the mark)."""
+    x0, y0, x1, y1 = mark.bounds
+    yb = profile_top(mark)
+    return circle((x0 + x1) / 2, (yb + y1) / 2, KEYHOLE / 2)
+
+
+def closed(mark):
+    return mark - keyhole(mark)
 
 
 def opened(mark):
-    """`mark` (a closed lock) with its shackle lifted off the body.
+    """`mark` (a closed lock) as an open one, drawn the way Fluent draws it: the
+    same body, the shackle lifted and slid to the right with only its left leg in
+    the body and a short hook for the right one, and the same dot.
 
-    The body stays as it is; the whole shackle rises by OPEN_LIFT and keeps only
-    its left leg in the body (the leg is lengthened to meet it), so the right leg
-    hangs free: the usual open padlock, and still the same lock as the closed
-    one. The result is moved down by half the lift to stay centred."""
+    The result is moved down by half the lift to stay centred in its badge."""
     x0, y0, x1, y1 = mark.bounds
     yb = profile_top(mark)
     t = shackle_stroke(mark, yb)
@@ -187,29 +200,34 @@ def opened(mark):
     row = mark & rect(x0 - 1, yb - 0.4, xm, yb - 0.35)
     xl = (row.bounds[0] + row.bounds[2]) / 2           # the left leg's middle
     body = mark & rect(x0 - 1, yb, x1 + 1, y1 + 1)
-    shackle = (mark & rect(x0 - 1, y0 - 1, x1 + 1, yb)).translate(0, -OPEN_LIFT)
-    leg = rect(xl - t / 2, yb - OPEN_LIFT - 0.3, xl + t / 2, yb + 0.3)
-    return (body | shackle | leg).translate(0, OPEN_LIFT / 2)
+    shackle = (mark & rect(x0 - 1, y0 - 1, x1 + 1, yb)).translate(OPEN_SHIFT, -OPEN_LIFT)
+    shackle = shackle - rect(xm + OPEN_SHIFT, yb - OPEN_LIFT - OPEN_HOOK, x1 + 3, yb + 1)
+    foot = rect(xl + OPEN_SHIFT - t / 2, yb - OPEN_LIFT - 0.3,
+                xl + OPEN_SHIFT + t / 2, yb + 0.3)
+    swung = (body | shackle | foot).translate(0, OPEN_LIFT / 2)
+    return swung - circle((x0 + x1) / 2, (yb + y1) / 2 + OPEN_LIFT / 2, KEYHOLE / 2)
 
 
 def unlock_family(fam, dry):
     lock, unl = "%s_lock" % fam, "%s_unlock" % fam
     body, cut = body_of(lock + "_24_filled")
     put_filled(unl + "_24_filled", body, opened(cut), dry)
+    put_filled(lock + "_24_filled", body, closed(cut), dry)
     x0, y0, x1, y1 = cut.bounds
     if fam in RING_FAMILIES:
         mark = regular_mark(lock + "_24_regular", ((x0 + x1) / 2, (y0 + y1) / 2))
     else:
         mark = regular_mark(lock + "_24_regular",
                             box=(x0 - 0.35, y0 - 0.35, x1 + 0.35, y1 + 0.35))
-    put_regular(unl + "_24_regular",
-                (glyph(lock + "_24_regular") - mark) | opened(mark), dry)
+    rest = glyph(lock + "_24_regular") - mark
+    put_regular(unl + "_24_regular", rest | opened(mark), dry)
+    put_regular(lock + "_24_regular", rest | closed(mark), dry)
 
 
 def unlock(dry):
     for fam in LOCK_FAMILIES:
         unlock_family(fam, dry)
-    return "5 families"
+    return "5 families: lock with a keyhole, unlock open"
 
 
 STEPS = (("information", information), ("gematria", gematria), ("clock", clock),

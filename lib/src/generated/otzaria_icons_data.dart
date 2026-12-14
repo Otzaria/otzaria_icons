@@ -5683,29 +5683,29 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
-  /// `otzaria_book_24_filled.svg`
-  static const IconData otzaria_book_24_filled = IconData(
+  /// `book_classic_24_filled.svg`
+  static const IconData book_classic_24_filled = IconData(
     0xe32a,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `otzaria_book_24_regular.svg`
-  static const IconData otzaria_book_24_regular = IconData(
+  /// `book_classic_24_regular.svg`
+  static const IconData book_classic_24_regular = IconData(
     0xe32b,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `otzaria_switch_desktop_24_filled.svg`
-  static const IconData otzaria_switch_desktop_24_filled = IconData(
+  /// `window_overlap_24_filled.svg`
+  static const IconData window_overlap_24_filled = IconData(
     0xe32c,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `otzaria_switch_desktop_24_regular.svg`
-  static const IconData otzaria_switch_desktop_24_regular = IconData(
+  /// `window_overlap_24_regular.svg`
+  static const IconData window_overlap_24_regular = IconData(
     0xe32d,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
@@ -6532,9 +6532,9 @@ abstract final class OtzariaIcons {
     'search_in_images_24_regular': search_in_images_24_regular,
     'tefillin_24_filled': tefillin_24_filled,
     'tefillin_24_regular': tefillin_24_regular,
-    'otzaria_book_24_filled': otzaria_book_24_filled,
-    'otzaria_book_24_regular': otzaria_book_24_regular,
-    'otzaria_switch_desktop_24_filled': otzaria_switch_desktop_24_filled,
-    'otzaria_switch_desktop_24_regular': otzaria_switch_desktop_24_regular,
+    'book_classic_24_filled': book_classic_24_filled,
+    'book_classic_24_regular': book_classic_24_regular,
+    'window_overlap_24_filled': window_overlap_24_filled,
+    'window_overlap_24_regular': window_overlap_24_regular,
   };
 }
