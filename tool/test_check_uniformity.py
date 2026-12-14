@@ -118,7 +118,10 @@ class SnapDots(unittest.TestCase):
 
 class RealSources(unittest.TestCase):
     """Families that were brought to the standard disc stay there."""
-    FAMILIES = ("clock_add_24_regular", "clock_add_24_filled")
+    FAMILIES = tuple("%s_24_%s" % (stem, v)
+                     for stem in ("clock_add", "plugin_error", "notebook_add",
+                                  "notebook_sync", "book_add")
+                     for v in ("regular", "filled"))
 
     def test_badge_disc_is_standard(self):
         for name in self.FAMILIES:

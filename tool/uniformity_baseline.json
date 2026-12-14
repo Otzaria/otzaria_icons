@@ -128,13 +128,6 @@
  "alef_upload_24_regular": [
   "badge-disc"
  ],
- "book_add_24_filled": [
-  "margin"
- ],
- "book_add_24_regular": [
-  "badge-disc",
-  "margin"
- ],
  "book_fanned_24_filled": [
   "margin"
  ],
@@ -174,29 +167,11 @@
  "note_tag_24_filled": [
   "dot-size"
  ],
- "notebook_add_24_filled": [
-  "badge-disc"
- ],
- "notebook_add_24_regular": [
-  "badge-disc"
- ],
- "notebook_sync_24_filled": [
-  "badge-disc"
- ],
- "notebook_sync_24_regular": [
-  "badge-disc"
- ],
  "person_24_filled": [
   "margin"
  ],
  "person_24_regular": [
   "margin"
- ],
- "plugin_error_24_filled": [
-  "badge-disc"
- ],
- "plugin_error_24_regular": [
-  "badge-disc"
  ],
  "shamor_vezachor_24_filled": [
   "margin"

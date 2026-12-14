@@ -1696,7 +1696,7 @@ def _book_exclamation_mark():
 # in the same corner), which the two turn out to agree on. Centre kept where
 # it was against book_download's cover; radius enlarged 10% on review (5.06,
 # from 4.6).
-BOOK_ADD_BADGE = (17.3, 18.85, 4.6 * 1.10)
+BOOK_ADD_BADGE = (16.9, 16.9, 6.2)  # the set's one badge disc (UNIFORM_DISC_R)
 
 
 def _book_add_badge():
@@ -3537,9 +3537,11 @@ LIBRARY_MARK_LIGHT = 0.7
 LIBRARY_LIGHT_OF = {"eye": 1.0}
 
 
-def _library_badged(kind, filled, base="library", where=None):
+def _library_badged(kind, filled, base="library", where=None, mirror=False):
     def build():
         art = use_fluent("%s_24_%s" % (base, "filled" if filled else "regular"))
+        if mirror:
+            art = art.scale(-1, 1, about=(12, 0))
         cx, cy, r = where or LIBRARY_DISC
         disc = circle(cx, cy, r)
         if not filled:
@@ -3557,8 +3559,8 @@ for _kind, _stem in (("plus", "library_add"), ("settings", "library_settings"),
     RECIPES[_stem + "_24_regular"] = _library_badged(_kind, False)
     RECIPES[_stem + "_24_filled"] = _library_badged(_kind, True)
 
-# The puzzle piece is not a library: its disc keeps the size it was approved at.
-PLUGIN_ERROR_DISC = (17.6, 17.6, 5.2)
+# The puzzle piece carries the set's one badge disc, like every other badged icon.
+PLUGIN_ERROR_DISC = LIBRARY_DISC
 RECIPES["plugin_error_24_regular"] = _library_badged(
     "exclamation", False, "puzzle_piece", PLUGIN_ERROR_DISC)
 RECIPES["plugin_error_24_filled"] = _library_badged(
@@ -3716,6 +3718,15 @@ for _stem, _source in (
     for _filled in (False, True):
         RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] = \
             _mirrored(_source, _filled, _stem.endswith("_add"))
+
+# The notebook's badge is the set's one corner disc, not Fluent's own (11.0 across
+# at 17.5): the plain notebook, turned over for a right-to-left reader, cut back
+# from the disc with the mark in it.
+for _stem, _kind in (("notebook_add", "plus"), ("notebook_sync", "refresh")):
+    RECIPES[_stem + "_24_regular"] = _library_badged(
+        _kind, False, "notebook", LIBRARY_DISC, mirror=True)
+    RECIPES[_stem + "_24_filled"] = _library_badged(
+        _kind, True, "notebook", LIBRARY_DISC, mirror=True)
 
 
 # Fluent's Latin-letter text icons with the letters replaced by Hebrew ones. The
