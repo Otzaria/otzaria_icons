@@ -148,6 +148,15 @@ class RealSources(unittest.TestCase):
                    if f.rule == "badge-disc"]
             self.assertEqual(bad, [], name)
 
+    def test_tight_icons_have_half_a_unit_of_air(self):
+        for stem in ("book_fanned", "calendar_yahrzeit", "dependent_library",
+                     "havdalah", "person", "text_bullet_list_add",
+                     "shamor_vezachor"):
+            for v in ("regular", "filled"):
+                name = "%s_24_%s" % (stem, v)
+                m = cu.measure_file(os.path.join(cu.SVG_DIR, name + ".svg"))
+                self.assertGreaterEqual(min(m["margin"]), 0.495, name)
+
 
 if __name__ == "__main__":
     unittest.main()
