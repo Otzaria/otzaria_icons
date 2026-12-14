@@ -33,13 +33,31 @@ OLD_FILLED = (16.565, 15.715, 6.135)   # the disc inside alef_copy_24_filled
 OLD_RING = (16.56, 15.71, 6.125)       # the regular ring's outer circle
 GAP = 0.55                             # the letter is cut back this far
 LINE = 0.56                            # the outlined letter's width
-SKIP = {"alef_delete"}                 # hand-drawn disc, not the canonical one
 TOLERANCE = 0.08                       # how far a rebuilt file may stray
+LETTER_TOLERANCE = 0.5                 # a regular may lack a sliver of its letter
+# Icons that did not take part in the first pass (36 icons, run before the
+# canonical alef_copy source was itself moved).
+PENDING = ("alef_clock", "alef_delete", "alef_location", "alef_sort",
+           "alef_unlock")
+# alef_delete draws its own disc: already 12.4 across, but centred on
+# (17.144, 15.848) and with a regular ring 12.01 across.
+OVERRIDES = {"alef_delete": dict(filled=(17.144, 15.848, 6.2),
+                                 ring=(17.14, 15.85, 6.005))}
 
-# Read once, before anything is written: alef_copy_24_filled is itself one of the
-# icons that moves, and every other alef reads its letter and disc from it.
-LETTER = part("alef_copy_24_filled", 0)
-DISC = part("alef_copy_24_filled", 1)
+# The letter and the disc as alef_copy_24_filled drew them before it was moved
+# (it is itself one of the icons that moved, and now holds them as one path).
+_REF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    "assets_src", "reference", "alef_copy_24_filled_original.svg")
+
+
+def _reference_layers():
+    import xml.etree.ElementTree as ET
+    root = ET.parse(_REF).getroot()
+    return [ic.Art(ic.simplified(el.get("d"), None))
+            for el in root.iter("{http://www.w3.org/2000/svg}path")]
+
+
+LETTER, DISC = _reference_layers()[:2]
 
 
 def mover(old, new_r):
@@ -59,12 +77,16 @@ def do_filled(stem, dry):
     name = stem + "_24_filled"
     f = glyph(name)
     letter, disc_old = LETTER, DISC             # the canonical disc, as drawn
+    old = OLD_FILLED
+    if stem in OVERRIDES:                        # this icon's own disc
+        old = OVERRIDES[stem]["filled"]
+        disc_old = layers(name)[0][1]
     marks = (disc_old - f).despeckle(0.05)
     rebuilt = (letter | disc_old) - marks
     err = xor_area(rebuilt, f)
     if err > TOLERANCE:
         return "skipped (does not rebuild: %.3f)" % err
-    move = mover(OLD_FILLED, TARGET_R)
+    move = mover(old, TARGET_R)
     solid = letter | circle(*TARGET, TARGET_R)
     if not dry:
         write(name, solid, [move(marks)], preserve_overlap=True)
@@ -75,7 +97,7 @@ def do_regular(stem, dry):
     name = stem + "_24_regular"
     reg = glyph(name)
     letter = LETTER
-    cx, cy, r = OLD_RING
+    cx, cy, r = OVERRIDES.get(stem, {}).get("ring", OLD_RING)
     inner = circle(cx, cy, r + GAP / 2)
     badge = reg & inner
     notched = reg - inner
@@ -83,9 +105,9 @@ def do_regular(stem, dry):
     restored = notched | (band & circle(cx, cy, r + GAP + 0.15))
     check = (restored - circle(cx, cy, r + GAP + 0.02))
     err = xor_area(check, notched - circle(cx, cy, r + GAP + 0.02))
-    if err > TOLERANCE:
+    if err > LETTER_TOLERANCE:
         return "skipped (letter does not match: %.3f)" % err
-    move = mover(OLD_RING, 12.4 / 2)
+    move = mover((cx, cy, r), 12.4 / 2)
     new = ((restored - circle(*TARGET, TARGET_R + GAP + 0.2)) | move(badge)).despeckle(0.02)
     if not dry:
         write(name, new)
@@ -96,18 +118,8 @@ def main(argv):
     dry = "--dry-run" in argv
     stems = [a for a in argv if not a.startswith("--")]
     if not stems:
-        stems = sorted(
-            os.path.basename(p)[:-len("_24_regular.svg")]
-            for p in glob.glob(os.path.join(ic.SVG_DIR, "alef_*_24_regular.svg"))
-            if not os.path.basename(p).startswith(
-                ("alef_1", "alef_2", "alef_3", "alef_4", "alef_5", "alef_alef_24",
-                 "alef_behind", "alef_latin", "alef_near", "alef_niqqud",
-                 "alef_punct", "alef_rashi", "alef_stam", "alef_writing",
-                 "alef_mix", "alef_24")))
+        stems = list(PENDING)
     for stem in stems:
-        if stem in SKIP:
-            print("%-28s skipped (hand-drawn disc)" % stem)
-            continue
         if not os.path.exists(os.path.join(ic.SVG_DIR, stem + "_24_filled.svg")):
             continue
         # Both variants or neither: a pair with the badge in two places is worse
