@@ -1,0 +1,219 @@
+{
+ "alef_add_24_regular": [
+  "badge-disc"
+ ],
+ "alef_alef_badge_24_regular": [
+  "badge-disc"
+ ],
+ "alef_audio_24_regular": [
+  "badge-disc"
+ ],
+ "alef_bookmark_24_regular": [
+  "badge-disc"
+ ],
+ "alef_calendar_24_filled": [
+  "dot-size"
+ ],
+ "alef_calendar_24_regular": [
+  "badge-disc"
+ ],
+ "alef_check_24_regular": [
+  "badge-disc"
+ ],
+ "alef_clock_24_regular": [
+  "badge-disc"
+ ],
+ "alef_comment_24_regular": [
+  "badge-disc"
+ ],
+ "alef_copy_24_regular": [
+  "badge-disc"
+ ],
+ "alef_crown_24_regular": [
+  "badge-disc"
+ ],
+ "alef_delete_24_regular": [
+  "badge-disc"
+ ],
+ "alef_download_24_regular": [
+  "badge-disc"
+ ],
+ "alef_edit_24_regular": [
+  "badge-disc"
+ ],
+ "alef_eraser_24_regular": [
+  "badge-disc"
+ ],
+ "alef_exclamation_24_regular": [
+  "badge-disc"
+ ],
+ "alef_eye_24_regular": [
+  "badge-disc"
+ ],
+ "alef_folder_24_regular": [
+  "badge-disc"
+ ],
+ "alef_gematria_24_regular": [
+  "badge-disc"
+ ],
+ "alef_history_24_regular": [
+  "badge-disc"
+ ],
+ "alef_idea_24_regular": [
+  "badge-disc"
+ ],
+ "alef_image_24_regular": [
+  "badge-disc"
+ ],
+ "alef_information_24_regular": [
+  "badge-disc"
+ ],
+ "alef_link_24_regular": [
+  "badge-disc"
+ ],
+ "alef_lips_24_regular": [
+  "badge-disc"
+ ],
+ "alef_location_24_regular": [
+  "badge-disc"
+ ],
+ "alef_lock_24_regular": [
+  "badge-disc"
+ ],
+ "alef_marker_24_regular": [
+  "badge-disc"
+ ],
+ "alef_person_24_regular": [
+  "badge-disc"
+ ],
+ "alef_pin_24_regular": [
+  "badge-disc"
+ ],
+ "alef_print_24_regular": [
+  "badge-disc"
+ ],
+ "alef_question_24_regular": [
+  "badge-disc"
+ ],
+ "alef_quote_24_regular": [
+  "badge-disc"
+ ],
+ "alef_scissors_24_regular": [
+  "badge-disc"
+ ],
+ "alef_search_24_regular": [
+  "badge-disc"
+ ],
+ "alef_settings_24_regular": [
+  "badge-disc"
+ ],
+ "alef_share_24_regular": [
+  "badge-disc"
+ ],
+ "alef_sort_24_regular": [
+  "badge-disc"
+ ],
+ "alef_star_24_regular": [
+  "badge-disc"
+ ],
+ "alef_tag_24_filled": [
+  "dot-size"
+ ],
+ "alef_tag_24_regular": [
+  "badge-disc"
+ ],
+ "alef_unlock_24_regular": [
+  "badge-disc"
+ ],
+ "alef_upload_24_regular": [
+  "badge-disc"
+ ],
+ "book_add_24_filled": [
+  "margin"
+ ],
+ "book_add_24_regular": [
+  "badge-disc",
+  "margin"
+ ],
+ "book_fanned_24_filled": [
+  "margin"
+ ],
+ "book_fanned_24_regular": [
+  "margin"
+ ],
+ "calendar_yahrzeit_24_regular": [
+  "margin"
+ ],
+ "clock_add_24_filled": [
+  "badge-disc"
+ ],
+ "clock_add_24_regular": [
+  "badge-disc"
+ ],
+ "dependent_library_24_regular": [
+  "margin"
+ ],
+ "document_tag_24_filled": [
+  "dot-size"
+ ],
+ "document_unlock_24_filled": [
+  "dot-size"
+ ],
+ "havdalah_24_filled": [
+  "margin"
+ ],
+ "havdalah_24_regular": [
+  "margin"
+ ],
+ "library_calendar_24_filled": [
+  "dot-size"
+ ],
+ "library_tag_24_filled": [
+  "dot-size"
+ ],
+ "megillah_24_regular": [
+  "margin"
+ ],
+ "note_calendar_24_filled": [
+  "dot-size"
+ ],
+ "note_tag_24_filled": [
+  "dot-size"
+ ],
+ "notebook_add_24_filled": [
+  "badge-disc"
+ ],
+ "notebook_add_24_regular": [
+  "badge-disc"
+ ],
+ "notebook_sync_24_filled": [
+  "badge-disc"
+ ],
+ "notebook_sync_24_regular": [
+  "badge-disc"
+ ],
+ "person_24_filled": [
+  "margin"
+ ],
+ "person_24_regular": [
+  "margin"
+ ],
+ "plugin_error_24_filled": [
+  "badge-disc"
+ ],
+ "plugin_error_24_regular": [
+  "badge-disc"
+ ],
+ "shamor_vezachor_24_filled": [
+  "margin"
+ ],
+ "text_bullet_list_add_24_filled": [
+  "margin"
+ ],
+ "text_bullet_list_add_24_regular": [
+  "margin"
+ ],
+ "torah_scroll_24_regular": [
+  "margin"
+ ]
+}
