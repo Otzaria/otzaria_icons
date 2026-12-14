@@ -20,11 +20,29 @@
  "alef_unlock_24_regular": [
   "badge-disc"
  ],
+ "book_fanned_24_filled": [
+  "margin"
+ ],
+ "book_fanned_24_regular": [
+  "margin"
+ ],
+ "calendar_yahrzeit_24_regular": [
+  "margin"
+ ],
+ "dependent_library_24_regular": [
+  "margin"
+ ],
  "document_tag_24_filled": [
   "dot-size"
  ],
  "document_unlock_24_filled": [
   "dot-size"
+ ],
+ "havdalah_24_filled": [
+  "margin"
+ ],
+ "havdalah_24_regular": [
+  "margin"
  ],
  "library_calendar_24_filled": [
   "dot-size"
@@ -32,10 +50,31 @@
  "library_tag_24_filled": [
   "dot-size"
  ],
+ "megillah_24_regular": [
+  "margin"
+ ],
  "note_calendar_24_filled": [
   "dot-size"
  ],
  "note_tag_24_filled": [
   "dot-size"
+ ],
+ "person_24_filled": [
+  "margin"
+ ],
+ "person_24_regular": [
+  "margin"
+ ],
+ "shamor_vezachor_24_filled": [
+  "margin"
+ ],
+ "text_bullet_list_add_24_filled": [
+  "margin"
+ ],
+ "text_bullet_list_add_24_regular": [
+  "margin"
+ ],
+ "torah_scroll_24_regular": [
+  "margin"
  ]
 }

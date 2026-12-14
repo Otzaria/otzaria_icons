@@ -55,7 +55,7 @@ DOT_WARN_TOL = 0.1
 DOT_FAIL_BELOW = 1.2
 DOT_MAX = 4.0
 MARGIN_WARN, MARGIN_FAIL = 0.75, 0.5
-MARGIN_EPS = 0.05  # the 23-unit families (0.5 of air) measure 0.45-0.5 once flattened
+MARGIN_EPS = 0.02  # icons drawn to exactly 0.5 measure 0.49x after flattening
 HALF_UNIT_FAMILIES = ("search_in_",)
 
 Finding = collections.namedtuple("Finding", "rule level detail")
