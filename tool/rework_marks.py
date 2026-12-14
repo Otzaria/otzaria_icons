@@ -221,6 +221,8 @@ def opened(mark):
     shackle = shackle.translate(OPEN_SHIFT, -OPEN_LIFT)
     top = yt - OPEN_LIFT
     shackle = shackle - rect(xm + OPEN_SHIFT, top - OPEN_HOOK, x1 + 3, yt + 1)
+    # the hook ends in a round cap: open the shape by nearly half its stroke
+    shackle = shackle.shrink(t / 2 - 0.08).grow(t / 2 - 0.08)
     foot = rect(xl + OPEN_SHIFT - t / 2, top - 0.3, xl + OPEN_SHIFT + t / 2, yt + 0.3)
     return (body | shackle | foot) - keyhole(mark)
 
