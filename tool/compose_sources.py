@@ -1529,7 +1529,9 @@ def _link_plain():
 # The disc the clock carries, measured from the source this recipe was written
 # against: centred where the old plus was, and reaching the canvas box on the
 # right and at the bottom, which is how the icon was sized.
-CLOCK_ADD_DISC = (17.6295, 17.6295, 5.8705)
+# The set's one badge disc (UNIFORM_DISC_R / LIBRARY_DISC, defined further down):
+# 12.4 across, centred on (16.9, 16.9).
+CLOCK_ADD_DISC = (16.9, 16.9, 6.2)
 
 
 # The clock's own face: its centre, and where the hands the source was drawn
@@ -1537,7 +1539,7 @@ CLOCK_ADD_DISC = (17.6295, 17.6295, 5.8705)
 CLOCK_CENTRE = (11.845, 11.845)
 # The hands are drawn for a face a little smaller than the clock's, so that the
 # short one stops short of the badge's ring instead of running into it.
-CLOCK_HANDS_R = 7.4
+CLOCK_HANDS_R = 6.6
 # Wide enough for hands the clearing loop below has moved, and clipped to the
 # face so it never reaches the ring.
 CLOCK_OLD_HANDS = (4.5, 1.5, 15.5, 14.2)
@@ -1580,9 +1582,9 @@ def _clock_add():
 
 # The plus knocked out of the filled clock's disc: where it is, and how far its
 # arms reach (0.70 of the filled icon's disc radius, 5.4).
-CLOCK_ADD_FILLED_PLUS = (17.373, 17.373, 3.78)
+CLOCK_ADD_FILLED_PLUS = (16.9, 16.9, 4.34)
 # The badge disc of the filled icon: it reaches the canvas box at 23.5.
-CLOCK_ADD_FILLED_RADIUS = 23.5 - 17.373
+CLOCK_ADD_FILLED_RADIUS = 6.2
 CLOCK_ADD_FILLED_GAP = 0.7
 # The filled clock's black face reaches 9.2 from its centre.
 CLOCK_FILLED_FACE_R = 9.2

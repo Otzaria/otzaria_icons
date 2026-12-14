@@ -116,5 +116,16 @@ class SnapDots(unittest.TestCase):
             self.assertAlmostEqual(dot[0]["cy"], 16, delta=0.02)
 
 
+class RealSources(unittest.TestCase):
+    """Families that were brought to the standard disc stay there."""
+    FAMILIES = ("clock_add_24_regular", "clock_add_24_filled")
+
+    def test_badge_disc_is_standard(self):
+        for name in self.FAMILIES:
+            m = cu.measure_file(os.path.join(cu.SVG_DIR, name + ".svg"))
+            bad = [f for f in cu.evaluate(name, m) if f.rule == "badge-disc"]
+            self.assertEqual(bad, [], name)
+
+
 if __name__ == "__main__":
     unittest.main()
