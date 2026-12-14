@@ -116,6 +116,12 @@ class SnapDots(unittest.TestCase):
             self.assertAlmostEqual(dot[0]["cy"], 16, delta=0.02)
 
 
+# alef icons whose badge has not been moved yet: alef_delete draws its own disc,
+# and the other four have a `_regular` that is built differently from the rest.
+PENDING_ALEF = ("alef_delete", "alef_clock", "alef_location", "alef_sort",
+                "alef_unlock")
+
+
 class RealSources(unittest.TestCase):
     """Families that were brought to the standard disc stay there."""
     FAMILIES = tuple("%s_24_%s" % (stem, v)
@@ -127,6 +133,19 @@ class RealSources(unittest.TestCase):
         for name in self.FAMILIES:
             m = cu.measure_file(os.path.join(cu.SVG_DIR, name + ".svg"))
             bad = [f for f in cu.evaluate(name, m) if f.rule == "badge-disc"]
+            self.assertEqual(bad, [], name)
+
+    def test_alef_badges_are_standard(self):
+        """Every alef badge sits on the standard disc (the PENDING_ALEF ones are not moved yet)."""
+        import glob
+        files = sorted(glob.glob(os.path.join(cu.SVG_DIR, "alef_*_24_regular.svg")))
+        self.assertGreater(len(files), 40)
+        for path in files:
+            name = os.path.basename(path)[:-4]
+            if name.startswith(PENDING_ALEF):
+                continue
+            bad = [f for f in cu.evaluate(name, cu.measure_file(path))
+                   if f.rule == "badge-disc"]
             self.assertEqual(bad, [], name)
 
 
