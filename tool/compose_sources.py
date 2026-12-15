@@ -1529,15 +1529,18 @@ def _link_plain():
 # The disc the clock carries, measured from the source this recipe was written
 # against: centred where the old plus was, and reaching the canvas box on the
 # right and at the bottom, which is how the icon was sized.
-CLOCK_ADD_DISC = (17.6295, 17.6295, 5.8705)
+# The set's one badge disc (UNIFORM_DISC_R / LIBRARY_DISC, defined further down):
+# 12.4 across, centred on (16.9, 16.9).
+CLOCK_ADD_DISC = (16.9, 16.9, 6.2)
 
 
 # The clock's own face: its centre, and where the hands the source was drawn
 # with stand (to be replaced).
 CLOCK_CENTRE = (11.845, 11.845)
 # The hands are drawn for a face a little smaller than the clock's, so that the
-# short one stops short of the badge's ring instead of running into it.
-CLOCK_HANDS_R = 7.4
+# short one stops short of the badge's ring instead of running into it. 6.6 is
+# what clears the standard disc (12.4 across); 7.0 still touched the filled one.
+CLOCK_HANDS_R = 6.6
 # Wide enough for hands the clearing loop below has moved, and clipped to the
 # face so it never reaches the ring.
 CLOCK_OLD_HANDS = (4.5, 1.5, 15.5, 14.2)
@@ -1579,10 +1582,11 @@ def _clock_add():
 
 
 # The plus knocked out of the filled clock's disc: where it is, and how far its
-# arms reach (0.70 of the filled icon's disc radius, 5.4).
-CLOCK_ADD_FILLED_PLUS = (17.373, 17.373, 3.78)
-# The badge disc of the filled icon: it reaches the canvas box at 23.5.
-CLOCK_ADD_FILLED_RADIUS = 23.5 - 17.373
+# arms reach (0.70 of the standard disc's radius, 6.2).
+CLOCK_ADD_FILLED_PLUS = (16.9, 16.9, 4.34)
+# The badge disc of the filled icon: the set's standard one, which ends 0.9 from
+# the right and bottom edge (16.9 + 6.2 = 23.1).
+CLOCK_ADD_FILLED_RADIUS = 6.2
 CLOCK_ADD_FILLED_GAP = 0.7
 # The filled clock's black face reaches 9.2 from its centre.
 CLOCK_FILLED_FACE_R = 9.2
@@ -1692,9 +1696,9 @@ def _book_exclamation_mark():
 # canvas: bottom right, overlapping the cover's own corner) and against this
 # set's own alef/link badges (a solid disc, a knocked-out mark, radius 4.5-5.5
 # in the same corner), which the two turn out to agree on. Centre kept where
-# it was against book_download's cover; radius enlarged 10% on review (5.06,
-# from 4.6).
-BOOK_ADD_BADGE = (17.3, 18.85, 4.6 * 1.10)
+# it was against book_download's cover; radius was 4.6, then 5.06, and is now
+# the standard disc's 6.2 (centre moved to 16.9, 16.9 with it).
+BOOK_ADD_BADGE = (16.9, 16.9, 6.2)  # the set's one badge disc (UNIFORM_DISC_R)
 
 
 def _book_add_badge():
@@ -3535,9 +3539,11 @@ LIBRARY_MARK_LIGHT = 0.7
 LIBRARY_LIGHT_OF = {"eye": 1.0}
 
 
-def _library_badged(kind, filled, base="library", where=None):
+def _library_badged(kind, filled, base="library", where=None, mirror=False):
     def build():
         art = use_fluent("%s_24_%s" % (base, "filled" if filled else "regular"))
+        if mirror:
+            art = art.scale(-1, 1, about=(12, 0))
         cx, cy, r = where or LIBRARY_DISC
         disc = circle(cx, cy, r)
         if not filled:
@@ -3555,8 +3561,8 @@ for _kind, _stem in (("plus", "library_add"), ("settings", "library_settings"),
     RECIPES[_stem + "_24_regular"] = _library_badged(_kind, False)
     RECIPES[_stem + "_24_filled"] = _library_badged(_kind, True)
 
-# The puzzle piece is not a library: its disc keeps the size it was approved at.
-PLUGIN_ERROR_DISC = (17.6, 17.6, 5.2)
+# The puzzle piece carries the set's one badge disc, like every other badged icon.
+PLUGIN_ERROR_DISC = LIBRARY_DISC
 RECIPES["plugin_error_24_regular"] = _library_badged(
     "exclamation", False, "puzzle_piece", PLUGIN_ERROR_DISC)
 RECIPES["plugin_error_24_filled"] = _library_badged(
@@ -3714,6 +3720,15 @@ for _stem, _source in (
     for _filled in (False, True):
         RECIPES["%s_24_%s" % (_stem, "filled" if _filled else "regular")] = \
             _mirrored(_source, _filled, _stem.endswith("_add"))
+
+# The notebook's badge is the set's one corner disc, not Fluent's own (11.0 across
+# at 17.5): the plain notebook, turned over for a right-to-left reader, cut back
+# from the disc with the mark in it.
+for _stem, _kind in (("notebook_add", "plus"), ("notebook_sync", "refresh")):
+    RECIPES[_stem + "_24_regular"] = _library_badged(
+        _kind, False, "notebook", LIBRARY_DISC, mirror=True)
+    RECIPES[_stem + "_24_filled"] = _library_badged(
+        _kind, True, "notebook", LIBRARY_DISC, mirror=True)
 
 
 # Fluent's Latin-letter text icons with the letters replaced by Hebrew ones. The

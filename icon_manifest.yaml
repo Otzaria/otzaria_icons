@@ -6491,7 +6491,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_add_24_filled (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_filled (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -6506,7 +6506,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_add_24_regular (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_regular (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -6521,7 +6521,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_sync_24_filled (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_filled (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -6536,7 +6536,7 @@ icons:
     upstream_status: missing
     upstream_equivalent: null
     origin: modified_fluent
-    based_on: 'microsoft/fluentui-system-icons: notebook_sync_24_regular (fluentui_system_icons 1.1.273)'
+    based_on: 'microsoft/fluentui-system-icons: notebook_24_regular (fluentui_system_icons 1.1.273)'
     author: Otzaria contributors
     license: MIT AND GPL-3.0-only
     upstream_commit: pub:fluentui_system_icons@1.1.273
@@ -12139,6 +12139,66 @@ icons:
     name: tefillin_24_regular
     source: assets_src/svg/tefillin_24_regular.svg
     codepoint: 0xe329
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0840
+    name: book_classic_24_filled
+    source: assets_src/svg/book_classic_24_filled.svg
+    codepoint: 0xe32a
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0841
+    name: book_classic_24_regular
+    source: assets_src/svg/book_classic_24_regular.svg
+    codepoint: 0xe32b
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0842
+    name: window_overlap_24_filled
+    source: assets_src/svg/window_overlap_24_filled.svg
+    codepoint: 0xe32c
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0843
+    name: window_overlap_24_regular
+    source: assets_src/svg/window_overlap_24_regular.svg
+    codepoint: 0xe32d
     variant: regular
     size: 24
     match_text_direction: false

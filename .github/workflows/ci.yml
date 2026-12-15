@@ -37,6 +37,13 @@ jobs:
         run: |
           python3 -m pip install --quiet --break-system-packages -r tool/requirements.txt
           python3 tool/normalize_svg_overlaps.py --check
+      - name: Check icon uniformity (badge disc, dot sizes, margins)
+        # Ink may not leave the canvas, a badge disc must be the set's standard
+        # one, and a known failure may not get worse. See
+        # tool/uniformity_baseline.json.
+        run: |
+          python3 tool/test_check_uniformity.py
+          python3 tool/check_uniformity.py
       - name: Verify no tofu (every codepoint has a real glyph)
         # Widget tests build an Icon without throwing even for a blank/missing
         # glyph. This asserts every manifest codepoint maps to a non-empty

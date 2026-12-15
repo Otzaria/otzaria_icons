@@ -1176,4 +1176,10 @@ const iconCatalog = <GalleryIcon>[
       'search_in_images_24_regular', OtzariaIcons.search_in_images_24_regular),
   GalleryIcon('tefillin_24_filled', OtzariaIcons.tefillin_24_filled),
   GalleryIcon('tefillin_24_regular', OtzariaIcons.tefillin_24_regular),
+  GalleryIcon('book_classic_24_filled', OtzariaIcons.book_classic_24_filled),
+  GalleryIcon('book_classic_24_regular', OtzariaIcons.book_classic_24_regular),
+  GalleryIcon(
+      'window_overlap_24_filled', OtzariaIcons.window_overlap_24_filled),
+  GalleryIcon(
+      'window_overlap_24_regular', OtzariaIcons.window_overlap_24_regular),
 ];
