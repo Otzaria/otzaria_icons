@@ -27,6 +27,8 @@
   font ignores (the lines of `luchot_habrit`, the dots of `books_on_shelf`, the
   page lines of `books_stack`, and the like): they are now plain contours with
   opposite-wound holes, and `test/source_fill_rule_test.dart` rejects `evenodd`.
+- `menorah`: the straight legs before the arches are taller (the flames and
+  cups moved up one unit), in both variants.
 - The icon-gallery golden was regenerated for the changed icons, and the
   version is now 0.9.0 (`pubspec.yaml`, install snippets).
 
