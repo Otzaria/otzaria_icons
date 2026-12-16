@@ -320,7 +320,7 @@ thin stroke, because the same erosion removes both: it erased part of the W in
 `outlined(width)` turns a solid drawing into an outline one by stroking each
 contour's boundary. Also deliberately not `self - self.shrink(width)`: an
 inward offset of a hand-drawn silhouette is exactly what skia gets wrong, and on
-the middle book of `books_stacked_low` eroding 21 × 9 units of ink by 1.1 comes
+the middle book of `books_stacked_medium` eroding 21 × 9 units of ink by 1.1 comes
 back empty.
 
 **A recipe whose input is its own output is not idempotent.** Widening the Rashi

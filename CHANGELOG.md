@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The `search_*` family (70 icons, `_regular` and `_filled`) has the new magnifier handle of `search_24`: a thin neck that eases out into a round-ended bar (with a white slit in the filled variants). The ring of every `search_in_*` icon is now exactly `search_24`'s ring.
+- New: `search_empty` (`search_24` without the glare), `search_auto` (the sparkles of `note_auto` in the lens), `bookshelf_mixed` (a stack and a leaning book on a shelf) and a new `books_stacked_low` (a three-book stack seen from the side).
+- **Renamed:** the former `books_stacked_low` is now `books_stacked_medium` (same glyphs and code points); `books_stacked_low` is a new, different icon. The bookshelf family now shares one prefix (same glyphs and code points): `books_on_shelf` -> `bookshelf_upright`, `books_leaning` -> `bookshelf_leaning`, `books_stack` -> `bookshelf_stack`. Update any use of the old `OtzariaIcons.*_24_*` names.
+- `assets_src/reference/` is merged into `assets_src/svg/` and removed: the book originals were duplicates of `book_classic`, the two window originals were empty.
+
 - `book_open_iyun`, `_regular` and `_filled`: the gap between the outer cover and the pages is about 1.7 units (was 1.3), so that at 24 px a fully white pixel separates them whatever the sub-pixel position of the icon. The cover moves out by 0.15 units at the sides; the pages are narrower. No API change.
 
 ## Unreleased

@@ -58,8 +58,8 @@ const iconCatalog = <GalleryIcon>[
       'booklet_empty_24_regular', OtzariaIcons.booklet_empty_24_regular),
   GalleryIcon('books_stacked_high_24_regular',
       OtzariaIcons.books_stacked_high_24_regular),
-  GalleryIcon(
-      'books_stacked_low_24_filled', OtzariaIcons.books_stacked_low_24_filled),
+  GalleryIcon('books_stacked_medium_24_filled',
+      OtzariaIcons.books_stacked_medium_24_filled),
   GalleryIcon('bookshelf_24_filled', OtzariaIcons.bookshelf_24_filled),
   GalleryIcon('bookshelf_24_regular', OtzariaIcons.bookshelf_24_regular),
   GalleryIcon('dependent_library_24_regular',
@@ -275,8 +275,8 @@ const iconCatalog = <GalleryIcon>[
   GalleryIcon('alef_near_alef_stam_24_regular',
       OtzariaIcons.alef_near_alef_stam_24_regular),
   GalleryIcon('link_alef_24_regular', OtzariaIcons.link_alef_24_regular),
-  GalleryIcon('books_stacked_low_24_regular',
-      OtzariaIcons.books_stacked_low_24_regular),
+  GalleryIcon('books_stacked_medium_24_regular',
+      OtzariaIcons.books_stacked_medium_24_regular),
   GalleryIcon('alef_crown_24_regular', OtzariaIcons.alef_crown_24_regular),
   GalleryIcon('link_24_regular', OtzariaIcons.link_24_regular),
   GalleryIcon('link_add_24_regular', OtzariaIcons.link_add_24_regular),
@@ -1192,15 +1192,18 @@ const iconCatalog = <GalleryIcon>[
       'beit_hamikdash_24_regular', OtzariaIcons.beit_hamikdash_24_regular),
   GalleryIcon('bookcase_24_filled', OtzariaIcons.bookcase_24_filled),
   GalleryIcon('bookcase_24_regular', OtzariaIcons.bookcase_24_regular),
-  GalleryIcon('books_leaning_24_filled', OtzariaIcons.books_leaning_24_filled),
   GalleryIcon(
-      'books_leaning_24_regular', OtzariaIcons.books_leaning_24_regular),
-  GalleryIcon('books_stack_24_filled', OtzariaIcons.books_stack_24_filled),
-  GalleryIcon('books_stack_24_regular', OtzariaIcons.books_stack_24_regular),
+      'bookshelf_leaning_24_filled', OtzariaIcons.bookshelf_leaning_24_filled),
+  GalleryIcon('bookshelf_leaning_24_regular',
+      OtzariaIcons.bookshelf_leaning_24_regular),
   GalleryIcon(
-      'books_on_shelf_24_filled', OtzariaIcons.books_on_shelf_24_filled),
+      'bookshelf_stack_24_filled', OtzariaIcons.bookshelf_stack_24_filled),
   GalleryIcon(
-      'books_on_shelf_24_regular', OtzariaIcons.books_on_shelf_24_regular),
+      'bookshelf_stack_24_regular', OtzariaIcons.bookshelf_stack_24_regular),
+  GalleryIcon(
+      'bookshelf_upright_24_filled', OtzariaIcons.bookshelf_upright_24_filled),
+  GalleryIcon('bookshelf_upright_24_regular',
+      OtzariaIcons.bookshelf_upright_24_regular),
   GalleryIcon('quill_inkwell_24_filled', OtzariaIcons.quill_inkwell_24_filled),
   GalleryIcon(
       'quill_inkwell_24_regular', OtzariaIcons.quill_inkwell_24_regular),
@@ -1208,4 +1211,16 @@ const iconCatalog = <GalleryIcon>[
       OtzariaIcons.location_book_open_24_filled),
   GalleryIcon('location_book_open_24_regular',
       OtzariaIcons.location_book_open_24_regular),
+  GalleryIcon(
+      'bookshelf_mixed_24_filled', OtzariaIcons.bookshelf_mixed_24_filled),
+  GalleryIcon(
+      'bookshelf_mixed_24_regular', OtzariaIcons.bookshelf_mixed_24_regular),
+  GalleryIcon(
+      'books_stacked_low_24_filled', OtzariaIcons.books_stacked_low_24_filled),
+  GalleryIcon('books_stacked_low_24_regular',
+      OtzariaIcons.books_stacked_low_24_regular),
+  GalleryIcon('search_auto_24_filled', OtzariaIcons.search_auto_24_filled),
+  GalleryIcon('search_auto_24_regular', OtzariaIcons.search_auto_24_regular),
+  GalleryIcon('search_empty_24_filled', OtzariaIcons.search_empty_24_filled),
+  GalleryIcon('search_empty_24_regular', OtzariaIcons.search_empty_24_regular),
 ];

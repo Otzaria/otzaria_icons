@@ -277,6 +277,7 @@ The following entries are derivative works and retain the provenance recorded in
 - `note_star_24_regular` — based on `microsoft/fluentui-system-icons: note_24_regular, star_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `note_tag_24_filled` — based on `microsoft/fluentui-system-icons: note_24_filled, tag_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 - `note_tag_24_regular` — based on `microsoft/fluentui-system-icons: note_24_regular, tag_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
+- `search_auto_24_regular` — based on `microsoft/fluentui-system-icons: sparkle_24_filled (fluentui_system_icons 1.1.273)` at `pub:fluentui_system_icons@1.1.273`; license: MIT AND GPL-3.0-only.
 
 ## Fonts
 
