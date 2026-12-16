@@ -29,6 +29,8 @@
   opposite-wound holes, and `test/source_fill_rule_test.dart` rejects `evenodd`.
 - `menorah`: the straight legs before the arches are taller (the flames and
   cups moved up one unit), in both variants.
+- `document_clock_filled`: the clock is a solid disc again (white, with dark
+  hands) instead of a thin ring.
 - The icon-gallery golden was regenerated for the changed icons, and the
   version is now 0.9.0 (`pubspec.yaml`, install snippets).
 
