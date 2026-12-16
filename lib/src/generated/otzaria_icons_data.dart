@@ -5711,6 +5711,118 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
+  /// `book_open_iyun_24_filled.svg`
+  static const IconData book_open_iyun_24_filled = IconData(
+    0xe32e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `book_open_iyun_24_regular.svg`
+  static const IconData book_open_iyun_24_regular = IconData(
+    0xe32f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `beit_hamikdash_24_filled.svg`
+  static const IconData beit_hamikdash_24_filled = IconData(
+    0xe330,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `beit_hamikdash_24_regular.svg`
+  static const IconData beit_hamikdash_24_regular = IconData(
+    0xe331,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bookcase_24_filled.svg`
+  static const IconData bookcase_24_filled = IconData(
+    0xe332,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bookcase_24_regular.svg`
+  static const IconData bookcase_24_regular = IconData(
+    0xe333,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_leaning_24_filled.svg`
+  static const IconData books_leaning_24_filled = IconData(
+    0xe334,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_leaning_24_regular.svg`
+  static const IconData books_leaning_24_regular = IconData(
+    0xe335,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_stack_24_filled.svg`
+  static const IconData books_stack_24_filled = IconData(
+    0xe336,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_stack_24_regular.svg`
+  static const IconData books_stack_24_regular = IconData(
+    0xe337,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_on_shelf_24_filled.svg`
+  static const IconData books_on_shelf_24_filled = IconData(
+    0xe338,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_on_shelf_24_regular.svg`
+  static const IconData books_on_shelf_24_regular = IconData(
+    0xe339,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `quill_inkwell_24_filled.svg`
+  static const IconData quill_inkwell_24_filled = IconData(
+    0xe33a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `quill_inkwell_24_regular.svg`
+  static const IconData quill_inkwell_24_regular = IconData(
+    0xe33b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `location_book_open_24_filled.svg`
+  static const IconData location_book_open_24_filled = IconData(
+    0xe33c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `location_book_open_24_regular.svg`
+  static const IconData location_book_open_24_regular = IconData(
+    0xe33d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
   /// Every icon in this library, keyed by its name.
   static const Map<String, IconData> allIcons = <String, IconData>{
     'book_24_filled': book_24_filled,
@@ -6536,5 +6648,21 @@ abstract final class OtzariaIcons {
     'book_classic_24_regular': book_classic_24_regular,
     'window_overlap_24_filled': window_overlap_24_filled,
     'window_overlap_24_regular': window_overlap_24_regular,
+    'book_open_iyun_24_filled': book_open_iyun_24_filled,
+    'book_open_iyun_24_regular': book_open_iyun_24_regular,
+    'beit_hamikdash_24_filled': beit_hamikdash_24_filled,
+    'beit_hamikdash_24_regular': beit_hamikdash_24_regular,
+    'bookcase_24_filled': bookcase_24_filled,
+    'bookcase_24_regular': bookcase_24_regular,
+    'books_leaning_24_filled': books_leaning_24_filled,
+    'books_leaning_24_regular': books_leaning_24_regular,
+    'books_stack_24_filled': books_stack_24_filled,
+    'books_stack_24_regular': books_stack_24_regular,
+    'books_on_shelf_24_filled': books_on_shelf_24_filled,
+    'books_on_shelf_24_regular': books_on_shelf_24_regular,
+    'quill_inkwell_24_filled': quill_inkwell_24_filled,
+    'quill_inkwell_24_regular': quill_inkwell_24_regular,
+    'location_book_open_24_filled': location_book_open_24_filled,
+    'location_book_open_24_regular': location_book_open_24_regular,
   };
 }

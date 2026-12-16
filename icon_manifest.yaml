@@ -12210,3 +12210,243 @@ icons:
     author: Otzaria contributors
     license: GPL-3.0-only
     upstream_commit: null
+  - id: icon-0844
+    name: book_open_iyun_24_filled
+    source: assets_src/svg/book_open_iyun_24_filled.svg
+    codepoint: 0xe32e
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0845
+    name: book_open_iyun_24_regular
+    source: assets_src/svg/book_open_iyun_24_regular.svg
+    codepoint: 0xe32f
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0846
+    name: beit_hamikdash_24_filled
+    source: assets_src/svg/beit_hamikdash_24_filled.svg
+    codepoint: 0xe330
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0847
+    name: beit_hamikdash_24_regular
+    source: assets_src/svg/beit_hamikdash_24_regular.svg
+    codepoint: 0xe331
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0848
+    name: bookcase_24_filled
+    source: assets_src/svg/bookcase_24_filled.svg
+    codepoint: 0xe332
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0849
+    name: bookcase_24_regular
+    source: assets_src/svg/bookcase_24_regular.svg
+    codepoint: 0xe333
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0850
+    name: books_leaning_24_filled
+    source: assets_src/svg/books_leaning_24_filled.svg
+    codepoint: 0xe334
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0851
+    name: books_leaning_24_regular
+    source: assets_src/svg/books_leaning_24_regular.svg
+    codepoint: 0xe335
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0852
+    name: books_stack_24_filled
+    source: assets_src/svg/books_stack_24_filled.svg
+    codepoint: 0xe336
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0853
+    name: books_stack_24_regular
+    source: assets_src/svg/books_stack_24_regular.svg
+    codepoint: 0xe337
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0854
+    name: books_on_shelf_24_filled
+    source: assets_src/svg/books_on_shelf_24_filled.svg
+    codepoint: 0xe338
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0855
+    name: books_on_shelf_24_regular
+    source: assets_src/svg/books_on_shelf_24_regular.svg
+    codepoint: 0xe339
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0856
+    name: quill_inkwell_24_filled
+    source: assets_src/svg/quill_inkwell_24_filled.svg
+    codepoint: 0xe33a
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0857
+    name: quill_inkwell_24_regular
+    source: assets_src/svg/quill_inkwell_24_regular.svg
+    codepoint: 0xe33b
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0858
+    name: location_book_open_24_filled
+    source: assets_src/svg/location_book_open_24_filled.svg
+    codepoint: 0xe33c
+    variant: filled
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
+  - id: icon-0859
+    name: location_book_open_24_regular
+    source: assets_src/svg/location_book_open_24_regular.svg
+    codepoint: 0xe33d
+    variant: regular
+    size: 24
+    match_text_direction: false
+    deprecated: false
+    upstream_status: missing
+    upstream_equivalent: null
+    origin: custom
+    based_on: null
+    author: Otzaria contributors
+    license: GPL-3.0-only
+    upstream_commit: null
