@@ -23,6 +23,14 @@
   crescent outside the badge; `clock_add_filled` gets a clean hand (its top end
   was jagged); `plugin_error_filled` loses a detached fragment beside the badge;
   `plugin_error_regular` loses a thin spike at the badge clearance.
+- Holes restored in ten sources that relied on `fill-rule="evenodd"`, which the
+  font ignores (the lines of `luchot_habrit`, the dots of `books_on_shelf`, the
+  page lines of `books_stack`, and the like): they are now plain contours with
+  opposite-wound holes, and `test/source_fill_rule_test.dart` rejects `evenodd`.
+- `menorah`: the straight legs before the arches are taller (the flames and
+  cups moved up one unit), in both variants.
+- `document_clock_filled`: the clock is a solid disc again (white, with dark
+  hands) instead of a thin ring.
 - The icon-gallery golden was regenerated for the changed icons, and the
   version is now 0.9.0 (`pubspec.yaml`, install snippets).
 
