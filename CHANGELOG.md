@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 - 2026-12-16
+
+- `book_open_iyun`, `_regular` and `_filled` (2 glyphs): the
+  navigation symbol for the "iyun" (browse/study) view, an open book. It was
+  supplied as stroked artwork, so the strokes were expanded to filled paths with
+  `tool/prepare_svg_sources.dart`; the drawing itself is unchanged.
+- `location_book_open`, `_regular` and `_filled` (2 glyphs): the navigation
+  symbol, a location pin with an open book inside (a knockout in the filled
+  variant, solid on a ring in the regular one).
+- Six more new icons, `_regular` and `_filled` (12 glyphs; 830 in all, with the
+  four above): `books_on_shelf` (books on a shelf), `beit_hamikdash` (the Temple),
+  `books_stack` (three stacked books), `books_leaning` (a stack with a leaning
+  book), `quill_inkwell` (a quill and inkwell) and `bookcase` (a bookcase).
+  Transforms and strokes were flattened to filled paths and overlapping parts
+  welded; the drawings are as supplied.
+- `luchot_habrit` (the Tablets of the Covenant) and `dreidel` replaced by the
+  updated drawings, in both variants, under the same names and codepoints (no
+  API change). The new dreidel is drawn tilted; its regular variant was
+  normalised so that overlapping parts form one clean glyph.
+- Fixes to the previous badge icons: `clock_add_regular` loses a thin stray
+  crescent outside the badge; `clock_add_filled` gets a clean hand (its top end
+  was jagged); `plugin_error_filled` loses a detached fragment beside the badge;
+  `plugin_error_regular` loses a thin spike at the badge clearance.
+- The icon-gallery golden was regenerated for the changed icons, and the
+  version is now 0.9.0 (`pubspec.yaml`, install snippets).
 
 - `book_classic` and `window_overlap`, each `_regular` and `_filled`
   (4 glyphs): the Otzaria book (with its cover frame, spine bands and bookmark)
