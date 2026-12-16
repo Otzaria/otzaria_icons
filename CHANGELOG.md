@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `book_open_iyun`, `_regular` and `_filled`: more white space between the outer cover and the pages (the pages are scaled in by 0.35 units at the sides and the bottom) and a slightly thinner cover line (about 0.93 units instead of 1.05). No API change.
+
 ## 0.9.0 - 2026-12-16
 
 - `book_open_iyun`, `_regular` and `_filled` (2 glyphs): the
