@@ -804,9 +804,8 @@ const _catalogSections = <(String, List<(String, String)>)>[
   (
     'ספרים וספריות',
     [
-      ('ספר סגור', r'^book(_(?!open_|fanned$).*)?$'),
-      ('ספר פתוח', r'^book_(open_|fanned$)'),
-      ('חוברת', r'^booklet'),
+      ('ספר סגור', r'^book(_(?!open_|fanned$|classic$).*)?$'),
+      ('ספר פתוח', r'^(book_(open_|fanned$|classic$)|booklet)'),
       ('ערימות ספרים', r'^books_'),
       ('מדף וארון ספרים', r'^(book(shelf|case)|dependent_library)'),
       ('ספרייה', r'^library'),
