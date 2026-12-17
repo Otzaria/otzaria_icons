@@ -762,83 +762,145 @@ String _iconBase(String name) =>
 
 String _iconFamily(String base) => base.split('_').first;
 
-/// Families whose icons do not all look alike are split into visual groups, so
-/// that, say, an open book is not mixed with a closed one. Per family: the
-/// groups in display order, each with its heading and the pattern of the icon
-/// names (without `_24_regular`) in it. The first matching group wins; an icon
-/// no group matches stays in the family's own, unnamed group, listed first.
-const _catalogGroups = <String, List<(String, String)>>{
-  'alef': [
-    (
-      'alef · letter forms',
-      r'^alef(_[1-5]|_alef|_behind_alef|_latin_a|_mix|_near_alef.*|_niqqud.*|_punctuation|_rashi|_stam|_writing)?$',
-    ),
-    ('alef · with a badge', r'^alef_'),
-  ],
-  'book': [
-    ('book · closed', r'^book(?!_open_|_fanned$)'),
-    ('book · open', r'^book_(open_|fanned$)'),
-  ],
-  'document': [
-    (
-      'document · file kinds',
-      r'^document_(alef|tet|html|md|pdf|word|text|tzurat_hadaf|bullet_list|column)$',
-    ),
-    ('document · with a badge', r'^document_'),
-  ],
-  'search': [
-    ('search · basic', r'^search(_auto|_check|_empty|_not_found)?$'),
-    ('search · in a place', r'^search_in_'),
-    ('search · modes', r'^search_'),
-  ],
-  'text': [
-    (
-      'text · lists',
-      r'^text_(alef_bet_list|bullet_list.*|number_list)$',
-    ),
-    (
-      'text · hebrew',
-      r'^text_(font_.*hebrew|sort_.*hebrew|underline_hebrew)$',
-    ),
-    ('text · layout', r'^text_'),
-  ],
-};
+/// How the catalogs arrange the icons: sections by theme, each holding visual
+/// groups in display order. A group has a heading and a pattern for the icon
+/// names (without `_24_regular`) in it; the first group, over all sections,
+/// that matches an icon takes it, so a pattern may be a catch-all that comes
+/// after the narrower ones. A family can be split (an open book is not mixed
+/// with a closed one) and unrelated one-off icons are gathered by theme. Inside
+/// a group the icons are alphabetical. An icon no group matches goes to a final
+/// section, grouped by family, so a new icon always shows up.
+const _catalogSections = <(String, List<(String, String)>)>[
+  (
+    'Hebrew letters',
+    [
+      (
+        'alef · letter forms',
+        r'^alef(_[1-5]|_alef|_behind_alef|_latin_a|_mix|_near_alef.*|_niqqud.*|_punctuation|_rashi|_stam|_writing)?$',
+      ),
+      ('alef · with a badge', r'^alef_'),
+      ('beit', r'^beit(_behind_alef|_near_alef)?$'),
+      ('tet', r'^tet(_|$)'),
+      ('vav', r'^vav_'),
+    ],
+  ),
+  (
+    'Judaica',
+    [
+      (
+        'Torah and holy objects',
+        r'^(torah_scroll|luchot_habrit|mount_sinai|mezuzah|tefillin|beit_hamikdash|lectern|quill_inkwell|megillah)$',
+      ),
+      (
+        'Shabbat and holidays',
+        r'^(chanukiah|dreidel|havdalah|kiddush_cup|matza|menorah|shabbat_candles|shamor_vezachor|shofar)$',
+      ),
+      (
+        'Calendar and times of day',
+        r'^(calendar(_.*)?|sunrise|sunset|stars_tzeis)$',
+      ),
+    ],
+  ),
+  (
+    'Books and libraries',
+    [
+      ('book · closed', r'^book(_(?!open_|fanned$).*)?$'),
+      ('book · open', r'^book_(open_|fanned$)'),
+      ('booklet', r'^booklet'),
+      ('books stacked', r'^books_'),
+      ('bookshelf and bookcase', r'^book(shelf|case)'),
+      ('library', r'^(library|dependent_library)'),
+    ],
+  ),
+  (
+    'Documents and notes',
+    [
+      (
+        'document · file kinds',
+        r'^document_(alef|tet|html|md|pdf|word|text|tzurat_hadaf|bullet_list|column)$',
+      ),
+      ('document · with a badge', r'^document_'),
+      ('note', r'^note_'),
+      ('notebook', r'^notebook'),
+    ],
+  ),
+  (
+    'Search and links',
+    [
+      ('search · basic', r'^search(_auto|_check|_empty|_not_found)?$'),
+      ('search · in a place', r'^search_in_'),
+      ('search · modes', r'^search_'),
+      ('link', r'^links?(_|$)'),
+    ],
+  ),
+  (
+    'Text and layout',
+    [
+      ('text · lists', r'^text_(alef_bet_list|bullet_list.*|number_list)$'),
+      (
+        'text · hebrew',
+        r'^text_(font_.*hebrew|sort_.*hebrew|underline_hebrew)$',
+      ),
+      ('text · layout', r'^text_'),
+      ('lists and tasks', r'^(list|group_list|apps_.*|task_.*|clipboard_.*)$'),
+      ('panels and windows', r'^(panel_|window_)'),
+    ],
+  ),
+  (
+    'General',
+    [
+      ('Otzaria', r'^otzaria_'),
+      (
+        'status, people and places',
+        r'^(check|cross|clock_.*|plugin_.*|person(_.*)?|location_.*)$',
+      ),
+    ],
+  ),
+];
 
-/// The visual group of an icon: a sort key (family, then the group's place in
-/// [_catalogGroups]) and the heading shown for it.
-({String key, String title}) _catalogGroup(String base) {
-  final family = _iconFamily(base);
-  final groups = _catalogGroups[family];
-  if (groups != null) {
-    for (var i = 0; i < groups.length; i++) {
-      if (RegExp(groups[i].$2).hasMatch(base)) {
-        return (key: '$family $i', title: groups[i].$1);
+/// Where an icon sits in the catalogs: [key] sorts by section, then group; the
+/// section and group titles are the headings. [explicit] is false for an icon
+/// that no group matches.
+({String key, String section, String title, bool explicit}) _catalogGroup(
+  String base,
+) {
+  for (var s = 0; s < _catalogSections.length; s++) {
+    final groups = _catalogSections[s].$2;
+    for (var g = 0; g < groups.length; g++) {
+      if (RegExp(groups[g].$2).hasMatch(base)) {
+        return (
+          key:
+              '${s.toString().padLeft(2, '0')}.${g.toString().padLeft(2, '0')}',
+          section: _catalogSections[s].$1,
+          title: groups[g].$1,
+          explicit: true,
+        );
       }
     }
   }
-  return (key: '$family ', title: family);
+  final family = _iconFamily(base);
+  return (key: '99.$family', section: 'More', title: family, explicit: false);
 }
 
 /// One run of icons in the catalogs. A group of several icons is a block of its
 /// own, with a heading; consecutive one-icon groups share a block with no
 /// heading, so a lone icon does not take a whole row.
 class _CatalogBlock {
-  _CatalogBlock(this.letter, this.title);
+  _CatalogBlock(this.section, this.title);
 
-  final String letter;
+  final String section;
   final String? title;
   final pairs = <MapEntry<String, Map<String, ManifestIcon>>>[];
 }
 
-/// Orders the pairs alphabetically, by family, visual group and name, and
-/// splits them into blocks. The first block of each letter starts a new letter
-/// section.
+/// Orders the pairs by section, visual group and name, and splits them into
+/// blocks. The first block of each section starts the section.
 List<_CatalogBlock> _catalogBlocks(List<ManifestIcon> icons) {
   final pairs = _iconPairs(icons).entries.toList()
     ..sort((a, b) {
-      final byGroup = _catalogGroup(a.key).key.compareTo(
-            _catalogGroup(b.key).key,
-          );
+      final byGroup = _catalogGroup(
+        a.key,
+      ).key.compareTo(_catalogGroup(b.key).key);
       return byGroup != 0 ? byGroup : a.key.compareTo(b.key);
     });
   final sizes = <String, int>{};
@@ -852,14 +914,14 @@ List<_CatalogBlock> _catalogBlocks(List<ManifestIcon> icons) {
   final blocks = <_CatalogBlock>[];
   for (final pair in pairs) {
     final group = _catalogGroup(pair.key);
-    final letter = group.key[0].toUpperCase();
-    final shared = sizes[group.key]! > 1;
+    final headed = group.explicit || sizes[group.key]! > 1;
     final last = blocks.isEmpty ? null : blocks.last;
     final joins = last != null &&
-        last.letter == letter &&
-        (shared ? last.title == group.title : last.title == null);
-    final block =
-        joins ? last : _CatalogBlock(letter, shared ? group.title : null);
+        last.section == group.section &&
+        (headed ? last.title == group.title : last.title == null);
+    final block = joins
+        ? last
+        : _CatalogBlock(group.section, headed ? group.title : null);
     if (!joins) blocks.add(block);
     block.pairs.add(pair);
   }
@@ -888,18 +950,18 @@ String _generateSvgCatalog(List<ManifestIcon> icons) {
   const width = columns * tileW + margin * 2;
   final body = StringBuffer();
   var y = headerH;
-  String? letter;
+  String? section;
   for (final block in _catalogBlocks(icons)) {
-    if (block.letter != letter) {
-      letter = block.letter;
+    if (block.section != section) {
+      section = block.section;
       y += 8;
       body
         ..writeln(
           '<text x="$margin" y="${y + 24}" font-family="Arial, sans-serif" '
-          'font-size="20" font-weight="700" fill="#202020">$letter</text>',
+          'font-size="20" font-weight="700" fill="#202020">$section</text>',
         )
         ..writeln(
-          '<line x1="${margin + 24}" y1="${y + 18}" '
+          '<line x1="${margin + 8 * section.length + 20}" y1="${y + 18}" '
           'x2="${width - margin}" y2="${y + 18}" stroke="#d8d8d8"/>',
         );
       y += letterH;
@@ -968,7 +1030,7 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
   final iconData = icons
       .map(
         (icon) =>
-            "    { name: '${icon.name}', codepoint: 0x${icon.codepoint.toRadixString(16)}, group: '${_catalogGroup(_iconBase(icon.name)).title}', order: '${_catalogGroup(_iconBase(icon.name)).key}' },",
+            "    { name: '${icon.name}', codepoint: 0x${icon.codepoint.toRadixString(16)}, section: '${_catalogGroup(_iconBase(icon.name)).section}', group: '${_catalogGroup(_iconBase(icon.name)).title}', order: '${_catalogGroup(_iconBase(icon.name)).key}' },",
       )
       .join('\n');
   return r'''<!doctype html>
@@ -1004,12 +1066,12 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     button:hover, button:focus-visible { background: var(--accent-soft); outline: none; }
     input[type="range"] { width: 120px; accent-color: var(--accent); }
     .results { margin: 0 4px 16px; color: var(--muted); font-size: 14px; text-align: right; }
-    /* The icons are listed alphabetically: a section per first letter and, inside
-       it, one block per family. One card per icon holds its regular and filled variants side by side, so
+    /* The icons are arranged by theme: a section per theme and, inside it, one
+       block per visual group. One card per icon holds its regular and filled variants side by side, so
        a pair can never be split across two rows. */
     #grid { text-align: right; }
     .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .letter { margin: 26px 4px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); font: 700 24px Arial, sans-serif; direction: ltr; text-align: right; }
+    .section { margin: 26px 4px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); font: 700 24px Arial, sans-serif; direction: ltr; text-align: right; }
     .family { margin: 14px 4px 8px; color: var(--accent); font: 700 14px Consolas, monospace; direction: ltr; text-align: right; }
     .family small { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
     .card { container-type: inline-size; min-width: 0; padding: 10px 6px 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 3px 14px rgba(67,49,25,.035); transition: border-color .18s, box-shadow .18s; }
@@ -1111,7 +1173,7 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     const match = icon.name.match(/^(.*)_24_(regular|filled)$/);
     const base = match ? match[1] : icon.name;
     const variant = match ? match[2] : '';
-    if (!pairs.has(base)) pairs.set(base, { base, group: icon.group, order: icon.order, variants: [] });
+    if (!pairs.has(base)) pairs.set(base, { base, section: icon.section, group: icon.group, order: icon.order, variants: [] });
     pairs.get(base).variants.push({ icon, variant });
   }
   const order = { regular: 0, filled: 1, '': 2 };
@@ -1151,27 +1213,26 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     return card;
   }
 
-  // Alphabetical: a section per first letter and, inside it, a block per visual
-  // group of a family (an open book apart from a closed one). One-icon groups
-  // share a block with no heading.
+  // By theme: a section per theme and, inside it, a block per visual group (an
+  // open book apart from a closed one). Icons that fit no group and are alone
+  // in their family share a block with no heading.
   function render() {
     const query = search.value.trim().toLowerCase();
     const visible = [...pairs.values()]
       .filter(pair => pair.base.toLowerCase().includes(query))
       .sort((a, b) => before(a.order, b.order) || before(a.base, b.base));
     const nodes = [];
-    let letter = null;
+    let section = null;
     let tiles = null;
     let block = null;
     for (const pair of visible) {
-      const first = pair.order[0].toUpperCase();
-      const shared = sizes.get(pair.order) > 1;
-      if (first !== letter) {
-        letter = first;
+      const shared = !pair.order.startsWith('99.') || sizes.get(pair.order) > 1;
+      if (pair.section !== section) {
+        section = pair.section;
         block = null;
         const heading = document.createElement('h2');
-        heading.className = 'letter';
-        heading.textContent = letter;
+        heading.className = 'section';
+        heading.textContent = section;
         nodes.push(heading);
       }
       const key = shared ? pair.order : '';
