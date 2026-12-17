@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 - 2026-12-17
 
 - The `search_*` family (70 icons, `_regular` and `_filled`) has the new magnifier handle of `search_24`: a thin neck that eases out into a round-ended bar (with a white slit in the filled variants). The ring of every `search_in_*` icon is now exactly `search_24`'s ring.
 - New: `search_empty` (`search_24` without the glare), `search_auto` (the sparkles of `note_auto` in the lens), `bookshelf_mixed` (a stack and a leaning book on a shelf) and a new `books_stacked_low` (a three-book stack seen from the side).
@@ -9,11 +9,9 @@
 
 - `book_open_iyun`, `_regular` and `_filled`: the gap between the outer cover and the pages is about 1.7 units (was 1.3), so that at 24 px a fully white pixel separates them whatever the sub-pixel position of the icon. The cover moves out by 0.15 units at the sides; the pages are narrower. No API change.
 
-## Unreleased
-
 - `book_open_iyun`, `_regular` and `_filled`: more white space between the outer cover and the pages (the pages are scaled in by 0.35 units at the sides and the bottom) and a slightly thinner cover line (about 0.93 units instead of 1.05). No API change.
-
-## 0.9.0 - 2026-12-16
+- The catalogs (`docs/icon_catalog.svg` and `index.html`) list the icons alphabetically: a section per first letter and, inside it, one block per family (the name up to the first underscore), with a heading for each family of several icons. Previously the SVG followed the code-point order.
+- The old QA review report `docs/qa_review_2026-07-21.md` is removed.
 
 - `book_open_iyun`, `_regular` and `_filled` (2 glyphs): the
   navigation symbol for the "iyun" (browse/study) view, an open book. It was

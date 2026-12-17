@@ -31,9 +31,14 @@
     button:hover, button:focus-visible { background: var(--accent-soft); outline: none; }
     input[type="range"] { width: 120px; accent-color: var(--accent); }
     .results { margin: 0 4px 16px; color: var(--muted); font-size: 14px; text-align: right; }
-    /* One card per icon holds its regular and filled variants side by side, so
+    /* The icons are listed alphabetically: a section per first letter and, inside
+       it, one block per family. One card per icon holds its regular and filled variants side by side, so
        a pair can never be split across two rows. */
-    #grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    #grid { text-align: right; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .letter { margin: 26px 4px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); font: 700 24px Arial, sans-serif; direction: ltr; text-align: right; }
+    .family { margin: 14px 4px 8px; color: var(--accent); font: 700 14px Consolas, monospace; direction: ltr; text-align: right; }
+    .family small { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
     .card { container-type: inline-size; min-width: 0; padding: 10px 6px 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 3px 14px rgba(67,49,25,.035); transition: border-color .18s, box-shadow .18s; }
     .card:hover { border-color: #d5c2a3; box-shadow: 0 12px 30px rgba(67,49,25,.09); }
     .pair { display: flex; justify-content: center; gap: 2px; }
@@ -58,11 +63,11 @@
     /* The grid follows the width: four pairs (eight icons) per row on a wide
        screen, three (six) below 1100px, two (four) below 700px and one (two)
        below 331px - always a whole number of pairs. */
-    @media (min-width: 1100px) { main { width: min(1180px, calc(100% - 32px)); } #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 1099px) { #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 699px) { #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .hero { padding-top: 46px; } main { width: min(100% - 20px, 900px); } .toolbar { padding: 12px; } .size-control { width: 100%; justify-content: center; } #grid { gap: 8px; } .card { padding-inline: 2px; } }
-    @media (max-width: 330px) { #grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 1100px) { main { width: min(1180px, calc(100% - 32px)); } #grid .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 1099px) { #grid .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 699px) { #grid .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .hero { padding-top: 46px; } main { width: min(100% - 20px, 900px); } .toolbar { padding: 12px; } .size-control { width: 100%; justify-content: center; } #grid .tiles { gap: 8px; } .card { padding-inline: 2px; } }
+    @media (max-width: 330px) { #grid .tiles { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -978,38 +983,81 @@
     pair.variants.sort((a, b) => order[a.variant] - order[b.variant]);
   }
 
+  const family = base => base.split('_')[0];
+  const sizes = new Map();
+  for (const base of pairs.keys()) sizes.set(family(base), (sizes.get(family(base)) || 0) + 1);
+  const before = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+  function card(pair) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const row = document.createElement('div');
+    row.className = 'pair';
+    for (const { icon, variant } of pair.variants) {
+      const half = document.createElement('button');
+      half.type = 'button';
+      half.className = 'half';
+      half.title = icon.name;
+      half.addEventListener('click', () => selectIcon(half, icon.name));
+      const glyph = document.createElement('span');
+      glyph.className = 'icon';
+      glyph.setAttribute('aria-hidden', 'true');
+      glyph.textContent = String.fromCodePoint(icon.codepoint);
+      const label = document.createElement('span');
+      label.className = 'variant';
+      label.textContent = variant;
+      half.append(glyph, label);
+      row.append(half);
+    }
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = pair.base;
+    card.append(row, name);
+    return card;
+  }
+
+  // Alphabetical: a section per first letter, a block per family inside it.
+  // One-icon families share a block with no heading.
   function render() {
     const query = search.value.trim().toLowerCase();
     const visible = [...pairs.values()]
       .filter(pair => pair.base.toLowerCase().includes(query))
-      .sort((a, b) => a.base.localeCompare(b.base));
-    grid.replaceChildren(...visible.map(pair => {
-      const card = document.createElement('article');
-      card.className = 'card';
-      const row = document.createElement('div');
-      row.className = 'pair';
-      for (const { icon, variant } of pair.variants) {
-        const half = document.createElement('button');
-        half.type = 'button';
-        half.className = 'half';
-        half.title = icon.name;
-        half.addEventListener('click', () => selectIcon(half, icon.name));
-        const glyph = document.createElement('span');
-        glyph.className = 'icon';
-        glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = String.fromCodePoint(icon.codepoint);
-        const label = document.createElement('span');
-        label.className = 'variant';
-        label.textContent = variant;
-        half.append(glyph, label);
-        row.append(half);
+      .sort((a, b) => before(family(a.base), family(b.base)) || before(a.base, b.base));
+    const nodes = [];
+    let letter = null;
+    let tiles = null;
+    let block = null;
+    for (const pair of visible) {
+      const fam = family(pair.base);
+      const first = fam[0].toUpperCase();
+      const shared = sizes.get(fam) > 1;
+      if (first !== letter) {
+        letter = first;
+        block = null;
+        const heading = document.createElement('h2');
+        heading.className = 'letter';
+        heading.textContent = letter;
+        nodes.push(heading);
       }
-      const name = document.createElement('div');
-      name.className = 'name';
-      name.textContent = pair.base;
-      card.append(row, name);
-      return card;
-    }));
+      const key = shared ? fam : '';
+      if (block !== key || !tiles) {
+        block = key;
+        if (shared) {
+          const heading = document.createElement('h3');
+          heading.className = 'family';
+          heading.textContent = fam;
+          const total = document.createElement('small');
+          total.textContent = sizes.get(fam);
+          heading.append(total);
+          nodes.push(heading);
+        }
+        tiles = document.createElement('div');
+        tiles.className = 'tiles';
+        nodes.push(tiles);
+      }
+      tiles.append(card(pair));
+    }
+    grid.replaceChildren(...nodes);
     count.textContent = visible.reduce((n, pair) => n + pair.variants.length, 0);
     empty.style.display = visible.length ? 'none' : 'block';
   }
@@ -1050,7 +1098,7 @@
     });
   });
 
-  const firstName = icons.map(i => i.name).sort((a, b) => a.localeCompare(b))[0];
+  const firstName = icons.map(i => i.name).sort(before)[0];
   if (firstName) setUsage(firstName);
   render();
   </script>
