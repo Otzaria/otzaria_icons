@@ -452,7 +452,7 @@ class Art:
         `inside` keeps the line within the shape instead of straddling its
         boundary, and that is the setting a drawing of several touching shapes
         needs. Straddling costs half a line of white on *each* side of every
-        gap: the books in `books_stacked_low` are drawn 0.70 apart, so a 0.75
+        gap: the books in `books_stacked_medium` are drawn 0.70 apart, so a 0.75
         line centred on their outlines closes the paper between them entirely
         and the stack reads as one black block. Kept inside, every gap survives
         at exactly the width it was drawn, and the silhouette is untouched, so
@@ -461,7 +461,7 @@ class Art:
         Deliberately not `self - self.shrink(width)`, which is the same picture
         in principle. An inward offset of a hand-drawn silhouette is the one
         thing skia's stroker gets wrong here, and on the middle book of
-        `books_stacked_low` it gets it wrong loudly: eroding 21 x 9 units of ink
+        `books_stacked_medium` it gets it wrong loudly: eroding 21 x 9 units of ink
         by 1.1 comes back empty. Stroking the boundary asks the same stroker for
         the thing it is reliable at, and every contour keeps its own shape.
         """

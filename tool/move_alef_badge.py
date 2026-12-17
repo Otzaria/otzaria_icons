@@ -51,7 +51,7 @@ OVERRIDES = {"alef_delete": dict(filled=(17.144, 15.848, 6.2),
 # The letter and the disc as alef_copy_24_filled drew them before it was moved
 # (it is itself one of the icons that moved, and now holds them as one path).
 _REF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "assets_src", "reference", "alef_copy_24_filled_original.svg")
+                    "assets_src", "svg", "alef_copy_original_24_filled.svg")
 
 
 def _reference_layers():

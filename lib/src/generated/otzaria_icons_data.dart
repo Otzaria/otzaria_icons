@@ -226,8 +226,8 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
-  /// `books_stacked_low_24_filled.svg`
-  static const IconData books_stacked_low_24_filled = IconData(
+  /// `books_stacked_medium_24_filled.svg`
+  static const IconData books_stacked_medium_24_filled = IconData(
     0xe01f,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
@@ -1234,8 +1234,8 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
-  /// `books_stacked_low_24_regular.svg`
-  static const IconData books_stacked_low_24_regular = IconData(
+  /// `books_stacked_medium_24_regular.svg`
+  static const IconData books_stacked_medium_24_regular = IconData(
     0xe0af,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
@@ -5753,43 +5753,43 @@ abstract final class OtzariaIcons {
     fontPackage: fontPackage,
   );
 
-  /// `books_leaning_24_filled.svg`
-  static const IconData books_leaning_24_filled = IconData(
+  /// `bookshelf_leaning_24_filled.svg`
+  static const IconData bookshelf_leaning_24_filled = IconData(
     0xe334,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `books_leaning_24_regular.svg`
-  static const IconData books_leaning_24_regular = IconData(
+  /// `bookshelf_leaning_24_regular.svg`
+  static const IconData bookshelf_leaning_24_regular = IconData(
     0xe335,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `books_stack_24_filled.svg`
-  static const IconData books_stack_24_filled = IconData(
+  /// `bookshelf_stack_24_filled.svg`
+  static const IconData bookshelf_stack_24_filled = IconData(
     0xe336,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `books_stack_24_regular.svg`
-  static const IconData books_stack_24_regular = IconData(
+  /// `bookshelf_stack_24_regular.svg`
+  static const IconData bookshelf_stack_24_regular = IconData(
     0xe337,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `books_on_shelf_24_filled.svg`
-  static const IconData books_on_shelf_24_filled = IconData(
+  /// `bookshelf_upright_24_filled.svg`
+  static const IconData bookshelf_upright_24_filled = IconData(
     0xe338,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
 
-  /// `books_on_shelf_24_regular.svg`
-  static const IconData books_on_shelf_24_regular = IconData(
+  /// `bookshelf_upright_24_regular.svg`
+  static const IconData bookshelf_upright_24_regular = IconData(
     0xe339,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
@@ -5819,6 +5819,62 @@ abstract final class OtzariaIcons {
   /// `location_book_open_24_regular.svg`
   static const IconData location_book_open_24_regular = IconData(
     0xe33d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bookshelf_mixed_24_filled.svg`
+  static const IconData bookshelf_mixed_24_filled = IconData(
+    0xe33e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bookshelf_mixed_24_regular.svg`
+  static const IconData bookshelf_mixed_24_regular = IconData(
+    0xe33f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_stacked_low_24_filled.svg`
+  static const IconData books_stacked_low_24_filled = IconData(
+    0xe340,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `books_stacked_low_24_regular.svg`
+  static const IconData books_stacked_low_24_regular = IconData(
+    0xe341,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_auto_24_filled.svg`
+  static const IconData search_auto_24_filled = IconData(
+    0xe342,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_auto_24_regular.svg`
+  static const IconData search_auto_24_regular = IconData(
+    0xe343,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_empty_24_filled.svg`
+  static const IconData search_empty_24_filled = IconData(
+    0xe344,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `search_empty_24_regular.svg`
+  static const IconData search_empty_24_regular = IconData(
+    0xe345,
     fontFamily: fontFamily,
     fontPackage: fontPackage,
   );
@@ -5856,7 +5912,7 @@ abstract final class OtzariaIcons {
     'book_word_24_regular': book_word_24_regular,
     'booklet_empty_24_regular': booklet_empty_24_regular,
     'books_stacked_high_24_regular': books_stacked_high_24_regular,
-    'books_stacked_low_24_filled': books_stacked_low_24_filled,
+    'books_stacked_medium_24_filled': books_stacked_medium_24_filled,
     'bookshelf_24_filled': bookshelf_24_filled,
     'bookshelf_24_regular': bookshelf_24_regular,
     'dependent_library_24_regular': dependent_library_24_regular,
@@ -6001,7 +6057,7 @@ abstract final class OtzariaIcons {
     'alef_near_alef_rashi_24_regular': alef_near_alef_rashi_24_regular,
     'alef_near_alef_stam_24_regular': alef_near_alef_stam_24_regular,
     'link_alef_24_regular': link_alef_24_regular,
-    'books_stacked_low_24_regular': books_stacked_low_24_regular,
+    'books_stacked_medium_24_regular': books_stacked_medium_24_regular,
     'alef_crown_24_regular': alef_crown_24_regular,
     'link_24_regular': link_24_regular,
     'link_add_24_regular': link_add_24_regular,
@@ -6654,15 +6710,23 @@ abstract final class OtzariaIcons {
     'beit_hamikdash_24_regular': beit_hamikdash_24_regular,
     'bookcase_24_filled': bookcase_24_filled,
     'bookcase_24_regular': bookcase_24_regular,
-    'books_leaning_24_filled': books_leaning_24_filled,
-    'books_leaning_24_regular': books_leaning_24_regular,
-    'books_stack_24_filled': books_stack_24_filled,
-    'books_stack_24_regular': books_stack_24_regular,
-    'books_on_shelf_24_filled': books_on_shelf_24_filled,
-    'books_on_shelf_24_regular': books_on_shelf_24_regular,
+    'bookshelf_leaning_24_filled': bookshelf_leaning_24_filled,
+    'bookshelf_leaning_24_regular': bookshelf_leaning_24_regular,
+    'bookshelf_stack_24_filled': bookshelf_stack_24_filled,
+    'bookshelf_stack_24_regular': bookshelf_stack_24_regular,
+    'bookshelf_upright_24_filled': bookshelf_upright_24_filled,
+    'bookshelf_upright_24_regular': bookshelf_upright_24_regular,
     'quill_inkwell_24_filled': quill_inkwell_24_filled,
     'quill_inkwell_24_regular': quill_inkwell_24_regular,
     'location_book_open_24_filled': location_book_open_24_filled,
     'location_book_open_24_regular': location_book_open_24_regular,
+    'bookshelf_mixed_24_filled': bookshelf_mixed_24_filled,
+    'bookshelf_mixed_24_regular': bookshelf_mixed_24_regular,
+    'books_stacked_low_24_filled': books_stacked_low_24_filled,
+    'books_stacked_low_24_regular': books_stacked_low_24_regular,
+    'search_auto_24_filled': search_auto_24_filled,
+    'search_auto_24_regular': search_auto_24_regular,
+    'search_empty_24_filled': search_empty_24_filled,
+    'search_empty_24_regular': search_empty_24_regular,
   };
 }

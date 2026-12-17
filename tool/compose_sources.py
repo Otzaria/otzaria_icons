@@ -1403,10 +1403,10 @@ def _beit():
 # arms of the middle books a visible core.
 BOOKS_LOW_LINE = 0.50
 
-DEPENDS["books_stacked_low_24_regular"] = "books_stacked_low_24_filled"
+DEPENDS["books_stacked_medium_24_regular"] = "books_stacked_medium_24_filled"
 
 
-@recipe("books_stacked_low_24_regular")
+@recipe("books_stacked_medium_24_regular")
 def _books_low():
     """The low stack as an outline drawing, from the solid one.
 
@@ -1417,7 +1417,7 @@ def _books_low():
     `Art.outlined`. That also means the outline and the solid share a
     silhouette, so this needs no resizing of its own.
     """
-    return glyph("books_stacked_low_24_filled").outlined(
+    return glyph("books_stacked_medium_24_filled").outlined(
         BOOKS_LOW_LINE, inside=True), [], False
 
 
@@ -1635,7 +1635,7 @@ def _clock_add_filled():
 #     and the rest of the centred-mark family, not to match `book_add`'s own
 #     one Fluent badge.
 #   - The mirror itself did not hold up against the file it was to be
-#     checked against: `books_stacked_low_24_regular` - rendered and read
+#     checked against: `books_stacked_medium_24_regular` - rendered and read
 #     directly rather than assumed - draws each book's spine on the *left*,
 #     the same side Fluent draws it, not the right. `book_download`'s own
 #     cover, the shape these two are built from, is left-right symmetric (no
@@ -1868,13 +1868,13 @@ for _name in RESPREAD:
 
 
 # The rest of those families: nothing to redraw, only the treatments. The
-# filled ones that are derived are already covered above; `books_stacked_low`'s
+# filled ones that are derived are already covered above; `books_stacked_medium`'s
 # filled is here because it is the drawing its own regular is outlined from.
 for _name in ["book_open_large_24_regular",
               "otzaria_icon_2_page_24_regular",
               "otzaria_icon_empty_24_regular",
               "books_stacked_high_24_regular",
-              "books_stacked_low_24_filled"]:
+              "books_stacked_medium_24_filled"]:
     RECIPES[_name] = steps_for(_name)
 
 
@@ -1905,12 +1905,81 @@ for _name in sorted(os.path.basename(p)[:-4]
 #                        by intersecting the icon with its own lens opening
 #                        rather than enumerated, so no per-icon content list
 #                        has to be kept in step with what each one draws.
+# The magnifier's handle, as drawn for `search_24`: a thin neck that leaves the
+# ring, eases out over 1.5 units, and runs on as a round-ended bar. Every number
+# is in the handle's own frame - origin at the lens centre, the handle along +x -
+# and the whole is turned 45 degrees about that centre. `regular` is the solid
+# bar; `filled` is the wider bar the filled variant carries, with the slit that
+# reads as its white inside.
+_KAPPA = 0.5522847498307936
+SEARCH_HANDLE_ANGLE = 45
+SEARCH_HANDLE_REGULAR = dict(neck=0.82, wide=1.35, flare=(10.04, 11.54), end=17.9)
+SEARCH_HANDLE_FILLED = dict(neck=0.94, wide=1.46, flare=(10.289, 11.789),
+                            end=17.55, slit=0.58)
+SEARCH24_CENTRE = (9.08, 8.96)
+SEARCH24_LENS_R = 6.73
+SEARCH24_OUTER_R = 8.43
+SEARCH24_FILLED_CENTRE = (9.33, 9.22)
+SEARCH24_FILLED_OUTER_R = 8.69
+SEARCH24_FILLED_LENS_R = 7.72
+
+
+def search_handle(neck, wide, flare, end, slit=None, start=6.0):
+    """The handle in its own frame, `start` units out from the lens centre (inside
+    the ring, so the union with the ring leaves no seam)."""
+    f0, f1 = flare
+    k = _KAPPA * wide
+    d = ("M %g %g L %g %g C %g %g %g %g %g %g L %g %g "
+         "C %g %g %g %g %g %g C %g %g %g %g %g %g L %g %g "
+         "C %g %g %g %g %g %g L %g %g Z") % (
+        start, -neck, f0, -neck, f0 + 0.7, -neck, f1 - 0.7, -wide, f1, -wide,
+        end, -wide,
+        end + k, -wide, end + wide, -k, end + wide, 0,
+        end + wide, k, end + k, wide, end, wide, f1, wide,
+        f1 - 0.7, wide, f0 + 0.7, neck, f0, neck, start, neck)
+    return Art.from_d(d)
+
+
+def search_slit(slit, flare, end):
+    """The white inside of the filled handle: a capsule from the end of the flare
+    to the end of the bar."""
+    x0, x1, h = flare[1], end, slit
+    k = _KAPPA * h
+    d = ("M %g %g L %g %g C %g %g %g %g %g %g C %g %g %g %g %g %g L %g %g "
+         "C %g %g %g %g %g %g C %g %g %g %g %g %g Z") % (
+        x0, -h, x1, -h, x1 + k, -h, x1 + h, -k, x1 + h, 0,
+        x1 + h, k, x1 + k, h, x1, h, x0, h,
+        x0 - k, h, x0 - h, k, x0 - h, 0, x0 - h, -k, x0 - k, -h, x0, -h)
+    return Art.from_d(d)
+
+
+def _turned(art, centre):
+    return art.rotate(SEARCH_HANDLE_ANGLE, about=(0, 0)).translate(*centre)
+
+
+def search_magnifier(centre=SEARCH24_CENTRE, lens_r=SEARCH24_LENS_R,
+                     outer_r=SEARCH24_OUTER_R):
+    """(outer silhouette, lens opening): the ring and `search_24`'s own handle."""
+    handle = _turned(search_handle(**{k: v for k, v in
+                                      SEARCH_HANDLE_REGULAR.items()}), centre)
+    outer = circle(*centre, outer_r) | handle
+    return outer, circle(*centre, lens_r)
+
+
+# `search_24`: the lens's glare is the one thing drawn by hand.
+SEARCH24_GLARE = ("M9.004 3.397 C9.087 3.312 9.172 3.307 9.599 3.34 C10.91 3.445 "
+                  "12.127 4.035 13.096 5.019 C13.892 5.84 14.376 6.774 14.603 7.948 "
+                  "C14.76 8.791 14.702 9.149 14.412 9.092 C14.329 9.081 14.296 8.991 "
+                  "14.265 8.717 C14.171 7.932 14.091 7.511 13.981 7.242 C13.843 6.895 "
+                  "13.427 6.094 13.312 5.957 C13.243 5.873 13.107 5.705 13.017 5.589 "
+                  "C12.727 5.22 12.011 4.655 11.463 4.367 C10.805 4.024 10.193 3.84 "
+                  "9.562 3.798 C8.951 3.76 8.771 3.635 9.004 3.397 Z")
+
+
 def _search_ring_template():
     """(outer silhouette, lens opening) of search_24_regular's own ring, the
     two contours every search_in_* icon's ring is replaced with."""
-    full = part("search_24_regular", 0)
-    cs = ic.contours(full)
-    return cs[0], cs[1]
+    return search_magnifier()
 
 
 # The radius, from the lens's own centre, that separates the ring band from
@@ -2100,6 +2169,75 @@ def search_ring():
     return outer.translate(dx, dy), lens.translate(dx, dy)
 
 
+# `search_24_filled`'s lens: the black disc with its glare knocked out, as drawn.
+SEARCH24_FILLED_LENS = (
+    "M8.677 3.213 C9.407 3.145 9.416 3.145 9.979 3.208 C10.995 3.328 11.781 "
+    "3.604 12.609 4.151 C13.937 5.011 14.833 6.317 15.219 7.932 C15.344 "
+    "8.459 15.355 9.891 15.245 10.391 C14.693 12.803 13.036 14.527 10.677 "
+    "15.14 C10.292 15.245 10.057 15.265 9.303 15.26 C8.521 15.26 8.323 "
+    "15.24 7.855 15.12 C6.755 14.823 5.735 14.208 4.948 13.38 C4.557 12.964 "
+    "4.183 12.448 4.047 12.131 C4 12.036 3.948 11.953 3.927 11.953 C3.896 "
+    "11.953 3.88 11.901 3.88 11.839 C3.88 11.776 3.86 11.724 3.823 11.724 "
+    "C3.797 11.724 3.765 11.672 3.765 11.609 C3.765 11.547 3.745 11.396 "
+    "3.719 11.396 C3.62 11.208 3.547 11.016 3.511 10.844 C3.495 10.745 "
+    "3.448 10.541 3.416 10.391 C3.328 9.995 3.297 8.495 3.364 8.344 C3.391 "
+    "8.281 3.432 8.136 3.448 8.016 C3.527 7.547 3.557 7.407 3.604 7.375 "
+    "C3.631 7.36 3.656 7.297 3.656 7.235 C3.656 7.177 3.677 7.079 3.703 "
+    "7.021 C3.735 6.969 3.823 6.781 3.912 6.615 C4.167 6.079 4.38 5.729 "
+    "4.609 5.5 C4.64 5.459 4.677 5.412 4.677 5.385 C4.677 5.364 4.869 5.161 "
+    "5.109 4.932 C6.151 3.932 7.391 3.339 8.677 3.213 Z M10.667 3.943 "
+    "C10.416 3.88 9.979 3.812 9.697 3.792 C9.219 3.76 9.167 3.771 9.052 "
+    "3.88 C8.901 4.036 8.907 4.088 9.068 4.251 C9.172 4.36 9.281 4.385 "
+    "9.672 4.416 C10.219 4.453 10.839 4.62 11.364 4.86 C12.817 5.511 13.937 "
+    "7.115 14.073 8.729 C14.12 9.276 14.14 9.375 14.251 9.473 C14.364 9.588 "
+    "14.636 9.593 14.724 9.479 C14.823 9.36 14.724 8.416 14.557 7.833 "
+    "C14.521 7.708 14.479 7.536 14.459 7.448 C14.443 7.364 14.407 7.297 "
+    "14.38 7.297 C14.355 7.297 14.328 7.26 14.328 7.213 C14.328 7.131 "
+    "14.125 6.729 13.803 6.188 C13.584 5.817 12.953 5.167 12.459 4.797 "
+    "C12.036 4.479 11.208 4.083 10.667 3.943 Z")
+
+
+def _search_24_regular_recipe():
+    outer, lens = search_magnifier()
+    return (outer - lens) | Art.from_d(SEARCH24_GLARE), [], False
+
+
+def _search_24_filled_recipe():
+    c = SEARCH24_FILLED_CENTRE
+    h = SEARCH_HANDLE_FILLED
+    handle = _turned(search_handle(h["neck"], h["wide"], h["flare"], h["end"]), c)
+    slit = _turned(search_slit(h["slit"], h["flare"], h["end"]), c)
+    body = ((circle(*c, SEARCH24_FILLED_OUTER_R) | handle)
+            - circle(*c, SEARCH24_FILLED_LENS_R) - slit)
+    return body | Art.from_d(SEARCH24_FILLED_LENS, "evenodd"), [], False
+
+
+RECIPES["search_24_regular"] = _search_24_regular_recipe
+
+
+def _search_empty_regular_recipe():
+    """`search_24` without the glare: the bare ring and handle."""
+    outer, lens = search_magnifier()
+    return outer - lens, [], False
+
+
+def _search_empty_filled_recipe():
+    """`search_24_filled` with its lens disc left solid, no glare knocked out."""
+    c = SEARCH24_FILLED_CENTRE
+    h = SEARCH_HANDLE_FILLED
+    handle = _turned(search_handle(h["neck"], h["wide"], h["flare"], h["end"]), c)
+    slit = _turned(search_slit(h["slit"], h["flare"], h["end"]), c)
+    body = ((circle(*c, SEARCH24_FILLED_OUTER_R) | handle)
+            - circle(*c, SEARCH24_FILLED_LENS_R) - slit)
+    disc = ic.contours(Art.from_d(SEARCH24_FILLED_LENS, "evenodd"))[0]
+    return body | disc, [], False
+
+
+RECIPES["search_empty_24_regular"] = _search_empty_regular_recipe
+RECIPES["search_empty_24_filled"] = _search_empty_filled_recipe
+RECIPES["search_24_filled"] = _search_24_filled_recipe
+
+
 def _search_in_ring(name):
     """`name`'s content inside the shared ring. The content is whatever the
     icon already draws inside its own lens opening, so redrawing is idempotent:
@@ -2122,12 +2260,55 @@ for _name in SEARCH_IN_NAMES:
 # derived ring at 0.91, matching it.
 SEARCH_FILLED_EDGE = 1.00
 
+
+def _search_scale():
+    """How much the shared ring is scaled from `search_24`'s own drawing."""
+    return SEARCH_LENS_R / SEARCH24_LENS_R
+
+
+def _handle_art(params, centre, k):
+    art = search_handle(params["neck"], params["wide"], params["flare"],
+                        params["end"]).scale(k, about=(0, 0))
+    return _turned(art, centre)
+
+
+def regular_handle_beyond(centre=SEARCH_CENTRE, k=None):
+    """The regular handle from the ring's outer edge outwards - the part of a
+    search icon that is not the ring, to be taken off before inverting it."""
+    k = _search_scale() if k is None else k
+    return (_handle_art(SEARCH_HANDLE_REGULAR, centre, k)
+            - circle(*centre, SEARCH24_OUTER_R * k))
+
+
+def filled_handle_beyond(centre=SEARCH_CENTRE, k=None, edge=None):
+    """The filled variant's handle: the bar `search_24_filled` draws, with its
+    white slit, sized to the outline it joins. Its neck starts at the ring's
+    outer edge, so the white band between lens and outline stays unbroken."""
+    k = _search_scale() if k is None else k
+    edge = SEARCH_FILLED_EDGE if edge is None else edge
+    r_ring = SEARCH24_OUTER_R * k
+    f = (r_ring + edge) / SEARCH24_FILLED_OUTER_R
+    h = SEARCH_HANDLE_FILLED
+    handle = _handle_art(h, centre, f)
+    slit = _turned(search_slit(h["slit"], h["flare"], h["end"])
+                   .scale(f, about=(0, 0)), centre)
+    return (handle - circle(*centre, r_ring)) - slit
+
+
+def inverted_search(base, edge=None):
+    """`inverted` for a `search_in_*`/mode icon: the ring and what is in the lens
+    are turned inside out as before, and the handle is the filled one."""
+    edge = SEARCH_FILLED_EDGE if edge is None else edge
+    art = glyph(base) - regular_handle_beyond()
+    solid, cuts = inverted(base, edge=edge, art=art)
+    return solid | filled_handle_beyond(edge=edge), cuts
+
 for _name in SEARCH_IN_NAMES:
     _filled_name = _name.replace("_24_regular", "_24_filled")
     DEPENDS[_filled_name] = _name
 
     def _search_filled_recipe(base=_name, name=_filled_name):
-        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        solid, cuts = inverted_search(base)
         return sized(solid), cuts, False
     RECIPES[_filled_name] = _search_filled_recipe
 
@@ -2156,11 +2337,13 @@ def _search_badge_filled(kind):
     disc and inside the outline's own reach.
     """
     ring, disc, mark = _search_not_found_badge(kind, parts=True)
+    ring = ring - regular_handle_beyond(SEARCH24_CENTRE, 1.0)
     drawn = ring | disc
     solid, _ = inverted("", edge=SEARCH_FILLED_EDGE, art=drawn - mark)
     reach = ic.contours(drawn)[0].deburr().grow(SEARCH_FILLED_EDGE)
     halo = (disc.grow(SEARCH_BADGE_EDGE) - disc) & reach
-    return sized(solid | halo), [], False
+    handle = filled_handle_beyond(SEARCH24_CENTRE, 1.0)
+    return sized(solid | halo | handle), [], False
 
 
 def _search_not_found_filled_recipe():
@@ -3182,7 +3365,7 @@ for _stem in SEARCH_IN_CONTENT:
     DEPENDS[_f] = _r
 
     def _search_in_filled(base=_r):
-        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        solid, cuts = inverted_search(base)
         return sized(solid), cuts, False
     RECIPES[_f] = _search_in_filled
 
@@ -3309,7 +3492,7 @@ for _stem in SEARCH_MODES:
     DEPENDS[_f] = _r
 
     def _search_mode_filled(base=_r):
-        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        solid, cuts = inverted_search(base)
         return sized(solid), cuts, False
     RECIPES[_f] = _search_mode_filled
 
@@ -3699,7 +3882,7 @@ for _stem in ("search_in_star", "search_in_folder", "search_in_calendar",
     DEPENDS[_f] = _r
 
     def _search_in_filled2(base=_r):
-        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        solid, cuts = inverted_search(base)
         return sized(solid), cuts, False
     RECIPES[_f] = _search_in_filled2
 
@@ -4253,7 +4436,7 @@ for _stem in ("search_in_cloud", "search_in_images"):
     DEPENDS[_f] = _r
 
     def _search_in_filled_new(base=_r):
-        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        solid, cuts = inverted_search(base)
         return sized(solid), cuts, False
     RECIPES[_f] = _search_in_filled_new
 
@@ -4369,7 +4552,7 @@ for _stem in ("search_in_comments", "search_in_audio"):
     DEPENDS[_f] = _r
 
     def _search_in_filled_r4(base=_r):
-        solid, cuts = inverted(base, edge=SEARCH_FILLED_EDGE)
+        solid, cuts = inverted_search(base)
         return sized(solid), cuts, False
     RECIPES[_f] = _search_in_filled_r4
 
@@ -4448,6 +4631,21 @@ def _in_dependency_order(names):
     for n in sorted(names):
         visit(n)
     return out
+
+
+# search_auto: the sparkles of `note_auto` and `link_auto` in the lens - a search
+# that finds on its own.
+SEARCH_IN_CONTENT["search_auto"] = lambda: use_fluent("sparkle_24_filled")
+RECIPES["search_auto_24_regular"] = _search_in_new("search_auto")
+DEPENDS["search_auto_24_filled"] = "search_auto_24_regular"
+
+
+def _search_auto_filled():
+    solid, cuts = inverted_search("search_auto_24_regular")
+    return sized(solid), cuts, False
+
+
+RECIPES["search_auto_24_filled"] = _search_auto_filled
 
 
 def main(argv):

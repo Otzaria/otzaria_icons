@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build book_classic_* and window_overlap_* from the supplied drawings.
 
-The originals are kept in assets_src/reference/. They are used as drawn:
+The supplied originals were merged into assets_src/svg: the book is the current
+book_classic_24_* (already on the 24 grid), the letter is alef_copy_original_24_filled.
+They are used as drawn:
 
   book_classic     the supplied book (cover frame, spine bands, bookmark) scaled
                    from its 1254-unit canvas to the 24 grid and nothing else:
@@ -25,8 +27,8 @@ import icon_compose as ic
 from icon_compose import Art, round_rect, write
 
 REF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   "assets_src", "reference")
-BOOK_SCALE = 24 / 1254
+                   "assets_src", "svg")
+BOOK_SCALE = 1.0   # the book is stored on the 24 grid already
 STROKE = 1.5
 GAP = 0.8
 RADIUS = 2.5
@@ -35,7 +37,7 @@ FRONT = (3, 8, 16, 21)
 
 
 def book(variant):
-    with open(os.path.join(REF, "book_classic_%s_original.svg" % variant),
+    with open(os.path.join(REF, "book_classic_24_%s.svg" % variant),
               encoding="utf-8") as fh:
         d = re.search(r' d="([^"]*)"', fh.read()).group(1)
     return Art.from_d(d, "evenodd").scale(BOOK_SCALE, about=(0, 0))

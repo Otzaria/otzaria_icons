@@ -754,85 +754,285 @@ Map<String, Map<String, ManifestIcon>> _iconPairs(List<ManifestIcon> icons) {
   return groups;
 }
 
+/// The family of an icon: its name up to the first underscore (`search` for
+/// `search_in_book`). Both catalogs list icons by family, in alphabetical order.
+/// The name of an icon without its `_24_regular` / `_24_filled` suffix.
+String _iconBase(String name) =>
+    name.replaceFirst(RegExp(r'_24_(regular|filled)$'), '');
+
+String _iconFamily(String base) => base.split('_').first;
+
+/// How the catalogs arrange the icons: sections by theme, each holding visual
+/// groups in display order. A group has a heading and a pattern for the icon
+/// names (without `_24_regular`) in it; the first group, over all sections,
+/// that matches an icon takes it, so a pattern may be a catch-all that comes
+/// after the narrower ones. A family can be split (an open book is not mixed
+/// with a closed one) and unrelated one-off icons are gathered by theme. Inside
+/// a group the icons are alphabetical. An icon no group matches goes to a final
+/// section, grouped by family, so a new icon always shows up.
+const _catalogSections = <(String, List<(String, String)>)>[
+  (
+    'אותיות עבריות',
+    [
+      (
+        'אלף – צורות אות',
+        r'^alef(_[1-5]|_alef|_behind_alef|_latin_a|_mix|_near_alef.*|_niqqud.*|_punctuation|_rashi|_stam|_writing)?$',
+      ),
+      ('אלף – עם תג', r'^alef_'),
+      ('בית', r'^beit(_behind_alef|_near_alef)?$'),
+      ('טית', r'^tet(_|$)'),
+      ('וו', r'^vav_'),
+    ],
+  ),
+  (
+    'יודאיקה',
+    [
+      (
+        'תורה וחפצי קודש',
+        r'^(torah_scroll|luchot_habrit|mount_sinai|mezuzah|tefillin|beit_hamikdash|lectern|quill_inkwell|megillah)$',
+      ),
+      (
+        'שבת וחגים',
+        r'^(chanukiah|dreidel|havdalah|kiddush_cup|matza|menorah|shabbat_candles|shamor_vezachor|shofar)$',
+      ),
+      (
+        'לוח שנה וזמני היום',
+        r'^(calendar(_.*)?|sunrise|sunset|stars_tzeis)$',
+      ),
+    ],
+  ),
+  (
+    'ספרים וספריות',
+    [
+      ('ספר סגור', r'^book(_(?!open_|fanned$|classic$).*)?$'),
+      ('ספר פתוח', r'^(book_(open_|fanned$|classic$)|booklet)'),
+      ('ערימות ספרים', r'^books_'),
+      ('מדף וארון ספרים', r'^(book(shelf|case)|dependent_library)'),
+      ('ספרייה', r'^library'),
+    ],
+  ),
+  (
+    'מסמכים והערות',
+    [
+      (
+        'מסמך – סוגי קבצים',
+        r'^document_(alef|tet|html|md|pdf|word|text|tzurat_hadaf|bullet_list|column)$',
+      ),
+      ('מסמך – עם תג', r'^document_'),
+      ('הערה', r'^note_'),
+      ('מחברת', r'^notebook'),
+    ],
+  ),
+  (
+    'חיפוש וקישורים',
+    [
+      ('חיפוש – בסיסי', r'^search(_auto|_check|_empty|_not_found)?$'),
+      ('חיפוש – במקום מסוים', r'^search_in_'),
+      ('חיפוש – מצבים', r'^search_'),
+      ('קישור', r'^links?(_|$)'),
+    ],
+  ),
+  (
+    'טקסט ופריסה',
+    [
+      ('טקסט – רשימות', r'^text_(alef_bet_list|bullet_list.*|number_list)$'),
+      (
+        'טקסט – עברית',
+        r'^text_(font_.*hebrew|sort_.*hebrew|underline_hebrew)$',
+      ),
+      ('טקסט – פריסה', r'^text_'),
+      ('רשימות ומשימות', r'^(list|group_list|apps_.*|task_.*|clipboard_.*)$'),
+      ('חלוניות וחלונות', r'^(panel_|window_)'),
+    ],
+  ),
+  (
+    'כללי',
+    [
+      ('אוצריא', r'^otzaria_'),
+      (
+        'סטטוס, אנשים ומקומות',
+        r'^(check|cross|clock_.*|plugin_.*|person(_.*)?|location_.*)$',
+      ),
+    ],
+  ),
+];
+
+/// Where an icon sits in the catalogs: [key] sorts by section, then group; the
+/// section and group titles are the headings. [explicit] is false for an icon
+/// that no group matches.
+({String key, String section, String title, bool explicit}) _catalogGroup(
+  String base,
+) {
+  for (var s = 0; s < _catalogSections.length; s++) {
+    final groups = _catalogSections[s].$2;
+    for (var g = 0; g < groups.length; g++) {
+      if (RegExp(groups[g].$2).hasMatch(base)) {
+        return (
+          key:
+              '${s.toString().padLeft(2, '0')}.${g.toString().padLeft(2, '0')}',
+          section: _catalogSections[s].$1,
+          title: groups[g].$1,
+          explicit: true,
+        );
+      }
+    }
+  }
+  final family = _iconFamily(base);
+  return (key: '99.$family', section: 'אחר', title: family, explicit: false);
+}
+
+/// One run of icons in the catalogs. A group of several icons is a block of its
+/// own, with a heading; consecutive one-icon groups share a block with no
+/// heading, so a lone icon does not take a whole row.
+class _CatalogBlock {
+  _CatalogBlock(this.section, this.title);
+
+  final String section;
+  final String? title;
+  final pairs = <MapEntry<String, Map<String, ManifestIcon>>>[];
+}
+
+/// Orders the pairs by section, visual group and name, and splits them into
+/// blocks. The first block of each section starts the section.
+List<_CatalogBlock> _catalogBlocks(List<ManifestIcon> icons) {
+  final pairs = _iconPairs(icons).entries.toList()
+    ..sort((a, b) {
+      final byGroup = _catalogGroup(
+        a.key,
+      ).key.compareTo(_catalogGroup(b.key).key);
+      return byGroup != 0 ? byGroup : a.key.compareTo(b.key);
+    });
+  final sizes = <String, int>{};
+  for (final pair in pairs) {
+    sizes.update(
+      _catalogGroup(pair.key).key,
+      (n) => n + 1,
+      ifAbsent: () => 1,
+    );
+  }
+  final blocks = <_CatalogBlock>[];
+  for (final pair in pairs) {
+    final group = _catalogGroup(pair.key);
+    final headed = group.explicit || sizes[group.key]! > 1;
+    final last = blocks.isEmpty ? null : blocks.last;
+    final joins = last != null &&
+        last.section == group.section &&
+        (headed ? last.title == group.title : last.title == null);
+    final block = joins
+        ? last
+        : _CatalogBlock(group.section, headed ? group.title : null);
+    if (!joins) blocks.add(block);
+    block.pairs.add(pair);
+  }
+  return blocks;
+}
+
 String _generateSvgCatalog(List<ManifestIcon> icons) {
-  // Contact sheet of regular/filled pairs: four pairs (eight icons) per row, the
-  // two variants of an icon always side by side and the base name centred under
-  // them. The glyphs keep their size; the sheet gets narrower by dropping the
-  // empty space between tiles. Names are centered and, only when too long to
-  // fit, squeezed to the tile width; every glyph also carries a <title> so the
-  // full name shows on hover.
+  // Contact sheet of regular/filled pairs, alphabetical: a section per first
+  // letter, and inside it the groups one after the other (a heading for each
+  // group of several icons, one-icon groups together without a heading).
+  // Four pairs (eight icons) per row, the two variants of an icon always side
+  // by side and the base name centred under them. Names are centered and, only
+  // when too long to fit, squeezed to the tile width; every glyph also carries
+  // a <title> so the full name shows on hover.
   const columns = 4;
   const tileW = 150;
   const tileH = 84;
   const margin = 20;
   const headerH = 56;
+  const letterH = 40;
+  const familyH = 24;
   const glyph = 46;
   const gap = 6;
   const fontSize = 9;
   const usable = tileW - 10;
-  final groups = _iconPairs(icons).entries.toList();
-  final rows = (groups.length / columns).ceil();
   const width = columns * tileW + margin * 2;
-  final height = headerH + rows * tileH + margin;
-  final buffer = StringBuffer()
-    ..writeln(
-      '<svg xmlns="http://www.w3.org/2000/svg" '
-      'width="$width" height="$height" viewBox="0 0 $width $height">',
-    )
-    ..writeln('<rect width="100%" height="100%" fill="#ffffff"/>')
-    ..writeln(
-      '<text x="$margin" y="36" font-family="Arial, sans-serif" '
-      'font-size="22" font-weight="600" fill="#202020">'
-      'Otzaria Icons (${icons.length})</text>',
-    );
-  for (var index = 0; index < groups.length; index++) {
-    final base = groups[index].key;
-    final variants = groups[index].value;
-    final tileX = margin + (index % columns) * tileW;
-    final tileY = headerH + (index ~/ columns) * tileH;
-    final centerX = tileX + tileW ~/ 2;
-    final shown = [
-      for (final v in const ['regular', 'filled', 'single'])
-        if (variants.containsKey(v)) variants[v]!,
-    ];
-    final span = shown.length * glyph + (shown.length - 1) * gap;
-    for (var k = 0; k < shown.length; k++) {
-      final icon = shown[k];
-      final document = File(icon.source).readAsStringSync();
-      // Extract the inner markup of the <svg> root. Anchor on the <svg tag and
-      // take the first '>' at or after it, so an XML prolog or leading comment
-      // (both pass validate.dart, which only restricts elements) can't be
-      // mistaken for the end of the opening tag. Sources are canonical single
-      // <svg>...</svg> documents, so this is identical output for them.
-      final svgStart = document.indexOf('<svg');
-      final body = document.substring(
-        document.indexOf('>', svgStart) + 1,
-        document.lastIndexOf('</svg>'),
+  final body = StringBuffer();
+  var y = headerH;
+  String? section;
+  for (final block in _catalogBlocks(icons)) {
+    if (block.section != section) {
+      section = block.section;
+      y += 8;
+      body
+        ..writeln(
+          '<text x="${width - margin}" y="${y + 24}" direction="rtl" '
+          'text-anchor="start" font-family="Arial, sans-serif" '
+          'font-size="20" font-weight="700" fill="#202020">$section</text>',
+        )
+        ..writeln(
+          '<line x1="$margin" y1="${y + 18}" '
+          'x2="${width - margin - 11 * section.length - 16}" y2="${y + 18}" '
+          'stroke="#d8d8d8"/>',
+        );
+      y += letterH;
+    }
+    if (block.title != null) {
+      body.writeln(
+        '<text x="${width - margin}" y="${y + 14}" direction="rtl" '
+        'text-anchor="start" font-family="Arial, sans-serif" '
+        'font-size="13" font-weight="600" fill="#886a3a">${block.title}</text>',
       );
-      final x = centerX - span ~/ 2 + k * (glyph + gap);
-      buffer.writeln(
-        '<svg x="$x" y="${tileY + 6}" '
-        'width="$glyph" height="$glyph" viewBox="0 0 24 24" '
-        'color="#202020"><title>${icon.name}</title>$body</svg>',
+      y += familyH;
+    }
+    for (var index = 0; index < block.pairs.length; index++) {
+      final base = block.pairs[index].key;
+      final variants = block.pairs[index].value;
+      final tileX = margin + (index % columns) * tileW;
+      final tileY = y + (index ~/ columns) * tileH;
+      final centerX = tileX + tileW ~/ 2;
+      final shown = [
+        for (final v in const ['regular', 'filled', 'single'])
+          if (variants.containsKey(v)) variants[v]!,
+      ];
+      final span = shown.length * glyph + (shown.length - 1) * gap;
+      for (var k = 0; k < shown.length; k++) {
+        final icon = shown[k];
+        final document = File(icon.source).readAsStringSync();
+        // Extract the inner markup of the <svg> root. Anchor on the <svg tag
+        // and take the first '>' at or after it, so an XML prolog or leading
+        // comment (both pass validate.dart, which only restricts elements)
+        // can't be mistaken for the end of the opening tag. Sources are
+        // canonical single <svg>...</svg> documents, so this is identical
+        // output for them.
+        final svgStart = document.indexOf('<svg');
+        final inner = document.substring(
+          document.indexOf('>', svgStart) + 1,
+          document.lastIndexOf('</svg>'),
+        );
+        final x = centerX - span ~/ 2 + k * (glyph + gap);
+        body.writeln(
+          '<svg x="$x" y="${tileY + 6}" '
+          'width="$glyph" height="$glyph" viewBox="0 0 24 24" '
+          'color="#202020"><title>${icon.name}</title>$inner</svg>',
+        );
+      }
+      final fit = base.length * 0.6 * fontSize > usable
+          ? ' textLength="$usable" lengthAdjust="spacingAndGlyphs"'
+          : '';
+      body.writeln(
+        '<text x="$centerX" y="${tileY + glyph + 22}" text-anchor="middle" '
+        'font-family="Consolas, monospace" font-size="$fontSize" '
+        'fill="#444444"$fit>$base</text>',
       );
     }
-    final fit = base.length * 0.6 * fontSize > usable
-        ? ' textLength="$usable" lengthAdjust="spacingAndGlyphs"'
-        : '';
-    buffer.writeln(
-      '<text x="$centerX" y="${tileY + glyph + 22}" text-anchor="middle" '
-      'font-family="Consolas, monospace" font-size="$fontSize" '
-      'fill="#444444"$fit>$base</text>',
-    );
+    y += (block.pairs.length / columns).ceil() * tileH;
   }
-  return '${buffer.toString()}</svg>\n';
+  final height = y + margin;
+  return '<svg xmlns="http://www.w3.org/2000/svg" '
+      'width="$width" height="$height" viewBox="0 0 $width $height">\n'
+      '<rect width="100%" height="100%" fill="#ffffff"/>\n'
+      '<text x="$margin" y="36" font-family="Arial, sans-serif" '
+      'font-size="22" font-weight="600" fill="#202020">'
+      'Otzaria Icons (${icons.length})</text>\n'
+      '$body</svg>\n';
 }
 
 String _generateWebCatalog(List<ManifestIcon> icons) {
   final iconData = icons
       .map(
         (icon) =>
-            "    { name: '${icon.name}', codepoint: 0x${icon.codepoint.toRadixString(16)} },",
+            "    { name: '${icon.name}', codepoint: 0x${icon.codepoint.toRadixString(16)}, section: '${_catalogGroup(_iconBase(icon.name)).section}', group: '${_catalogGroup(_iconBase(icon.name)).title}', order: '${_catalogGroup(_iconBase(icon.name)).key}' },",
       )
       .join('\n');
   return r'''<!doctype html>
@@ -868,9 +1068,14 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     button:hover, button:focus-visible { background: var(--accent-soft); outline: none; }
     input[type="range"] { width: 120px; accent-color: var(--accent); }
     .results { margin: 0 4px 16px; color: var(--muted); font-size: 14px; text-align: right; }
-    /* One card per icon holds its regular and filled variants side by side, so
+    /* The icons are arranged by theme: a section per theme and, inside it, one
+       block per visual group. One card per icon holds its regular and filled variants side by side, so
        a pair can never be split across two rows. */
-    #grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    #grid { text-align: right; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .section { margin: 26px 4px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); font: 700 24px Arial, sans-serif; direction: rtl; text-align: right; }
+    .family { margin: 14px 4px 8px; color: var(--accent); font: 700 15px Arial, "Noto Sans Hebrew", sans-serif; direction: rtl; text-align: right; }
+    .family small { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
     .card { container-type: inline-size; min-width: 0; padding: 10px 6px 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 3px 14px rgba(67,49,25,.035); transition: border-color .18s, box-shadow .18s; }
     .card:hover { border-color: #d5c2a3; box-shadow: 0 12px 30px rgba(67,49,25,.09); }
     .pair { display: flex; justify-content: center; gap: 2px; }
@@ -895,11 +1100,11 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     /* The grid follows the width: four pairs (eight icons) per row on a wide
        screen, three (six) below 1100px, two (four) below 700px and one (two)
        below 331px - always a whole number of pairs. */
-    @media (min-width: 1100px) { main { width: min(1180px, calc(100% - 32px)); } #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 1099px) { #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 699px) { #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .hero { padding-top: 46px; } main { width: min(100% - 20px, 900px); } .toolbar { padding: 12px; } .size-control { width: 100%; justify-content: center; } #grid { gap: 8px; } .card { padding-inline: 2px; } }
-    @media (max-width: 330px) { #grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 1100px) { main { width: min(1180px, calc(100% - 32px)); } #grid .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 1099px) { #grid .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 699px) { #grid .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .hero { padding-top: 46px; } main { width: min(100% - 20px, 900px); } .toolbar { padding: 12px; } .size-control { width: 100%; justify-content: center; } #grid .tiles { gap: 8px; } .card { padding-inline: 2px; } }
+    @media (max-width: 330px) { #grid .tiles { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -970,7 +1175,7 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     const match = icon.name.match(/^(.*)_24_(regular|filled)$/);
     const base = match ? match[1] : icon.name;
     const variant = match ? match[2] : '';
-    if (!pairs.has(base)) pairs.set(base, { base, variants: [] });
+    if (!pairs.has(base)) pairs.set(base, { base, section: icon.section, group: icon.group, order: icon.order, variants: [] });
     pairs.get(base).variants.push({ icon, variant });
   }
   const order = { regular: 0, filled: 1, '': 2 };
@@ -978,38 +1183,79 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     pair.variants.sort((a, b) => order[a.variant] - order[b.variant]);
   }
 
+  const sizes = new Map();
+  for (const pair of pairs.values()) sizes.set(pair.order, (sizes.get(pair.order) || 0) + 1);
+  const before = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+  function card(pair) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const row = document.createElement('div');
+    row.className = 'pair';
+    for (const { icon, variant } of pair.variants) {
+      const half = document.createElement('button');
+      half.type = 'button';
+      half.className = 'half';
+      half.title = icon.name;
+      half.addEventListener('click', () => selectIcon(half, icon.name));
+      const glyph = document.createElement('span');
+      glyph.className = 'icon';
+      glyph.setAttribute('aria-hidden', 'true');
+      glyph.textContent = String.fromCodePoint(icon.codepoint);
+      const label = document.createElement('span');
+      label.className = 'variant';
+      label.textContent = variant;
+      half.append(glyph, label);
+      row.append(half);
+    }
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = pair.base;
+    card.append(row, name);
+    return card;
+  }
+
+  // By theme: a section per theme and, inside it, a block per visual group (an
+  // open book apart from a closed one). Icons that fit no group and are alone
+  // in their family share a block with no heading.
   function render() {
     const query = search.value.trim().toLowerCase();
     const visible = [...pairs.values()]
       .filter(pair => pair.base.toLowerCase().includes(query))
-      .sort((a, b) => a.base.localeCompare(b.base));
-    grid.replaceChildren(...visible.map(pair => {
-      const card = document.createElement('article');
-      card.className = 'card';
-      const row = document.createElement('div');
-      row.className = 'pair';
-      for (const { icon, variant } of pair.variants) {
-        const half = document.createElement('button');
-        half.type = 'button';
-        half.className = 'half';
-        half.title = icon.name;
-        half.addEventListener('click', () => selectIcon(half, icon.name));
-        const glyph = document.createElement('span');
-        glyph.className = 'icon';
-        glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = String.fromCodePoint(icon.codepoint);
-        const label = document.createElement('span');
-        label.className = 'variant';
-        label.textContent = variant;
-        half.append(glyph, label);
-        row.append(half);
+      .sort((a, b) => before(a.order, b.order) || before(a.base, b.base));
+    const nodes = [];
+    let section = null;
+    let tiles = null;
+    let block = null;
+    for (const pair of visible) {
+      const shared = !pair.order.startsWith('99.') || sizes.get(pair.order) > 1;
+      if (pair.section !== section) {
+        section = pair.section;
+        block = null;
+        const heading = document.createElement('h2');
+        heading.className = 'section';
+        heading.textContent = section;
+        nodes.push(heading);
       }
-      const name = document.createElement('div');
-      name.className = 'name';
-      name.textContent = pair.base;
-      card.append(row, name);
-      return card;
-    }));
+      const key = shared ? pair.order : '';
+      if (block !== key || !tiles) {
+        block = key;
+        if (shared) {
+          const heading = document.createElement('h3');
+          heading.className = 'family';
+          heading.textContent = pair.group;
+          const total = document.createElement('small');
+          total.textContent = sizes.get(pair.order);
+          heading.append(total);
+          nodes.push(heading);
+        }
+        tiles = document.createElement('div');
+        tiles.className = 'tiles';
+        nodes.push(tiles);
+      }
+      tiles.append(card(pair));
+    }
+    grid.replaceChildren(...nodes);
     count.textContent = visible.reduce((n, pair) => n + pair.variants.length, 0);
     empty.style.display = visible.length ? 'none' : 'block';
   }
@@ -1050,7 +1296,7 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     });
   });
 
-  const firstName = icons.map(i => i.name).sort((a, b) => a.localeCompare(b))[0];
+  const firstName = icons.map(i => i.name).sort(before)[0];
   if (firstName) setUsage(firstName);
   render();
   </script>
