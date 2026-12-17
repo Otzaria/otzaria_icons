@@ -772,86 +772,86 @@ String _iconFamily(String base) => base.split('_').first;
 /// section, grouped by family, so a new icon always shows up.
 const _catalogSections = <(String, List<(String, String)>)>[
   (
-    'Hebrew letters',
+    'אותיות עבריות',
     [
       (
-        'alef · letter forms',
+        'אלף – צורות אות',
         r'^alef(_[1-5]|_alef|_behind_alef|_latin_a|_mix|_near_alef.*|_niqqud.*|_punctuation|_rashi|_stam|_writing)?$',
       ),
-      ('alef · with a badge', r'^alef_'),
-      ('beit', r'^beit(_behind_alef|_near_alef)?$'),
-      ('tet', r'^tet(_|$)'),
-      ('vav', r'^vav_'),
+      ('אלף – עם תג', r'^alef_'),
+      ('בית', r'^beit(_behind_alef|_near_alef)?$'),
+      ('טית', r'^tet(_|$)'),
+      ('וו', r'^vav_'),
     ],
   ),
   (
-    'Judaica',
+    'יודאיקה',
     [
       (
-        'Torah and holy objects',
+        'תורה וחפצי קודש',
         r'^(torah_scroll|luchot_habrit|mount_sinai|mezuzah|tefillin|beit_hamikdash|lectern|quill_inkwell|megillah)$',
       ),
       (
-        'Shabbat and holidays',
+        'שבת וחגים',
         r'^(chanukiah|dreidel|havdalah|kiddush_cup|matza|menorah|shabbat_candles|shamor_vezachor|shofar)$',
       ),
       (
-        'Calendar and times of day',
+        'לוח שנה וזמני היום',
         r'^(calendar(_.*)?|sunrise|sunset|stars_tzeis)$',
       ),
     ],
   ),
   (
-    'Books and libraries',
+    'ספרים וספריות',
     [
-      ('book · closed', r'^book(_(?!open_|fanned$).*)?$'),
-      ('book · open', r'^book_(open_|fanned$)'),
-      ('booklet', r'^booklet'),
-      ('books stacked', r'^books_'),
-      ('bookshelf and bookcase', r'^book(shelf|case)'),
-      ('library', r'^(library|dependent_library)'),
+      ('ספר סגור', r'^book(_(?!open_|fanned$).*)?$'),
+      ('ספר פתוח', r'^book_(open_|fanned$)'),
+      ('חוברת', r'^booklet'),
+      ('ערימות ספרים', r'^books_'),
+      ('מדף וארון ספרים', r'^(book(shelf|case)|dependent_library)'),
+      ('ספרייה', r'^library'),
     ],
   ),
   (
-    'Documents and notes',
+    'מסמכים והערות',
     [
       (
-        'document · file kinds',
+        'מסמך – סוגי קבצים',
         r'^document_(alef|tet|html|md|pdf|word|text|tzurat_hadaf|bullet_list|column)$',
       ),
-      ('document · with a badge', r'^document_'),
-      ('note', r'^note_'),
-      ('notebook', r'^notebook'),
+      ('מסמך – עם תג', r'^document_'),
+      ('הערה', r'^note_'),
+      ('מחברת', r'^notebook'),
     ],
   ),
   (
-    'Search and links',
+    'חיפוש וקישורים',
     [
-      ('search · basic', r'^search(_auto|_check|_empty|_not_found)?$'),
-      ('search · in a place', r'^search_in_'),
-      ('search · modes', r'^search_'),
-      ('link', r'^links?(_|$)'),
+      ('חיפוש – בסיסי', r'^search(_auto|_check|_empty|_not_found)?$'),
+      ('חיפוש – במקום מסוים', r'^search_in_'),
+      ('חיפוש – מצבים', r'^search_'),
+      ('קישור', r'^links?(_|$)'),
     ],
   ),
   (
-    'Text and layout',
+    'טקסט ופריסה',
     [
-      ('text · lists', r'^text_(alef_bet_list|bullet_list.*|number_list)$'),
+      ('טקסט – רשימות', r'^text_(alef_bet_list|bullet_list.*|number_list)$'),
       (
-        'text · hebrew',
+        'טקסט – עברית',
         r'^text_(font_.*hebrew|sort_.*hebrew|underline_hebrew)$',
       ),
-      ('text · layout', r'^text_'),
-      ('lists and tasks', r'^(list|group_list|apps_.*|task_.*|clipboard_.*)$'),
-      ('panels and windows', r'^(panel_|window_)'),
+      ('טקסט – פריסה', r'^text_'),
+      ('רשימות ומשימות', r'^(list|group_list|apps_.*|task_.*|clipboard_.*)$'),
+      ('חלוניות וחלונות', r'^(panel_|window_)'),
     ],
   ),
   (
-    'General',
+    'כללי',
     [
-      ('Otzaria', r'^otzaria_'),
+      ('אוצריא', r'^otzaria_'),
       (
-        'status, people and places',
+        'סטטוס, אנשים ומקומות',
         r'^(check|cross|clock_.*|plugin_.*|person(_.*)?|location_.*)$',
       ),
     ],
@@ -879,7 +879,7 @@ const _catalogSections = <(String, List<(String, String)>)>[
     }
   }
   final family = _iconFamily(base);
-  return (key: '99.$family', section: 'More', title: family, explicit: false);
+  return (key: '99.$family', section: 'אחר', title: family, explicit: false);
 }
 
 /// One run of icons in the catalogs. A group of several icons is a block of its
@@ -957,19 +957,22 @@ String _generateSvgCatalog(List<ManifestIcon> icons) {
       y += 8;
       body
         ..writeln(
-          '<text x="$margin" y="${y + 24}" font-family="Arial, sans-serif" '
+          '<text x="${width - margin}" y="${y + 24}" direction="rtl" '
+          'text-anchor="start" font-family="Arial, sans-serif" '
           'font-size="20" font-weight="700" fill="#202020">$section</text>',
         )
         ..writeln(
-          '<line x1="${margin + 8 * section.length + 20}" y1="${y + 18}" '
-          'x2="${width - margin}" y2="${y + 18}" stroke="#d8d8d8"/>',
+          '<line x1="$margin" y1="${y + 18}" '
+          'x2="${width - margin - 11 * section.length - 16}" y2="${y + 18}" '
+          'stroke="#d8d8d8"/>',
         );
       y += letterH;
     }
     if (block.title != null) {
       body.writeln(
-        '<text x="$margin" y="${y + 14}" font-family="Consolas, monospace" '
-        'font-size="12" font-weight="600" fill="#886a3a">${block.title}</text>',
+        '<text x="${width - margin}" y="${y + 14}" direction="rtl" '
+        'text-anchor="start" font-family="Arial, sans-serif" '
+        'font-size="13" font-weight="600" fill="#886a3a">${block.title}</text>',
       );
       y += familyH;
     }
@@ -1071,8 +1074,8 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
        a pair can never be split across two rows. */
     #grid { text-align: right; }
     .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .section { margin: 26px 4px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); font: 700 24px Arial, sans-serif; direction: ltr; text-align: right; }
-    .family { margin: 14px 4px 8px; color: var(--accent); font: 700 14px Consolas, monospace; direction: ltr; text-align: right; }
+    .section { margin: 26px 4px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); font: 700 24px Arial, sans-serif; direction: rtl; text-align: right; }
+    .family { margin: 14px 4px 8px; color: var(--accent); font: 700 15px Arial, "Noto Sans Hebrew", sans-serif; direction: rtl; text-align: right; }
     .family small { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
     .card { container-type: inline-size; min-width: 0; padding: 10px 6px 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 3px 14px rgba(67,49,25,.035); transition: border-color .18s, box-shadow .18s; }
     .card:hover { border-color: #d5c2a3; box-shadow: 0 12px 30px rgba(67,49,25,.09); }
