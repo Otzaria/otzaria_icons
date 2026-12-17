@@ -10,7 +10,7 @@
 - `book_open_iyun`, `_regular` and `_filled`: the gap between the outer cover and the pages is about 1.7 units (was 1.3), so that at 24 px a fully white pixel separates them whatever the sub-pixel position of the icon. The cover moves out by 0.15 units at the sides; the pages are narrower. No API change.
 
 - `book_open_iyun`, `_regular` and `_filled`: more white space between the outer cover and the pages (the pages are scaled in by 0.35 units at the sides and the bottom) and a slightly thinner cover line (about 0.93 units instead of 1.05). No API change.
-- The catalogs (`docs/icon_catalog.svg` and `index.html`) list the icons alphabetically: a section per first letter and, inside it, one block per family (the name up to the first underscore), with a heading for each family of several icons. Previously the SVG followed the code-point order.
+- The catalogs (`docs/icon_catalog.svg` and `index.html`) list the icons alphabetically: a section per first letter and, inside it, one block per family (the name up to the first underscore), with a heading for each group of several icons. Large families are split by look (`tool/generate.dart`, `_catalogGroups`): an open book is not mixed with a closed one, a letter form with an alef carrying a badge, and so on. Previously the SVG followed the code-point order.
 - The old QA review report `docs/qa_review_2026-07-21.md` is removed.
 
 - `book_open_iyun`, `_regular` and `_filled` (2 glyphs): the

@@ -756,41 +756,110 @@ Map<String, Map<String, ManifestIcon>> _iconPairs(List<ManifestIcon> icons) {
 
 /// The family of an icon: its name up to the first underscore (`search` for
 /// `search_in_book`). Both catalogs list icons by family, in alphabetical order.
+/// The name of an icon without its `_24_regular` / `_24_filled` suffix.
+String _iconBase(String name) =>
+    name.replaceFirst(RegExp(r'_24_(regular|filled)$'), '');
+
 String _iconFamily(String base) => base.split('_').first;
 
-/// One run of icons in the catalogs. A family with several icons is a block of
-/// its own, with a heading; consecutive one-icon families share a block with no
+/// Families whose icons do not all look alike are split into visual groups, so
+/// that, say, an open book is not mixed with a closed one. Per family: the
+/// groups in display order, each with its heading and the pattern of the icon
+/// names (without `_24_regular`) in it. The first matching group wins; an icon
+/// no group matches stays in the family's own, unnamed group, listed first.
+const _catalogGroups = <String, List<(String, String)>>{
+  'alef': [
+    (
+      'alef · letter forms',
+      r'^alef(_[1-5]|_alef|_behind_alef|_latin_a|_mix|_near_alef.*|_niqqud.*|_punctuation|_rashi|_stam|_writing)?$',
+    ),
+    ('alef · with a badge', r'^alef_'),
+  ],
+  'book': [
+    ('book · closed', r'^book(?!_open_|_fanned$)'),
+    ('book · open', r'^book_(open_|fanned$)'),
+  ],
+  'document': [
+    (
+      'document · file kinds',
+      r'^document_(alef|tet|html|md|pdf|word|text|tzurat_hadaf|bullet_list|column)$',
+    ),
+    ('document · with a badge', r'^document_'),
+  ],
+  'search': [
+    ('search · basic', r'^search(_auto|_check|_empty|_not_found)?$'),
+    ('search · in a place', r'^search_in_'),
+    ('search · modes', r'^search_'),
+  ],
+  'text': [
+    (
+      'text · lists',
+      r'^text_(alef_bet_list|bullet_list.*|number_list)$',
+    ),
+    (
+      'text · hebrew',
+      r'^text_(font_.*hebrew|sort_.*hebrew|underline_hebrew)$',
+    ),
+    ('text · layout', r'^text_'),
+  ],
+};
+
+/// The visual group of an icon: a sort key (family, then the group's place in
+/// [_catalogGroups]) and the heading shown for it.
+({String key, String title}) _catalogGroup(String base) {
+  final family = _iconFamily(base);
+  final groups = _catalogGroups[family];
+  if (groups != null) {
+    for (var i = 0; i < groups.length; i++) {
+      if (RegExp(groups[i].$2).hasMatch(base)) {
+        return (key: '$family $i', title: groups[i].$1);
+      }
+    }
+  }
+  return (key: '$family ', title: family);
+}
+
+/// One run of icons in the catalogs. A group of several icons is a block of its
+/// own, with a heading; consecutive one-icon groups share a block with no
 /// heading, so a lone icon does not take a whole row.
 class _CatalogBlock {
-  _CatalogBlock(this.letter, this.family);
+  _CatalogBlock(this.letter, this.title);
 
   final String letter;
-  final String? family;
+  final String? title;
   final pairs = <MapEntry<String, Map<String, ManifestIcon>>>[];
 }
 
-/// Orders the pairs alphabetically, by family and then by name, and splits
-/// them into blocks. The first block of each letter starts a new letter section.
+/// Orders the pairs alphabetically, by family, visual group and name, and
+/// splits them into blocks. The first block of each letter starts a new letter
+/// section.
 List<_CatalogBlock> _catalogBlocks(List<ManifestIcon> icons) {
   final pairs = _iconPairs(icons).entries.toList()
     ..sort((a, b) {
-      final byFamily = _iconFamily(a.key).compareTo(_iconFamily(b.key));
-      return byFamily != 0 ? byFamily : a.key.compareTo(b.key);
+      final byGroup = _catalogGroup(a.key).key.compareTo(
+            _catalogGroup(b.key).key,
+          );
+      return byGroup != 0 ? byGroup : a.key.compareTo(b.key);
     });
   final sizes = <String, int>{};
   for (final pair in pairs) {
-    sizes.update(_iconFamily(pair.key), (n) => n + 1, ifAbsent: () => 1);
+    sizes.update(
+      _catalogGroup(pair.key).key,
+      (n) => n + 1,
+      ifAbsent: () => 1,
+    );
   }
   final blocks = <_CatalogBlock>[];
   for (final pair in pairs) {
-    final family = _iconFamily(pair.key);
-    final letter = family[0].toUpperCase();
-    final shared = sizes[family]! > 1;
+    final group = _catalogGroup(pair.key);
+    final letter = group.key[0].toUpperCase();
+    final shared = sizes[group.key]! > 1;
     final last = blocks.isEmpty ? null : blocks.last;
     final joins = last != null &&
         last.letter == letter &&
-        (shared ? last.family == family : last.family == null);
-    final block = joins ? last : _CatalogBlock(letter, shared ? family : null);
+        (shared ? last.title == group.title : last.title == null);
+    final block =
+        joins ? last : _CatalogBlock(letter, shared ? group.title : null);
     if (!joins) blocks.add(block);
     block.pairs.add(pair);
   }
@@ -799,8 +868,8 @@ List<_CatalogBlock> _catalogBlocks(List<ManifestIcon> icons) {
 
 String _generateSvgCatalog(List<ManifestIcon> icons) {
   // Contact sheet of regular/filled pairs, alphabetical: a section per first
-  // letter, and inside it the families one after the other (a heading for each
-  // family of several icons, one-icon families together without a heading).
+  // letter, and inside it the groups one after the other (a heading for each
+  // group of several icons, one-icon groups together without a heading).
   // Four pairs (eight icons) per row, the two variants of an icon always side
   // by side and the base name centred under them. Names are centered and, only
   // when too long to fit, squeezed to the tile width; every glyph also carries
@@ -835,10 +904,10 @@ String _generateSvgCatalog(List<ManifestIcon> icons) {
         );
       y += letterH;
     }
-    if (block.family != null) {
+    if (block.title != null) {
       body.writeln(
         '<text x="$margin" y="${y + 14}" font-family="Consolas, monospace" '
-        'font-size="12" font-weight="600" fill="#886a3a">${block.family}</text>',
+        'font-size="12" font-weight="600" fill="#886a3a">${block.title}</text>',
       );
       y += familyH;
     }
@@ -899,7 +968,7 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
   final iconData = icons
       .map(
         (icon) =>
-            "    { name: '${icon.name}', codepoint: 0x${icon.codepoint.toRadixString(16)} },",
+            "    { name: '${icon.name}', codepoint: 0x${icon.codepoint.toRadixString(16)}, group: '${_catalogGroup(_iconBase(icon.name)).title}', order: '${_catalogGroup(_iconBase(icon.name)).key}' },",
       )
       .join('\n');
   return r'''<!doctype html>
@@ -1042,7 +1111,7 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     const match = icon.name.match(/^(.*)_24_(regular|filled)$/);
     const base = match ? match[1] : icon.name;
     const variant = match ? match[2] : '';
-    if (!pairs.has(base)) pairs.set(base, { base, variants: [] });
+    if (!pairs.has(base)) pairs.set(base, { base, group: icon.group, order: icon.order, variants: [] });
     pairs.get(base).variants.push({ icon, variant });
   }
   const order = { regular: 0, filled: 1, '': 2 };
@@ -1050,9 +1119,8 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     pair.variants.sort((a, b) => order[a.variant] - order[b.variant]);
   }
 
-  const family = base => base.split('_')[0];
   const sizes = new Map();
-  for (const base of pairs.keys()) sizes.set(family(base), (sizes.get(family(base)) || 0) + 1);
+  for (const pair of pairs.values()) sizes.set(pair.order, (sizes.get(pair.order) || 0) + 1);
   const before = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
   function card(pair) {
@@ -1083,21 +1151,21 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
     return card;
   }
 
-  // Alphabetical: a section per first letter, a block per family inside it.
-  // One-icon families share a block with no heading.
+  // Alphabetical: a section per first letter and, inside it, a block per visual
+  // group of a family (an open book apart from a closed one). One-icon groups
+  // share a block with no heading.
   function render() {
     const query = search.value.trim().toLowerCase();
     const visible = [...pairs.values()]
       .filter(pair => pair.base.toLowerCase().includes(query))
-      .sort((a, b) => before(family(a.base), family(b.base)) || before(a.base, b.base));
+      .sort((a, b) => before(a.order, b.order) || before(a.base, b.base));
     const nodes = [];
     let letter = null;
     let tiles = null;
     let block = null;
     for (const pair of visible) {
-      const fam = family(pair.base);
-      const first = fam[0].toUpperCase();
-      const shared = sizes.get(fam) > 1;
+      const first = pair.order[0].toUpperCase();
+      const shared = sizes.get(pair.order) > 1;
       if (first !== letter) {
         letter = first;
         block = null;
@@ -1106,15 +1174,15 @@ String _generateWebCatalog(List<ManifestIcon> icons) {
         heading.textContent = letter;
         nodes.push(heading);
       }
-      const key = shared ? fam : '';
+      const key = shared ? pair.order : '';
       if (block !== key || !tiles) {
         block = key;
         if (shared) {
           const heading = document.createElement('h3');
           heading.className = 'family';
-          heading.textContent = fam;
+          heading.textContent = pair.group;
           const total = document.createElement('small');
-          total.textContent = sizes.get(fam);
+          total.textContent = sizes.get(pair.order);
           heading.append(total);
           nodes.push(heading);
         }
